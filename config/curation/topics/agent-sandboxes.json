@@ -1,0 +1,28 @@
+{
+ "updated": "2026-12-30",
+ "line": "Firecracker or gVisor? It depends on whether your agent needs Docker or a graphics card.",
+ "now": [
+  {
+   "text": "Firecracker gives each agent its own Linux, so Docker simply works. gVisor needs no special hardware and supports NVIDIA cards in production.",
+   "url": "https://e2b.dev/resources/firecracker-vs-gvisor-for-ai-agent-sandboxes"
+  },
+  {
+   "text": "Codex uses neither. It limits commands with what macOS, Linux and Windows have built in, and by default allows no network access.",
+   "url": "https://openai.com/index/inside-the-codex-sandbox"
+  }
+ ],
+ "picks": [
+  {
+   "title": "Firecracker vs gVisor for AI agent sandboxes",
+   "url": "https://e2b.dev/resources/firecracker-vs-gvisor-for-ai-agent-sandboxes",
+   "at": "2026-12-23",
+   "why": "A fair comparison point by point, though E2B sells sandboxes built on one of them."
+  },
+  {
+   "title": "Inside the Codex sandbox",
+   "url": "https://openai.com/index/inside-the-codex-sandbox",
+   "at": "2026-11-18",
+   "why": "Shows what can be done without a virtual machine, and the choices behind it."
+  }
+ ]
+}

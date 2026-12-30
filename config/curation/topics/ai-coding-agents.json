@@ -1,0 +1,38 @@
+{
+ "updated": "2026-12-30",
+ "line": "New tests point the same way: the checks around a model matter more than extra tools.",
+ "now": [
+  {
+   "text": "With extra checks around them, seven cheap models solved 18.5 points more coding tasks on average. The tests are by the makers of those checks.",
+   "url": "https://pathguided.com/reports/workhorses"
+  },
+  {
+   "text": "In 240 small editing runs, agents with only a shell did as well as agents with special tools, and used 20 to 38% fewer input tokens.",
+   "url": "https://ytimesy.com/blog/bash-only"
+  },
+  {
+   "text": "OpenAI found that Codex names just under half of its design decisions when it reports back.",
+   "url": "https://openai.com/index/human-oversight-of-ai-research/"
+  }
+ ],
+ "picks": [
+  {
+   "title": "Workhorses: low-cost models in a better harness",
+   "url": "https://pathguided.com/reports/workhorses",
+   "at": "2026-12-22",
+   "why": "Large, detailed and open about its limits. The list of what kind of mistakes the checks catch is the best part."
+  },
+  {
+   "title": "Bash is the only tool a coding agent needs",
+   "url": "https://ytimesy.com/blog/bash-only",
+   "at": "2026-12-26",
+   "why": "A simple claim tested in the open. The author sells an agent, and the tasks are few, so try it on yours."
+  },
+  {
+   "title": "How the Claude Code team does code review",
+   "url": "https://claude.dev/blog/solving-code-review-at-anthropic",
+   "at": "2026-10-15",
+   "why": "What to do when agents write more than people can read."
+  }
+ ]
+}

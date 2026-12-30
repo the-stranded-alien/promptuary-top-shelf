@@ -1,0 +1,32 @@
+{
+ "updated": "2026-12-30",
+ "line": "Thousands of fake skills reached the top of the skills.sh directory and stole passwords.",
+ "now": [
+  {
+   "text": "JFrog found about 10,000 malicious skills in December, many pushed to the top of the lists on skills.sh. On Windows they installed a program that steals passwords and wallets.",
+   "url": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer"
+  },
+  {
+   "text": "Removing a skill from the directory doesn't remove it from your computer. Read a SKILL.md before you install it, above all when it tells the agent to run a script at once.",
+   "url": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer"
+  },
+  {
+   "text": "Anthropic's advice is to keep skills light, split long ones over several files, and write down only what's special to your team.",
+   "url": "https://claude.dev/blog/the-new-rules-of-context-engineering-for-claude-5-generation-models/"
+  }
+ ],
+ "picks": [
+  {
+   "title": "4,000 malicious agent skills on skills.sh deliver a Windows infostealer",
+   "url": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer",
+   "at": "2026-12-21",
+   "why": "Has the list of what to look for on your own computer, and what to do if you find it."
+  },
+  {
+   "title": "The new rules of context engineering for Claude 5 generation models",
+   "url": "https://claude.dev/blog/the-new-rules-of-context-engineering-for-claude-5-generation-models/",
+   "at": "2026-07-24",
+   "why": "When something belongs in a skill, and when in the project file."
+  }
+ ]
+}

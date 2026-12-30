@@ -19,9 +19,11 @@ export interface Topic {
   stories: number; sites: number;
   spark: number[];
   top?: Headline;
+  /** What changed lately, in one sentence, written by the curator. */
+  line?: string;
 }
 export interface Group { id: string; label: string; facet: string }
-export interface Meta { day: string; at: string; from: string; months: string[]; ranked: number; catalogue: number; stories: number; projects: number; sources: number; asked: number; failed: string[]; groups: Group[] }
+export interface Meta { day: string; at: string; from: string; months: string[]; ranked: number; catalogue: number; stories: number; projects: number; sources: number; asked: number; failed: string[]; curated: number; groups: Group[] }
 export interface Today { meta: Meta; topics: Topic[] }
 /** id, score, stories, sites, rank the day before, headline */
 export type DayRow = [string, number, number, number, number, Headline?];
@@ -38,6 +40,8 @@ export interface TopicFile {
   weeks: [string, number, number][];
   best: [string, number]; close: number;
   about: { text: string; from?: string } | null;
+  /** Written by the curator on `updated`, each sentence with its source. */
+  updated?: string; now?: { text: string; url: string; site: string }[]; picks?: { title: string; url: string; why: string; at: string; site: string }[];
   products: Product[]; projects: Project[]; rising: Project[]; projectCount: number; releases: Release[];
   models: Story[]; papers: Story[]; moments: Story[]; stories: Story[];
 }

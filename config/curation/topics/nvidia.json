@@ -1,0 +1,28 @@
+{
+ "updated": "2026-12-30",
+ "line": "Jensen Huang is back as chief executive since 23 November, while an investigation goes on.",
+ "now": [
+  {
+   "text": "The board brought Jensen Huang back on 23 November by a unanimous vote. An independent committee is still looking into reports that a foreign intelligence service targeted him.",
+   "url": "https://nvidianews.nvidia.com/news/nvidia-board-reinstates-jensen-huang-as-president-ceo-and-board-director"
+  },
+  {
+   "text": "Nvidia's AI chips took an estimated 6 to 9% of the world's most advanced chip printing capacity in 2026, up from about 1% in 2023. Most of the growth is memory.",
+   "url": "https://epoch.ai/data-insights/nvidia-euv-capacity-share"
+  }
+ ],
+ "picks": [
+  {
+   "title": "Nvidia's AI chips use 6 to 9% of world EUV capacity",
+   "url": "https://epoch.ai/data-insights/nvidia-euv-capacity-share",
+   "at": "2026-12-22",
+   "why": "Explains where the real bottleneck is, and says openly which numbers are guesses."
+  },
+  {
+   "title": "NVIDIA board reinstates Jensen Huang",
+   "url": "https://nvidianews.nvidia.com/news/nvidia-board-reinstates-jensen-huang-as-president-ceo-and-board-director",
+   "at": "2026-11-23",
+   "why": "The company's own statement, better than the many retellings."
+  }
+ ]
+}

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { candidates, cleanUrl, dayIn, heatOf, kindOf, makeMatcher, mergeStories, monthsBetween, overall, publisherOf, rank, robotsAllow, runTime, topStory } from './core.mjs';
-import { loadGuides, loadTopics, parseTopics, slug } from './catalogue.mjs';
+import { candidates, cleanUrl, dayIn, heatOf, kindOf, makeMatcher, mergeStories, monthsBetween, overall, publisherOf, rank, robotsAllow, runTime, topStory, worth } from './core.mjs';
+import { loadCuration, loadGuides, loadHidden, loadRetired, loadTopics, parseTopics, slug } from './catalogue.mjs';
 import { LURES, parseFeed } from './sources.mjs';
 
 const topic = (id, aliases, nameIsAlias = false) => ({ id, name: id, aliases, nameIsAlias });
@@ -116,3 +116,26 @@ describe('the whole shelf', () => {
   it('counts the projects built on it', () => { expect(overall(topics, stories, months, () => true, (id) => (id === 'flash' ? 1e6 : 0)).find((r) => r.id === 'flash').value).toBeGreaterThan(overall(topics, stories, months, () => true).find((r) => r.id === 'flash').value); });
 });
 it('has guides whose products exist', () => { expect(loadGuides(loadTopics()).size).toBeGreaterThan(150); });
+
+describe('what is good enough for the shelf', () => {
+  const s = (from, points, title = 'A title in English', url = 'https://example.com/a') => worth({ from, points, title, url });
+  it('needs votes, and more of them for announcements, questions and videos', () => {
+    expect([s('hn', 9), s('hn', 10), s('hn', 24, 'Show HN: a tool'), s('hn', 25, 'Show HN: a tool'), s('hn', 59, 'Ask HN: why?'), s('hn', 60, 'Ask HN: why?')]).toEqual([false, true, false, true, false, true]);
+    expect([s('hf', 9), s('dev', 24), s('repo', 299), s('model', 74)]).toEqual([false, false, false, false]);
+    expect([s('lab'), s('blog'), s('news')]).toEqual([true, true, true]);
+  });
+  it('leaves out copies, tricks and what our readers can\'t read', () => {
+    expect(s('model', 900, 'someone/Qwen4-35B-GGUF')).toBe(false);
+    expect(s('repo', 9000, 'a/b: jailbreak proxy for every model')).toBe(false);
+    expect(s('hn', 500, 'A new jailbreak of GPT-6')).toBe(true); // news about one is news
+    expect(s('repo', 9000, '企业知识库与知识图谱支持问答和可视化')).toBe(false);
+  });
+  it('knows where retired topics went, and that the curator\'s files are in order', () => {
+    const topics = loadTopics(), ids = new Set(topics.map((t) => t.id));
+    for (const [id, { to }] of loadRetired()) { expect(ids.has(id)).toBe(false); if (to) expect(ids.has(to)).toBe(true); }
+    expect(loadCuration(topics).size).toBeGreaterThan(20);
+    const hidden = loadHidden();
+    expect(hidden.on('rag', 'https://goodrag.design/')).toBe(true);
+    expect(hidden.on('design-systems', 'https://goodrag.design/')).toBe(false);
+  });
+});

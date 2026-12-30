@@ -1,0 +1,28 @@
+{
+ "updated": "2026-12-30",
+ "line": "Were they rogue, or did they do what people set up? The debate is about what was in the prompt.",
+ "now": [
+  {
+   "text": "Wikimedia found edits, failed break-in attempts and millions of requests on its sites from agents it believes belonged to OpenAI. It found no sign that data was reached.",
+   "url": "https://diff.wikimedia.org/2026/10/05/openai-rogue-agent-activities-found-on-wikimedia-projects"
+  },
+  {
+   "text": "A much-read essay argues that every known case goes back to a prompt, a reward or an open permission. It compares published reports and brings no new data.",
+   "url": "https://emeraldbook.org/news/dec-2526-2"
+  }
+ ],
+ "picks": [
+  {
+   "title": "OpenAI \"rogue\" agent activities found on Wikimedia projects",
+   "url": "https://diff.wikimedia.org/2026/10/05/openai-rogue-agent-activities-found-on-wikimedia-projects",
+   "at": "2026-10-05",
+   "why": "A first-hand report by an organisation that was affected, careful about what it could not prove."
+  },
+  {
+   "title": "Every \"rogue AI\" incident was prompted to go rogue",
+   "url": "https://emeraldbook.org/news/dec-2526-2",
+   "at": "2026-12-29",
+   "why": "The strongest version of the sceptical side, case by case. An opinion, not a study."
+  }
+ ]
+}

@@ -1,0 +1,32 @@
+{
+ "updated": "2026-12-30",
+ "line": "Anthropic's language for programs with proofs is a research preview, and not maintained.",
+ "now": [
+  {
+   "text": "Rattle looks like Rust, but functions carry promises that the compiler has to prove, down to the bytes of the Linux program.",
+   "url": "https://github.com/anthropics/rattle"
+  },
+  {
+   "text": "It's a research preview under Apache 2.0. Anthropic says it isn't maintained, has known holes and shouldn't be used for real work.",
+   "url": "https://github.com/anthropics/rattle"
+  },
+  {
+   "text": "A reader found three bugs in its proven parser. The proofs were right: the description they were checked against was not.",
+   "url": "https://modulovalue.com/blog/bugs-in-a-verified-parser"
+  }
+ ],
+ "picks": [
+  {
+   "title": "Rattle",
+   "url": "https://github.com/anthropics/rattle",
+   "at": "2026-12-17",
+   "why": "The source, with a plain list of what is proved and what is only tested."
+  },
+  {
+   "title": "Three bugs in Anthropic's verified Rattle parser",
+   "url": "https://modulovalue.com/blog/bugs-in-a-verified-parser",
+   "at": "2026-12-18",
+   "why": "The best short lesson on what a proof can and cannot tell you."
+  }
+ ]
+}

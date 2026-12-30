@@ -46,7 +46,7 @@ function Page({ topic: t, all, file, failed }: { topic: T; all: T[]; file: Topic
     if (navigator.share && matchMedia('(pointer: coarse)').matches) return void navigator.share(link).catch(() => {});
     await navigator.clipboard.writeText(link.url).then(() => toast('Link copied.'), () => toast("This browser wouldn't copy the link."));
   };
-  const parts: [id: string, label: string, n: number][] = file ? ([['products', 'Products', file.products.length], ['stories', 'Latest stories', file.stories.length], ['projects', 'Projects', file.projectCount], ['releases', 'Releases', file.releases.length], ['models', 'Models', file.models.length], ['papers', 'Papers', file.papers.length], ['moments', 'Key moments', file.moments.length]] as [string, string, number][]).filter((p) => p[2]) : [];
+  const parts: [id: string, label: string, n: number][] = file ? ([['picks', 'Worth your time', file.picks?.length ?? 0], ['products', 'Products', file.products.length], ['stories', 'Latest stories', file.stories.length], ['projects', 'Projects', file.projectCount], ['releases', 'Releases', file.releases.length], ['models', 'Models', file.models.length], ['papers', 'Papers', file.papers.length], ['moments', 'Key moments', file.moments.length]] as [string, string, number][]).filter((p) => p[2]) : [];
 
   return (
     <article className={`f-${group.facet}`}>
@@ -78,6 +78,17 @@ function Page({ topic: t, all, file, failed }: { topic: T; all: T[]; file: Topic
             </section>
           )}
           {!file && <p className="text-ink-2" role="status">{failed ? "The stories couldn't be loaded. Check your connection, then reload." : 'Loading everything on this…'}</p>}
+          {file?.now && (
+            <section className="now" aria-labelledby="h-now">
+              <div className="now-head"><h2 id="h-now">What matters now</h2><span>{shortDay(file.updated!)}</span></div>
+              <ul>{file.now.map((n) => <li key={n.text}>{n.text} <Out href={n.url}>{n.site}</Out></li>)}</ul>
+            </section>
+          )}
+          {file?.picks && (
+            <Part id="picks" title="Worth your time" note="Read and chosen by AI, each for a reason.">
+              <ol className="picks">{file.picks.map((p) => <li key={p.url}><Out href={p.url}>{p.title}</Out><p>{p.why}</p><span className="meta">{p.site}, {shortDay(p.at)}</span></li>)}</ol>
+            </Part>
+          )}
           {file && file.products.length > 0 && (
             <Part id="products" title="Products and names to know" note="Most talked about in the last three months first.">
               <ul className="products">{file.products.map((p) => {

@@ -1,0 +1,38 @@
+{
+ "updated": "2026-12-30",
+ "line": "FastAPI can now serve MCP tools next to a normal web API.",
+ "now": [
+  {
+   "text": "FastAPI can turn a function into an MCP tool with one line, through FastMCP. Your app's own access checks don't apply to it, so add sign-in yourself.",
+   "url": "https://fastapi.tiangolo.com/tutorial/mcp"
+  },
+  {
+   "text": "Saving files through MCP is being worked out as an experimental extension. Dropbox and Claude already use it, for files up to about 157 MB.",
+   "url": "https://dropbox.tech/machine-learning/enabling-direct-saves-from-claude-to-dropbox-with-mcp"
+  },
+  {
+   "text": "OpenAI's mcpfs shows MCP servers as files and scripts, so an agent can use them from the command line. It's a demo, for Linux only.",
+   "url": "https://github.com/openai/mcpfs"
+  }
+ ],
+ "picks": [
+  {
+   "title": "MCP in FastAPI",
+   "url": "https://fastapi.tiangolo.com/tutorial/mcp",
+   "at": "2026-12-28",
+   "why": "The quickest way to give a Python service MCP tools, with the security warning in the right place."
+  },
+  {
+   "title": "Building the MCP upload standard with Claude",
+   "url": "https://dropbox.tech/machine-learning/enabling-direct-saves-from-claude-to-dropbox-with-mcp",
+   "at": "2026-12-23",
+   "why": "How a gap in the protocol gets closed: why files should stay out of the context, and what is still open."
+  },
+  {
+   "title": "mcpfs: MCP servers as a file system",
+   "url": "https://github.com/openai/mcpfs",
+   "at": "2026-12-01",
+   "why": "A fresh idea with its limits written down. Worth reading even if you never run it."
+  }
+ ]
+}

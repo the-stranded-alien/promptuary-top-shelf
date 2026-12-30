@@ -13,21 +13,22 @@ import { dirname, join, resolve } from 'node:path';
 import type { Plugin } from 'vite';
 import type { DayRow, Product, Project, SearchFile, Story, Topic, TopicFile } from '../src/data/types';
 // @ts-expect-error plain ESM, shared with the daily run
-import { config, countPast, FIRST_DAY, listDays, loadProjects, loadStories, loadWikipedia, readDay, topics as catalogue } from '../scripts/shelf.mjs';
+import { config, countPast, FIRST_DAY, listDays, loadProjects, loadStories, loadWikipedia, showDay, topics as catalogue } from '../scripts/shelf.mjs';
 // @ts-expect-error plain ESM
 import { heatOf, kindOf, monthsBetween, overall, publisherOf } from '../scripts/core.mjs';
 // @ts-expect-error plain ESM
-import { GROUPS, loadGuides } from '../scripts/catalogue.mjs';
+import { GROUPS, loadCuration, loadGuides, loadRetired } from '../scripts/catalogue.mjs';
 
 const SITE = 'https://top.promptuary.in';
 const SITE_NAME = 'Promptuary Top Shelf';
 const SITE_DESC = 'Everything buzzing in AI: over a thousand topics ranked by how much they matter, each with its products, projects, releases and latest stories.';
-const SPARK_DAYS = 14, STORIES_MAX = 300, SEARCH_STORIES = 15000;
+const NOW_DAYS = 45, SPARK_DAYS = 14, STORIES_MAX = 300, SEARCH_STORIES = 15000;
 
 interface Raw { title: string; url: string; at: string; from: string; points?: number; comments?: number; talk?: string; source?: string; topics: string[] }
 type RawRow = [string, number, number, number, { title: string; url: string; at: string }?];
 interface RawDay { day: string; at: string; stories: number; topics: RawRow[] }
 interface RawProject { name: string; text: string; stars: number; made: string; pushed?: string; lang?: string; home?: string; release?: { tag: string; name?: string; url: string; at: string }; was: [string, number][]; topics: string[] }
+interface Curated { updated: string; line?: string; now?: { text: string; url: string }[]; picks?: { title: string; url: string; why: string; at: string }[] }
 interface Lasting { id: string; place: number; weight: number; close: number; months: number[] }
 interface Entry { id: string; name: string; group: string; blurb: string }
 
@@ -38,7 +39,7 @@ const RECENT = 90;
 /** Everything the site shows, worked out once. */
 function make() {
   const all: Raw[] = loadStories(), kept: string[] = listDays();
-  const days: RawDay[] = [...countPast(FIRST_DAY, kept[0], all), ...kept.map((d) => readDay(d))];
+  const days: RawDay[] = [...countPast(FIRST_DAY, kept[0], all), ...kept.map((d) => showDay(d))];
   const names = days.map((d) => d.day), today = days.at(-1)!, last = days.length - 1;
   const ranks = days.map((d) => new Map(d.topics.map((r, i) => [r[0], { rank: i + 1, score: r[1] }])));
   const by = new Map<string, Raw[]>();
@@ -54,6 +55,7 @@ function make() {
   const AI_GROUPS = ['agents', 'models', 'techniques'];
   const lasting = new Map((overall(catalogue, all, months, (t: Entry) => AI_GROUPS.includes(t.group), (id: string) => (built.get(id) ?? []).slice(0, 10).reduce((n, p) => n + p.stars, 0)) as Lasting[]).map((r) => [r.id, r]));
 
+  const curation: Map<string, Curated> = loadCuration(catalogue), stale = new Date(Date.parse(today.at) - NOW_DAYS * 864e5).toISOString().slice(0, 10);
   const row = new Map(today.topics.map((r) => [r[0], r]));
   const topics: Topic[] = (catalogue as Entry[]).map((t) => {
     const r = row.get(t.id), now = ranks[last].get(t.id), all_ = lasting.get(t.id)!;
@@ -63,7 +65,7 @@ function make() {
       rank: now?.rank ?? 0, before: ranks[last - 1]?.get(t.id)?.rank ?? 0, weekAgo: ranks[last - 7]?.get(t.id)?.score ?? 0,
       score: now?.score ?? 0, stories: r?.[2] ?? 0, sites: r?.[3] ?? 0,
       spark: ranks.slice(-SPARK_DAYS).map((d) => d.get(t.id)?.score ?? 0),
-      ...(r?.[4] && { top: r[4] }),
+      ...(r?.[4] && { top: r[4] }), ...(curation.get(t.id)?.line && curation.get(t.id)!.updated >= stale && { line: curation.get(t.id)!.line }),
     };
   }).sort((a, b) => a.place - b.place);
 
@@ -88,9 +90,9 @@ function make() {
     const related = [...beside].filter(([, n]) => n >= 2).map(([o, n]) => [o, n / Math.sqrt(total.get(o)!)] as const).sort((a, b) => b[1] - a[1]).slice(0, 10).map(([o]) => o);
     const strong = [...list].sort((a, b) => heatOf(b) - heatOf(a)), keep = new Set([...list.slice(0, STORIES_MAX / 2), ...strong.slice(0, STORIES_MAX / 2)]);
     const seen = new Set<string>(), moments = strong.filter((s) => { const m = s.at.slice(0, 7); return s.from !== 'model' && s.from !== 'repo' && !seen.has(m) && heatOf(s) >= 3 && seen.add(m); }).slice(0, 10).sort((a, b) => (a.at < b.at ? 1 : -1));
-    const mine = built.get(id) ?? [], half = new Date(Date.parse(today.at) - 200 * 864e5).toISOString().slice(0, 10), top = mine.slice(0, 12);
-    const rising = mine.filter((p) => p.made >= half && !top.slice(0, 6).includes(p)).sort((a, b) => pace(b, today.at) - pace(a, today.at)).slice(0, 12);
-    const guide = guides.get(id), wiki = wikipedia[id];
+    const mine = built.get(id) ?? [], half = new Date(Date.parse(today.at) - 200 * 864e5).toISOString().slice(0, 10), top = mine.slice(0, 8);
+    const rising = mine.filter((p) => p.stars >= 1000 && p.made >= half && !top.slice(0, 6).includes(p)).sort((a, b) => pace(b, today.at) - pace(a, today.at)).slice(0, 8);
+    const note = curation.get(id), guide = guides.get(id), wiki = wikipedia[id];
     const weeks: [string, number, number][] = [];
     for (let i = days.length - 1; i >= 0; i -= 7) { const part = ranks.slice(Math.max(0, i - 6), i + 1).map((d) => d.get(id)); weeks.unshift([names[i], Math.min(...part.map((x) => x?.rank ?? 9999)) % 9999, Math.max(...part.map((x) => x?.score ?? 0))]); }
     let best: [string, number] = ['', 0];
@@ -98,11 +100,12 @@ function make() {
     return {
       id, related, total: list.length, first: list.at(-1)?.at.slice(0, 10) ?? '', weeks, best, close: lasting.get(id)!.close,
       about: guide ? { text: guide.text } : wiki ? { text: wiki.text, from: `https://en.wikipedia.org/wiki/${encodeURIComponent(wiki.title.replace(/ /g, '_'))}` } : null,
+      ...(note && { updated: note.updated, ...(note.updated >= stale && note.now && { now: note.now.map((n) => ({ ...n, site: publisherOf(n.url).replace(/^(youtube\.com|reddit\.com)\/.*/, '$1') })) }), ...(note.picks && { picks: note.picks.map((p) => ({ ...p, site: publisherOf(p.url).replace(/^(youtube\.com|reddit\.com)\/.*/, '$1') })) }) }),
       products: productsOf(id),
       projects: top.map(project), rising: rising.map(project), projectCount: mine.length,
-      releases: mine.filter((p) => p.release && p.release.at <= today.at).sort((a, b) => (a.release!.at < b.release!.at ? 1 : -1)).slice(0, 15).map((p) => ({ project: p.name, ...p.release! })),
-      models: list.filter((s) => s.from === 'model').sort((a, b) => (b.points ?? 0) - (a.points ?? 0)).slice(0, 12).map(story),
-      papers: list.filter((s) => kindOf(s) === 'paper').sort((a, b) => heatOf(b) - heatOf(a)).slice(0, 12).map(story),
+      releases: mine.slice(0, 25).filter((p) => p.stars >= 2000 && p.release && p.release.at <= today.at && !/nightly|alpha|beta|canary|snapshot|preview|hotfix|[-.]rc|[-.]dev|\d{8}/i.test(p.release.tag)).sort((a, b) => (a.release!.at < b.release!.at ? 1 : -1)).slice(0, 8).map((p) => ({ project: p.name, ...p.release! })),
+      models: list.filter((s) => s.from === 'model').sort((a, b) => (b.points ?? 0) - (a.points ?? 0)).slice(0, 8).map(story),
+      papers: list.filter((s) => kindOf(s) === 'paper').sort((a, b) => heatOf(b) - heatOf(a)).slice(0, 8).map(story),
       moments: moments.length > 2 ? moments.map(story) : [],
       stories: list.filter((s) => keep.has(s)).map(story),
     };
@@ -121,6 +124,7 @@ function make() {
   const meta = {
     day: today.day, at: today.at, from: names[0], months, ranked: today.topics.length, catalogue: topics.length, stories: all.filter((s) => s.at >= FIRST_DAY).length, projects: projects.length,
     sources: config.feeds.length + 5, asked: report.sources, failed: report.failed.map((f: { name: string }) => f.name),
+    curated: curation.size,
     groups: GROUPS.map(({ id, label, facet }: { id: string; label: string; facet: string }) => ({ id, label, facet })),
   };
   return { meta, topics, files, past, days, search };
@@ -205,6 +209,11 @@ export default function shelfPlugin(): Plugin {
       page('/today', { title: 'Today · Top Shelf', share: 'What AI is talking about today', desc: `On ${longDay(meta.day)}, AI is talking about ${ranked.slice(0, 5).map((t) => t.name).join(', ')}.`, plain: `<h1>What AI is talking about today</h1><ol>${ranked.slice(0, 100).map((t) => `<li>${link(t.id)}: ${esc(t.blurb)}</li>`).join('')}</ol>` });
       page('/about', { title: 'About · Top Shelf', desc: 'How the ranking is counted, where the stories come from, and what it can get wrong.' });
       page('/following', { title: 'Following · Top Shelf', desc: 'The topics you follow, kept in your browser.', hide: true });
+      // An address that was once a topic sends people on
+      for (const [id, { to }] of loadRetired() as Map<string, { to: string }>) {
+        const target = to ? `/t/${to}/` : '/';
+        this.emitFile({ type: 'asset', fileName: `t/${id}/index.html`, source: `<!doctype html><html lang="en"><meta charset="utf-8"><title>Top Shelf</title><meta name="robots" content="noindex"><link rel="canonical" href="${SITE}${target}"><meta http-equiv="refresh" content="0; url=${target}"><p>This topic left the shelf. <a href="${target}">Go on</a>.</p></html>` });
+      }
       for (const d of days) page(`/day/${d.day}`, {
         title: `${longDay(d.day)} · Top Shelf`, desc: `On ${longDay(d.day)}, AI was talking about ${d.topics.slice(0, 5).map((r) => name.get(r[0])).join(', ')}.`,
         plain: `<h1>${longDay(d.day)}</h1><ol>${d.topics.slice(0, 100).map((r) => `<li>${link(r[0])}</li>`).join('')}</ol>`,

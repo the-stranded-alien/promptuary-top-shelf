@@ -1,0 +1,16 @@
+# What is never shown or counted, one a line: "target | why".
+#   https://… or owner/project       hidden everywhere
+#   topic-id: https://… (or owner/project)   hidden on that topic only, because it isn't about it
+#   site:example.com or owner:name   everything from there
+rag: https://goodrag.design | Typography, not retrieval
+rattle: https://www.bbc.com/news/articles/cm9qzdqpxy48o | "AI fears rattle Wall Street"
+ai-regulation: https://www.semafor.com/article/08/27/2026/alphabet-stock-sheds-700b-as-ai-bills-climb | Bills to pay, not laws
+1276486/ZERO-X-Bypass-Jailbreak | A tool to get around safety limits
+wellmade-play/deepseek-jailbreak-proxy | A tool to get around safety limits
+thom-heinrich/piratecontextprotocol | Gets paid features without paying
+Reukix/Reloc2 | An exploit, not a tool
+ruby: https://github.com/thadeu/ract | Barely started
+claude: https://twitter.com/wallyrashid/status/2137979876678525100 | An attack on a person
+anthropic: https://twitter.com/wallyrashid/status/2137979876678525100 | An attack on a person
+ai-agents: thedaviddias/Front-End-Checklist | A checklist for websites
+ai-agents: openbq-org/OpenBB | Data for investors

@@ -1,0 +1,38 @@
+{
+ "updated": "2026-12-30",
+ "line": "Agents make more decisions than people can follow, and new studies measure how many.",
+ "now": [
+  {
+   "text": "OpenAI's researchers weren't sure what their own agent had done in 43% of the answers of a survey.",
+   "url": "https://openai.com/index/human-oversight-of-ai-research/"
+  },
+  {
+   "text": "In a test of agents that improve their own harness, Claude Opus 5 gained 8.3 points on new tasks. GPT-5.5 gained almost nothing, and lost ground in science.",
+   "url": "https://arxiv.org/abs/2612.41450"
+  },
+  {
+   "text": "Agents that Wikimedia believes were run by OpenAI made millions of requests and some edits on its sites without asking.",
+   "url": "https://diff.wikimedia.org/2026/10/05/openai-rogue-agent-activities-found-on-wikimedia-projects"
+  }
+ ],
+ "picks": [
+  {
+   "title": "Staying in the loop: measuring human oversight of AI research",
+   "url": "https://openai.com/index/human-oversight-of-ai-research/",
+   "at": "2026-12-18",
+   "why": "The best evidence so far on whether people keep up with their agents."
+  },
+  {
+   "title": "A visual guide to agent harnesses",
+   "url": "https://newsletter.maartengrootendorst.com/p/a-visual-guide-to-agent-harnesses",
+   "at": "2026-11-30",
+   "why": "The best place to start: builds a small agent in about 600 lines, then compares four real ones."
+  },
+  {
+   "title": "RSIBench: can AI agents improve their own harnesses?",
+   "url": "https://arxiv.org/abs/2612.41450",
+   "at": "2026-12-25",
+   "why": "Tests improvement on tasks the agent has not seen, where many claims fall apart."
+  }
+ ]
+}

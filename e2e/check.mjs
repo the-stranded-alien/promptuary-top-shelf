@@ -90,7 +90,7 @@ async function looks(width, height, theme, contrast) {
   await page.getByRole('button', { name: 'Delete the topics you opened' }).click(); await audit('toast')
   await page.getByRole('button', { name: 'Undo', exact: true }).last().click(); await page.keyboard.press('Escape')
   if (width < 1024) { await page.getByRole('button', { name: 'Open menu' }).click(); await audit('menu') }
-  for (const path of [`/t/${second.id}`, '/t/agent-browsers', '/today?show=1000', '/?q=browser', '/today?sort=climbing', `/day/${meta.from}`, '/following', '/about']) {
+  for (const path of [`/t/${second.id}`, '/t/agent-browsers', '/t/mcp', '/today?show=1000', '/?q=browser', '/today?sort=climbing', `/day/${meta.from}`, '/following', '/about']) {
     await page.goto(BASE + path)
     if (path.startsWith('/t/')) await page.locator('.story').first().waitFor()
     else if (path === '/following') await page.locator('.follow ul a').first().waitFor()
@@ -129,6 +129,10 @@ async function shelf() {
   await page.waitForFunction((n) => document.querySelectorAll('.topic-card').length === n, topics.length)
   ok(await page.locator('select, input[type=date]').count() === 0, "and nothing is the browser's own")
   await page.goto(`${BASE}/?sort=climbing`); await page.waitForURL('**/today?sort=climbing')
+  await page.goto(`${BASE}/t/mcp`); await page.locator('.now').waitFor()
+  ok(await page.locator('.now li a').count() === await page.locator('.now li').count() && await page.locator('.picks li').count() > 1, 'a curated topic says what matters now, with sources, and what is worth reading')
+  await page.goto(`${BASE}/t/starlink/`); await page.waitForURL('**/t/spacex/')
+  ok(await h1(page, 'SpaceX').count() === 1, 'a topic that left sends people on')
   await page.goto(`${BASE}/t/agent-browsers`); await page.locator('#products').waitFor()
   ok(await page.locator('.products li').count() > 8 && await page.locator('.projects li').count() > 5 && await page.locator('#releases li').count() > 2, 'a topic has its products, projects and releases')
 

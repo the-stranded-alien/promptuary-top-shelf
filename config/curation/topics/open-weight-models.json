@@ -1,0 +1,38 @@
+{
+ "updated": "2026-12-30",
+ "line": "Models that fit a laptop now trail the best by about 11 months, and a fight over them is starting in Washington.",
+ "now": [
+  {
+   "text": "Since 2024, open models under 40 billion parameters have matched the best ones 11.2 months later on average. The gap is growing: it was 16.2 months in December.",
+   "url": "https://epoch.ai/data-insights/laptop-open-models-eci-gap"
+  },
+  {
+   "text": "A bill in the US House, the TRACE Act, would make sites like Hugging Face check who uploads or downloads certain models from China and other countries. Mozilla, Hugging Face and others are organising against it.",
+   "url": "https://www.semafor.com/article/12/23/2026/open-source-ai-backers-are-organizing-for-a-washington-fight"
+  },
+  {
+   "text": "Two researchers hid a backdoor in Qwen4-35B-A3B. In the end it took about 30 minutes on one H100, and it's very hard to detect.",
+   "url": "https://quesma.com/blog/backdooring-open-weight-models"
+  }
+ ],
+ "picks": [
+  {
+   "title": "Frontier AI arrives in laptop-sized open models about 11 months later",
+   "url": "https://epoch.ai/data-insights/laptop-open-models-eci-gap",
+   "at": "2026-12-22",
+   "why": "Careful numbers with their limits: close behind in coding, more than two years behind in knowing facts."
+  },
+  {
+   "title": "We backdoored an open-weight model in a day",
+   "url": "https://quesma.com/blog/backdooring-open-weight-models",
+   "at": "2026-12-25",
+   "why": "Shows step by step why the source of a model matters as much as its scores."
+  },
+  {
+   "title": "Mistral 5 architecture notes",
+   "url": "https://sebastianraschka.com/blog/2026/mistral-5-architecture-notes.html",
+   "at": "2026-12-18",
+   "why": "What the newest open models have in common inside, with drawings."
+  }
+ ]
+}

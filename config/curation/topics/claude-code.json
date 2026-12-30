@@ -1,0 +1,34 @@
+{
+ "updated": "2026-12-30",
+ "line": "Its automatic summaries of long sessions changed on 9 December: faster, but with less detail.",
+ "now": [
+  {
+   "text": "On 9 December Claude Code dropped the analysis step before it shortens a long session. That made it about twice as fast, and its notes on files became about 47% shorter.",
+   "url": "https://www.dbreunig.com/2026/12/29/can-you-master-a-tool-you-can-t-understand.html"
+  },
+  {
+   "text": "The team behind it says Claude writes about 90% of the tool's own code. Low-risk changes are merged without a person once the checks pass.",
+   "url": "https://claude.dev/blog/solving-code-review-at-anthropic"
+  }
+ ],
+ "picks": [
+  {
+   "title": "Can you master a tool you can't understand?",
+   "url": "https://www.dbreunig.com/2026/12/29/can-you-master-a-tool-you-can-t-understand.html",
+   "at": "2026-12-29",
+   "why": "If your sessions got worse after a summary, this explains why, with numbers from real use."
+  },
+  {
+   "title": "How the Claude Code team does code review",
+   "url": "https://claude.dev/blog/solving-code-review-at-anthropic",
+   "at": "2026-10-15",
+   "why": "A complete process you can copy: layers, risk levels, and a limit on review rounds."
+  },
+  {
+   "title": "The new rules of context engineering for Claude 5 generation models",
+   "url": "https://claude.dev/blog/the-new-rules-of-context-engineering-for-claude-5-generation-models/",
+   "at": "2026-07-24",
+   "why": "What to delete from your CLAUDE.md and your skills."
+  }
+ ]
+}

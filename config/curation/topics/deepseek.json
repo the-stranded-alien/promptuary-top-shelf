@@ -1,0 +1,38 @@
+{
+ "updated": "2026-12-30",
+ "line": "The December update of V4.1 Flash calls tools in parallel, at the same price.",
+ "now": [
+  {
+   "text": "DeepSeek-V4.1-Flash-1214 replaced the October version on 14 December. It calls several tools at once, which shortens tasks, and the price stayed the same.",
+   "url": "https://api-docs.deepseek.com/zh-cn/updates"
+  },
+  {
+   "text": "Since 25 December its search API also finds images, from a text or from another image.",
+   "url": "https://api-docs.deepseek.com/zh-cn/updates"
+  },
+  {
+   "text": "DeepInfer, the software DeepSeek runs its models with, is open under Apache 2.0. It supports only V4.1 Flash so far.",
+   "url": "https://github.com/deepseek-ai/DeepInfer"
+  }
+ ],
+ "picks": [
+  {
+   "title": "DeepInfer",
+   "url": "https://github.com/deepseek-ai/DeepInfer",
+   "at": "2026-10-20",
+   "why": "The real thing they serve with, and a clear list of what is left out of the open version."
+  },
+  {
+   "title": "Inside the mind of a DeepSeek engineer",
+   "url": "https://www.fredgao.com/p/inside-the-mind-of-a-deepseek-engineer",
+   "at": "2026-12-28",
+   "why": "A year-end essay by an engineer who teaches models to do their own job, kernel design, translated into English."
+  },
+  {
+   "title": "Workhorses: low-cost models in a better harness",
+   "url": "https://pathguided.com/reports/workhorses",
+   "at": "2026-12-22",
+   "why": "DeepSeek Flash rose from 77% to 98% of coding tasks with extra checks around it. By the makers of the tool, so read the limits too."
+  }
+ ]
+}

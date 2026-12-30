@@ -1,13 +1,15 @@
 /** The shelf on disk: data/items/<day>.jsonl has the stories, data/days/<day>.json the ranking of that morning. */
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { addDays, dayIn, heatOf, makeMatcher, mergeStories, rank, runTime, topStory } from './core.mjs';
-import { GROUPS, loadTopics } from './catalogue.mjs';
+import { addDays, dayIn, heatOf, JUNK, makeMatcher, mergeStories, rank, readable, LEAST, runTime, topStory, worth } from './core.mjs';
+import { GROUPS, loadHidden, loadPlaced, loadTopics } from './catalogue.mjs';
 
 export const config = JSON.parse(readFileSync('config/sources.json', 'utf8'));
 const ITEMS = 'data/items', DAYS = 'data/days';
 export const dayOf = (time) => dayIn(time, config.timezone);
 export const topics = loadTopics();
 export const match = makeMatcher(topics);
+const hidden = loadHidden(), placed = loadPlaced(topics);
+const onShelf = new Set(topics.map((t) => t.id));
 const weights = new Map(topics.map((t) => [t.id, GROUPS.find((g) => g.id === t.group).weight]));
 export const weightOf = (id) => weights.get(id);
 
@@ -15,6 +17,8 @@ const names = (dir, end) => (existsSync(dir) ? readdirSync(dir).filter((f) => f.
 export const listDays = () => names(DAYS, '.json');
 export const listItemDays = () => names(ITEMS, '.jsonl');
 export const readDay = (day) => JSON.parse(readFileSync(`${DAYS}/${day}.json`, 'utf8'));
+/** A stored day as it's shown: without topics that left the shelf since, and without a hidden headline. */
+export const showDay = (day) => { const d = readDay(day); return { ...d, topics: d.topics.filter((r) => onShelf.has(r[0])).map((r) => (r[4] && hidden.everywhere(r[4].url) ? r.slice(0, 4) : r)) }; };
 const readItems = (day) => { const f = `${ITEMS}/${day}.jsonl`; return existsSync(f) ? readFileSync(f, 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l)) : []; };
 
 /** Adds stories to their days. One that's there already gets its newest votes. Returns how many are new. */
@@ -32,9 +36,9 @@ export function store(stories) {
   return added;
 }
 
-/** Stories since a day, each with the topics it's about. */
-export function loadStories(since = '0000') {
-  return mergeStories(listItemDays().filter((d) => d >= since).flatMap(readItems)).map((s) => ({ ...s, topics: match(s.title) }));
+/** Stories since a day that pass the bar, each with the topics it's about. `all` also gives those that don't. */
+export function loadStories(since = '0000', all = false) {
+  return mergeStories(listItemDays().filter((d) => d >= since).flatMap(readItems)).filter((s) => all || (worth(s) && !hidden.everywhere(s.url))).map((s) => ({ ...s, topics: [...new Set([...match(s.title), ...(placed.get(s.url.replace(/\/$/, '')) ?? [])])].filter((id) => !hidden.on(id, s.url)) }));
 }
 
 /** Ranks one day as it was at `now`. The hundred at the top keep the headline that explains them. */
@@ -74,7 +78,12 @@ export function countPast(from, to, stories) {
 }
 export const FIRST_DAY = '2025-01-01';
 const lines = (f) => (existsSync(f) ? readFileSync(f, 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l)) : []);
-/** GitHub projects, each with the topics it belongs to by its name and description. */
-export const loadProjects = () => lines('data/projects.jsonl').map((p) => ({ ...p, topics: match(`${p.name}: ${p.text}`) }));
+/** GitHub projects that pass the bar, each with the topics it is about: one that names many tools is about none of them, unless its name says so. */
+export const loadProjects = () => lines('data/projects.jsonl').flatMap((p) => {
+  if (p.stars < LEAST.project || p.text.length < 12 || !readable(p.text) || JUNK.test(`${p.name} ${p.text}`) || hidden.everywhere(p.name)) return [];
+  const all = match(`${p.name}: ${p.text}`), named = match(p.name.split('/')[1].replace(/[-_.]/g, ' '));
+  const about = (all.length <= 3 ? all : named).filter((id) => !hidden.on(id, p.name));
+  return about.length ? [{ ...p, topics: about }] : [];
+});
 export const loadWikipedia = () => (existsSync('data/wikipedia.json') ? JSON.parse(readFileSync('data/wikipedia.json', 'utf8')) : {});
 export { addDays };

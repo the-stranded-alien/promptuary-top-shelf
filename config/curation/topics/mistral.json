@@ -1,0 +1,32 @@
+{
+ "updated": "2026-12-30",
+ "line": "Mistral 5 Nano and Flash are out with open weights; some Vibe users should replace their secrets.",
+ "now": [
+  {
+   "text": "Mistral 5 Flash has 422 billion parameters and uses 24 billion at a time; Nano has 95 and uses 7. The weights are free unless you earn a lot of money with them.",
+   "url": "https://mistral.ai/news/mistral-5"
+  },
+  {
+   "text": "Flash costs $0.21 per million tokens in and $0.60 out, Nano half of that.",
+   "url": "https://mistral.ai/news/mistral-5"
+  },
+  {
+   "text": "An intruder reached some Vibe sandboxes made on 3 and 4 November. Mistral told those customers on 24 December to replace every secret stored there.",
+   "url": "https://letsdatascience.com/news/mistral-ai-confirms-november-security-incident-in-vibe-sandb-6d999593"
+  }
+ ],
+ "picks": [
+  {
+   "title": "Mistral 5 architecture notes",
+   "url": "https://sebastianraschka.com/blog/2026/mistral-5-architecture-notes.html",
+   "at": "2026-12-18",
+   "why": "The clearest explanation of how it stays fast: most layers use a cheaper kind of attention."
+  },
+  {
+   "title": "Mistral 5 Nano and Flash",
+   "url": "https://mistral.ai/news/mistral-5",
+   "at": "2026-12-17",
+   "why": "The announcement, with prices and the terms of the licence."
+  }
+ ]
+}

@@ -1,0 +1,38 @@
+{
+ "updated": "2026-12-30",
+ "line": "A disputed limit on pretraining research, and a hidden device check that was removed after protests.",
+ "now": [
+  {
+   "text": "With Opus 5.6, Anthropic limits help with a narrow part of research on training language models, as a safety measure. The developer Simon Willison argues that it also keeps others from catching up.",
+   "url": "https://simonwillison.net/2026/Dec/21/claude-5-6"
+  },
+  {
+   "text": "In protest, a licence that shuts Anthropic out has reportedly been added to about 11,000 repositories.",
+   "url": "https://simonwillison.net/2026/Dec/21/claude-5-6"
+  },
+  {
+   "text": "It also removed a fraud test that had collected device details through Claude Desktop from 15 to 27 December.",
+   "url": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude"
+  }
+ ],
+ "picks": [
+  {
+   "title": "Claude Sonnet 5.6 and Opus 5.6",
+   "url": "https://simonwillison.net/2026/Dec/21/claude-5-6",
+   "at": "2026-12-21",
+   "why": "Explains the new limit, the reasons given for it and the reaction, by someone who tested the model the same day."
+  },
+  {
+   "title": "Rattle, a language for programs with proofs",
+   "url": "https://github.com/anthropics/rattle",
+   "at": "2026-12-17",
+   "why": "The source of the most discussed release of the month. The page is frank about what is not proved yet."
+  },
+  {
+   "title": "How the Claude Code team does code review",
+   "url": "https://claude.dev/blog/solving-code-review-at-anthropic",
+   "at": "2026-10-15",
+   "why": "Rare numbers from inside: what is merged without a person, and what never is."
+  }
+ ]
+}

@@ -516,6 +516,13 @@
 .in-topic::before { content: ""; width: 7px; height: 16px; background: var(--c); border-radius: 2px; }
 
 /* ---------- Everything on one topic ---------- */
+.now { padding: 20px 24px 22px; background: var(--c-soft); border: 2px solid var(--c); border-radius: 16px; } .high-contrast .now { background: var(--surface); border-color: var(--text-1); }
+.now-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 16px; } .now-head h2 { margin: 0; font-size: 24px; font-weight: 800; letter-spacing: -.025em; } .now-head span { font-size: 13px; font-weight: 600; color: var(--c-ink); }
+.now ul { display: grid; gap: 10px; margin: 12px 0 0; padding: 0; list-style: none; } .now li { font-size: 17px; line-height: 1.55; max-width: 68ch; } .now a { font-size: 13.5px; font-weight: 600; color: var(--c-ink); white-space: nowrap; text-underline-offset: 3px; }
+.picks { display: grid; margin: 0; padding: 0; list-style: none; counter-reset: pick; } .picks li { position: relative; padding: 14px 0 16px 44px; border-top: 1px solid var(--border-strong); counter-increment: pick; }
+.picks li::before { content: counter(pick); position: absolute; left: 0; top: 11px; font-size: 25px; font-weight: 850; line-height: 1.2; color: var(--c-ink); }
+.picks a { font-size: 18px; font-weight: 700; line-height: 1.35; letter-spacing: -.015em; color: var(--text-1); text-decoration: none; overflow-wrap: anywhere; } .picks a:hover { text-decoration: underline; text-underline-offset: 3px; } .picks p { margin: 4px 0 3px; font-size: 15px; line-height: 1.5; color: var(--text-2); }
+.tc-line { display: block; margin-top: 8px; font-size: 14px; font-weight: 550; line-height: 1.45; } .is-lead .tc-line { margin-top: 14px; font-size: 18px; }
 .topic-tools .move, .topic-tools .move > span { color: inherit; }
 .topic-main { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 40px; min-width: 0; }
 .parts { display: flex; gap: 6px; padding: 2px; }

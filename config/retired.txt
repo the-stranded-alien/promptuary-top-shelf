@@ -1,0 +1,356 @@
+# Topics that left the shelf. An address never dies: /t/<id> sends people to the second name, or to the first page.
+# id | where to ("-" for the first page) | why
+instagram | meta | Not about AI, nor a tool of the people who build with it
+piracy | - | Not about AI, nor a tool of the people who build with it
+facebook | meta | Not about AI, nor a tool of the people who build with it
+quant-trading | - | Not about AI, nor a tool of the people who build with it
+stripe | - | Not about AI, nor a tool of the people who build with it
+prediction-markets | - | Not about AI, nor a tool of the people who build with it
+net-neutrality-and-broadband | - | Not about AI, nor a tool of the people who build with it
+human-attention | - | Not about AI, nor a tool of the people who build with it
+spam-and-robocalls | - | Not about AI, nor a tool of the people who build with it
+dating-apps | - | Not about AI, nor a tool of the people who build with it
+russia-and-tech | - | Not about AI, nor a tool of the people who build with it
+fintech | - | Not about AI, nor a tool of the people who build with it
+remote-work | - | Not about AI, nor a tool of the people who build with it
+patents | - | Not about AI, nor a tool of the people who build with it
+peter-thiel | - | Not about AI, nor a tool of the people who build with it
+mastodon-and-the-fediverse | - | Not about AI, nor a tool of the people who build with it
+bluesky-and-at-protocol | - | Not about AI, nor a tool of the people who build with it
+taiwan | - | Not about AI, nor a tool of the people who build with it
+chinas-internet | - | Not about AI, nor a tool of the people who build with it
+productivity-apps | - | Not about AI, nor a tool of the people who build with it
+duolingo | - | Not about AI, nor a tool of the people who build with it
+stablecoins | - | Not about AI, nor a tool of the people who build with it
+universal-basic-income | - | Not about AI, nor a tool of the people who build with it
+fines-for-big-tech | - | Not about AI, nor a tool of the people who build with it
+warren-buffett | - | Not about AI, nor a tool of the people who build with it
+tariffs-and-tech | - | Not about AI, nor a tool of the people who build with it
+undersea-cables | - | Not about AI, nor a tool of the people who build with it
+bill-gates | - | Not about AI, nor a tool of the people who build with it
+african-tech | - | Not about AI, nor a tool of the people who build with it
+doge | - | Not about AI, nor a tool of the people who build with it
+discord | - | Not about AI, nor a tool of the people who build with it
+ethereum | - | Not about AI, nor a tool of the people who build with it
+bitcoin | - | Not about AI, nor a tool of the people who build with it
+crypto-industry | - | Not about AI, nor a tool of the people who build with it
+tiktok | - | Not about AI, nor a tool of the people who build with it
+ukraines-drones | - | Not about AI, nor a tool of the people who build with it
+open-letters | - | Not about AI, nor a tool of the people who build with it
+shopify-and-online-shops | - | Not about AI, nor a tool of the people who build with it
+spacex-and-money | spacex | Not about AI, nor a tool of the people who build with it
+britain-and-tech | - | Not about AI, nor a tool of the people who build with it
+uber-doordash-and-gig-apps | - | Not about AI, nor a tool of the people who build with it
+nasa | - | Not about AI, nor a tool of the people who build with it
+starlink | spacex | Not about AI, nor a tool of the people who build with it
+voyager | - | Not about AI, nor a tool of the people who build with it
+electric-cars | - | Not about AI, nor a tool of the people who build with it
+aviation-software | - | Not about AI, nor a tool of the people who build with it
+nasas-moon-programme | - | Not about AI, nor a tool of the people who build with it
+space-telescopes | - | Not about AI, nor a tool of the people who build with it
+satellites-and-orbits | - | Not about AI, nor a tool of the people who build with it
+starship | spacex | Not about AI, nor a tool of the people who build with it
+supersonic-and-electric-flight | - | Not about AI, nor a tool of the people who build with it
+trains-and-transport | - | Not about AI, nor a tool of the people who build with it
+artemis-ii | - | Not about AI, nor a tool of the people who build with it
+bicycles-and-small-machines | - | Not about AI, nor a tool of the people who build with it
+blue-origin | - | Not about AI, nor a tool of the people who build with it
+underwater-technology | - | Not about AI, nor a tool of the people who build with it
+fourier-and-signals | - | Not about AI, nor a tool of the people who build with it
+earth-observation | - | Not about AI, nor a tool of the people who build with it
+smart-farming | - | Not about AI, nor a tool of the people who build with it
+gene-editing | - | Not about AI, nor a tool of the people who build with it
+godel-and-logic | - | Not about AI, nor a tool of the people who build with it
+autonomous-trucks | self-driving-cars | Not about AI, nor a tool of the people who build with it
+netflix-and-streaming | - | Not about AI, nor a tool of the people who build with it
+maps-and-geography | - | Not about AI, nor a tool of the people who build with it
+spotify | - | Not about AI, nor a tool of the people who build with it
+interactive-explainers | - | Not about AI, nor a tool of the people who build with it
+comics-and-drawing | - | Not about AI, nor a tool of the people who build with it
+virtual-worlds | - | Not about AI, nor a tool of the people who build with it
+live-streaming | - | Not about AI, nor a tool of the people who build with it
+photography | - | Not about AI, nor a tool of the people who build with it
+image-formats | - | Not about AI, nor a tool of the people who build with it
+electronic-instruments | - | Not about AI, nor a tool of the people who build with it
+podcasts | - | Not about AI, nor a tool of the people who build with it
+fonts-from-the-past | - | Not about AI, nor a tool of the people who build with it
+colour-and-light | - | Not about AI, nor a tool of the people who build with it
+screen-recording | - | Not about AI, nor a tool of the people who build with it
+movie-and-film-apps | - | Not about AI, nor a tool of the people who build with it
+procedural-animation-in-browsers | - | Not about AI, nor a tool of the people who build with it
+music-production | - | Not about AI, nor a tool of the people who build with it
+iphone | - | Consumer hardware and hobbies
+vintage-computers | - | Consumer hardware and hobbies
+game-consoles | - | Consumer hardware and hobbies
+laptops | - | Consumer hardware and hobbies
+making-pcbs | - | Consumer hardware and hobbies
+e-ink-devices | - | Consumer hardware and hobbies
+televisions | - | Consumer hardware and hobbies
+teardowns | - | Consumer hardware and hobbies
+batteries | - | Consumer hardware and hobbies
+lenovo-hp-and-dell | - | Consumer hardware and hobbies
+cameras-you-can-hack | - | Consumer hardware and hobbies
+home-assistant | - | Consumer hardware and hobbies
+android-phones | - | Consumer hardware and hobbies
+right-to-repair | - | Consumer hardware and hobbies
+displays | - | Consumer hardware and hobbies
+smartwatches-and-health-trackers | - | Consumer hardware and hobbies
+handheld-pcs | - | Consumer hardware and hobbies
+solar-power | - | Consumer hardware and hobbies
+usb-and-cables | - | Consumer hardware and hobbies
+cassettes-discs-and-tape | - | Consumer hardware and hobbies
+headphones | - | Consumer hardware and hobbies
+lora-and-meshtastic | - | Consumer hardware and hobbies
+keyboards | - | Consumer hardware and hobbies
+framework-computers | - | Consumer hardware and hobbies
+sensors-and-lidar | - | Consumer hardware and hobbies
+steam-deck-and-steam-machine | - | Consumer hardware and hobbies
+vr-headsets | - | Consumer hardware and hobbies
+iphone-duo | - | Consumer hardware and hobbies
+geothermal-and-wind | - | Consumer hardware and hobbies
+space-hardware | - | Consumer hardware and hobbies
+heat-and-cooling | - | Consumer hardware and hobbies
+embedded-rust | rust | Consumer hardware and hobbies
+nintendo-switch-2 | - | Consumer hardware and hobbies
+pebbles-return | - | Consumer hardware and hobbies
+3d-printing | - | Consumer hardware and hobbies
+wi-fi-and-bluetooth | - | Consumer hardware and hobbies
+storage-drives | - | Consumer hardware and hobbies
+firmware | - | Consumer hardware and hobbies
+colette-kress | - | Consumer hardware and hobbies
+quantum-companies | quantum-computing | Consumer hardware and hobbies
+gpu-drivers | gpus | Consumer hardware and hobbies
+fusion | - | Consumer hardware and hobbies
+arduino-and-esp32 | - | Consumer hardware and hobbies
+massively-multiplayer-games | - | Games
+emulators | - | Games
+zelda-mario-and-pokemon | - | Games
+itch-io-and-small-games | - | Games
+pixel-art-and-retro-games | - | Games
+grand-theft-auto-vi | - | Games
+roguelikes-and-procedural-worlds | - | Games
+source-ports | - | Games
+chess-engines | - | Games
+physics-in-the-browser | - | Games
+archived-projects | - | Too small, too broad or too rarely in the news to fill a page
+dotfiles-and-setups | - | Too small, too broad or too rarely in the news to fill a page
+kanban-boards | - | Too small, too broad or too rarely in the news to fill a page
+commit-messages | - | Too small, too broad or too rarely in the news to fill a page
+hacker-culture | - | Too small, too broad or too rarely in the news to fill a page
+programming-books-and-courses | - | Too small, too broad or too rarely in the news to fill a page
+software-estimation | - | Too small, too broad or too rarely in the news to fill a page
+code-comments-and-naming | - | Too small, too broad or too rarely in the news to fill a page
+deep-modules-and-simple-code | - | Too small, too broad or too rarely in the news to fill a page
+feature-flags | - | Too small, too broad or too rarely in the news to fill a page
+code-playgrounds | - | Too small, too broad or too rarely in the news to fill a page
+phoenix-new-and-tidewave | elixir | Too small, too broad or too rarely in the news to fill a page
+decompiled-and-leaked-source | reverse-engineering | Too small, too broad or too rarely in the news to fill a page
+tech-blogging | - | Too small, too broad or too rarely in the news to fill a page
+hackathons | - | Too small, too broad or too rarely in the news to fill a page
+static-recompilation | - | Too small, too broad or too rarely in the news to fill a page
+bitbucket-and-atlassian | - | Too small, too broad or too rarely in the news to fill a page
+mail-and-calendars | - | Too small, too broad or too rarely in the news to fill a page
+unix | - | Too small, too broad or too rarely in the news to fill a page
+freebsd-and-openbsd | - | Too small, too broad or too rarely in the news to fill a page
+wayland | - | Too small, too broad or too rarely in the news to fill a page
+digital-preservation | - | Too small, too broad or too rarely in the news to fill a page
+unicode-and-time-zones | - | Too small, too broad or too rarely in the news to fill a page
+dropbox-and-file-sync | - | Too small, too broad or too rarely in the news to fill a page
+haiku-and-hobby-systems | - | Too small, too broad or too rarely in the news to fill a page
+routers | - | Too small, too broad or too rarely in the news to fill a page
+rss | - | Too small, too broad or too rarely in the news to fill a page
+media-servers | - | Too small, too broad or too rarely in the news to fill a page
+android-on-other-things | - | Too small, too broad or too rarely in the news to fill a page
+status-pages | - | Too small, too broad or too rarely in the news to fill a page
+gps-and-location | - | Too small, too broad or too rarely in the news to fill a page
+omarchy | - | Too small, too broad or too rarely in the news to fill a page
+barcodes-and-qr-codes | - | Too small, too broad or too rarely in the news to fill a page
+email-infrastructure | - | Too small, too broad or too rarely in the news to fill a page
+bank-and-airline-outages | - | Too small, too broad or too rarely in the news to fill a page
+ids-and-hashes | - | Too small, too broad or too rarely in the news to fill a page
+mqtt-and-iot | - | Too small, too broad or too rarely in the news to fill a page
+xmpp-irc-and-matrix | - | Too small, too broad or too rarely in the news to fill a page
+backups | - | Too small, too broad or too rarely in the news to fill a page
+printers | - | Too small, too broad or too rarely in the news to fill a page
+satellite-phones-and-mesh | - | Too small, too broad or too rarely in the news to fill a page
+remote-desktops | - | Too small, too broad or too rarely in the news to fill a page
+liquid-glass | - | Too small, too broad or too rarely in the news to fill a page
+payments-infrastructure | - | Too small, too broad or too rarely in the news to fill a page
+cloudflares-outages | cloudflare | Too small, too broad or too rarely in the news to fill a page
+homebrew-computers | - | Too small, too broad or too rarely in the news to fill a page
+the-aws-outage-of-october-2025 | aws | Too small, too broad or too rarely in the news to fill a page
+minios-changes | - | Too small, too broad or too rarely in the news to fill a page
+leaving-windows-10 | - | Too small, too broad or too rarely in the news to fill a page
+bluefin-bazzite-and-image-based-linux | linux-distributions | Too small, too broad or too rarely in the news to fill a page
+y2k-bugs | - | Too small, too broad or too rarely in the news to fill a page
+leaving-the-cloud | - | Too small, too broad or too rarely in the news to fill a page
+microsoft-outages | microsoft | Too small, too broad or too rarely in the news to fill a page
+smalltalk | - | Too small, too broad or too rarely in the news to fill a page
+forth | - | Too small, too broad or too rarely in the news to fill a page
+perl | - | Too small, too broad or too rarely in the news to fill a page
+sideloading | - | Too small, too broad or too rarely in the news to fill a page
+forms-and-dark-patterns | - | Too small, too broad or too rarely in the news to fill a page
+icons-and-typography | - | Too small, too broad or too rarely in the news to fill a page
+canvas-and-2d-graphics | - | Too small, too broad or too rarely in the news to fill a page
+web-components-and-widgets | - | Too small, too broad or too rarely in the news to fill a page
+web-platform-features | - | Too small, too broad or too rarely in the news to fill a page
+array-languages | - | Too small, too broad or too rarely in the news to fill a page
+bevy | - | Too small, too broad or too rarely in the news to fill a page
+xslt-and-what-browsers-drop | - | Too small, too broad or too rarely in the news to fill a page
+effect-systems | - | Too small, too broad or too rarely in the news to fill a page
+ada-and-spark | - | Too small, too broad or too rarely in the news to fill a page
+odin | - | Too small, too broad or too rarely in the news to fill a page
+jank-roc-and-unison | - | Too small, too broad or too rarely in the news to fill a page
+sqlite-in-the-browser | - | Too small, too broad or too rarely in the news to fill a page
+gleam | - | Too small, too broad or too rarely in the news to fill a page
+crystal-d-and-v | - | Too small, too broad or too rarely in the news to fill a page
+solid | - | Too small, too broad or too rarely in the news to fill a page
+web-performance | - | Too small, too broad or too rarely in the news to fill a page
+nim | - | Too small, too broad or too rarely in the news to fill a page
+content-management | - | Too small, too broad or too rarely in the news to fill a page
+localisation | - | Too small, too broad or too rarely in the news to fill a page
+2026-in-review | - | Too small, too broad or too rarely in the news to fill a page
+predictions-for-2027 | - | Too small, too broad or too rarely in the news to fill a page
+declaude-boycott | - | Too small, too broad or too rarely in the news to fill a page
+simon-willison | - | Too small, too broad or too rarely in the news to fill a page
+open-models-under-threat | - | Too small, too broad or too rarely in the news to fill a page
+license-plate-readers | - | Single incidents or subjects far from AI
+stalking-and-location | - | Single incidents or subjects far from AI
+social-media-bans-for-children | - | Single incidents or subjects far from AI
+cars-that-collect-data | - | Single incidents or subjects far from AI
+binance-hack | - | Single incidents or subjects far from AI
+fake-job-scams | - | Single incidents or subjects far from AI
+php2shell | - | Single incidents or subjects far from AI
+spyware-for-hire | - | Single incidents or subjects far from AI
+attacks-on-schools-and-hospitals | - | Single incidents or subjects far from AI
+copyfail-and-page-cache-bugs | - | Single incidents or subjects far from AI
+car-hacking | - | Single incidents or subjects far from AI
+old-bugs | - | Single incidents or subjects far from AI
+java4shell | - | Single incidents or subjects far from AI
+ansible-galaxy-breach | - | Single incidents or subjects far from AI
+salt-typhoon | - | Single incidents or subjects far from AI
+react2shell | react | Single incidents or subjects far from AI
+nemesiis | - | Single incidents or subjects far from AI
+signalgate | - | Single incidents or subjects far from AI
+notepad-plus-plus-and-hijacked-updates | - | Single incidents or subjects far from AI
+tea-app-breach | - | Single incidents or subjects far from AI
+bybit-hack | - | Single incidents or subjects far from AI
+factoring-and-rsa | cryptography | Single incidents or subjects far from AI
+randomness | - | Single incidents or subjects far from AI
+telegram | - | Single incidents or subjects far from AI
+signal | - | Single incidents or subjects far from AI
+security-advisories | - | Single incidents or subjects far from AI
+censorship-and-shutdowns | - | Single incidents or subjects far from AI
+chat-control | - | Single incidents or subjects far from AI
+digital-identity | - | Single incidents or subjects far from AI
+merkle-trees-and-transparency-logs | - | Single incidents or subjects far from AI
+encrypted-dns | - | Single incidents or subjects far from AI
+industrial-systems-security | - | Single incidents or subjects far from AI
+online-age-checks | - | Single incidents or subjects far from AI
+honeypots | - | Single incidents or subjects far from AI
+grapheneos | - | Single incidents or subjects far from AI
+police-technology | - | Single incidents or subjects far from AI
+pelicans-on-bicycles | - | Too few good stories to fill a page
+cohere-transcribe | - | Too few good stories to fill a page
+claude-desktop-device-checks | claude | Too few good stories to fill a page
+ai-music-bans | ai-music | Too few good stories to fill a page
+gpt-live | chatgpt | Too few good stories to fill a page
+muse-ember | meta | Too few good stories to fill a page
+gemini-omni | gemini | Too few good stories to fill a page
+gemini-helium | gemini | Too few good stories to fill a page
+gemini-live | gemini | Too few good stories to fill a page
+mistral-vibe | mistral | Too few good stories to fill a page
+dia-and-arc | - | Too few good stories to fill a page
+claude-artifacts | claude | Too few good stories to fill a page
+claude-code-leak | claude-code | Too few good stories to fill a page
+warehouse-robots | - | Too few good stories to fill a page
+ai-films-by-amateurs | ai-video | Too few good stories to fill a page
+vintage-language-models | - | Too few good stories to fill a page
+confidential-ai | - | Too few good stories to fill a page
+customer-support-agents | - | Too few good stories to fill a page
+robot-soldiers | - | Too few good stories to fill a page
+gpt-4-1 | - | Too few good stories to fill a page
+ai-bands-and-singers | ai-music | Too few good stories to fill a page
+robot-simulators | - | Too few good stories to fill a page
+fireworks-ai-breach | - | Too few good stories to fill a page
+mastra | - | Too few good stories to fill a page
+remote-sensing-models | - | Too few good stories to fill a page
+reka | - | Too few good stories to fill a page
+ai-action-plan | - | Too few good stories to fill a page
+nemochonk | - | Too few good stories to fill a page
+hierarchical-and-tiny-recursive-models | - | Too few good stories to fill a page
+claude-tag | claude | Too few good stories to fill a page
+openai-dots | openai | Too few good stories to fill a page
+apriel | - | Too few good stories to fill a page
+openai-voyager | openai | Too few good stories to fill a page
+demis-hassabis | - | Too few good stories to fill a page
+model-names | - | Too few good stories to fill a page
+vibe-coding-disasters | vibe-coding | Too few good stories to fill a page
+codestral-and-devstral | mistral | Too few good stories to fill a page
+chatgpt-agent | chatgpt | Too few good stories to fill a page
+ai-agents-that-write-about-people | - | Too few good stories to fill a page
+pion | - | Too few good stories to fill a page
+builder-ai | - | Too few good stories to fill a page
+red-hat-and-enterprise-linux-agents | - | Too few good stories to fill a page
+figure-robots | - | Too few good stories to fill a page
+workslop | - | Too few good stories to fill a page
+warp | - | Too few good stories to fill a page
+langlands-and-bsd-proofs | - | Too few good stories to fill a page
+the-illusion-of-thinking | - | Too few good stories to fill a page
+geoffrey-hinton | - | Too few good stories to fill a page
+openai-operator | openai | Too few good stories to fill a page
+email-agents | - | Too few good stories to fill a page
+r | - | Too few good stories to fill a page
+snowflake | - | Too few good stories to fill a page
+p-bqp-claim | - | Too few good stories to fill a page
+ai-trading-contests | - | Too few good stories to fill a page
+the-trace-act | - | Too few good stories to fill a page
+tesla-optimus | - | Too few good stories to fill a page
+privacy-in-training | - | Too few good stories to fill a page
+magistral | mistral | Too few good stories to fill a page
+context-rot | context-engineering | Too few good stories to fill a page
+model-deprecations | - | Too few good stories to fill a page
+ilya-sutskever | - | Too few good stories to fill a page
+safe-superintelligence | - | Too few good stories to fill a page
+goose | - | Too few good stories to fill a page
+small-samples-that-poison-models | data-poisoning | Too few good stories to fill a page
+unity | - | Too few good stories to fill a page
+neon-and-branching-databases | postgresql | Too few good stories to fill a page
+google-jules | - | Too few good stories to fill a page
+metrs-developer-study | - | Too few good stories to fill a page
+runway | ai-video | Too few good stories to fill a page
+colossus | - | Too few good stories to fill a page
+conductor | - | Too few good stories to fill a page
+veo-3 | veo-and-flow | Too few good stories to fill a page
+sora-2 | ai-video | Too few good stories to fill a page
+zapier | - | Too few good stories to fill a page
+apache-spark | - | Too few good stories to fill a page
+12-factor-agents | ai-agents | Too few good stories to fill a page
+the-95-report | - | Too few good stories to fill a page
+beads | - | Too few good stories to fill a page
+simulated-societies | - | Too few good stories to fill a page
+amp | - | Too few good stories to fill a page
+browserbase | browser-use | Too few good stories to fill a page
+stagehand | browser-use | Too few good stories to fill a page
+amazon-trainium | - | Too few good stories to fill a page
+self-driving-labs | - | Too few good stories to fill a page
+amazon-nova | - | Too few good stories to fill a page
+t3-code | - | Too few good stories to fill a page
+humane-and-rabbit | - | Too few good stories to fill a page
+seedream | - | Too few good stories to fill a page
+pay-per-crawl | - | Too few good stories to fill a page
+astro | - | Too few good stories to fill a page
+bigquery | - | Too few good stories to fill a page
+kokoro-and-small-voices | - | Too few good stories to fill a page
+microsoft-recall | - | Too few good stories to fill a page
+tab-completion-models | - | Too few good stories to fill a page
+1x-neo | - | Too few good stories to fill a page
+majorana-and-topological-qubits | quantum-computing | Too few good stories to fill a page
+google-willow | quantum-computing | Too few good stories to fill a page
+hunyuanvideo | - | Too few good stories to fill a page
+bolt-and-v0 | - | Too few good stories to fill a page
+sesame-and-lifelike-voices | - | Too few good stories to fill a page
+agent-marketplaces | - | Too few good stories to fill a page
+ai21-jamba | - | Too few good stories to fill a page
+factory-droids | - | Too few good stories to fill a page
+modal | - | Too few good stories to fill a page

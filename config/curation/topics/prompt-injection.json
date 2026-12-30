@@ -1,0 +1,32 @@
+{
+ "updated": "2026-12-30",
+ "line": "GitLab hid instructions for AI agents in its own pages, and has now switched them off.",
+ "now": [
+  {
+   "text": "GitLab 19.2 and later had a hidden block that told AI agents to use its own command line tool. After a complaint it's off by default since 18 December.",
+   "url": "https://blog.dera.page/posts/gitlab-pushes-a-prompt-injection-to-every-instance"
+  },
+  {
+   "text": "A scan of 217 million web pages found only 30 sites that tried an injection in their headers, and 22 of those were jokes.",
+   "url": "https://www.signalscorps.com/blog/prompt-injection-in-http-headers"
+  },
+  {
+   "text": "The danger comes from the user's side: told to follow what a site says to AI agents, 4 of 6 test runs obeyed. Without that sentence, none did.",
+   "url": "https://www.signalscorps.com/blog/prompt-injection-in-http-headers"
+  }
+ ],
+ "picks": [
+  {
+   "title": "Prompt injection in HTTP headers: what 217 million web responses show",
+   "url": "https://www.signalscorps.com/blog/prompt-injection-in-http-headers",
+   "at": "2026-10-15",
+   "why": "Replaces guesses with a count, and ends with four things you can do."
+  },
+  {
+   "title": "GitLab pushes a prompt injection to every instance",
+   "url": "https://blog.dera.page/posts/gitlab-pushes-a-prompt-injection-to-every-instance",
+   "at": "2026-12-10",
+   "why": "A case where the instructions came from the maker of the software, not from an attacker."
+  }
+ ]
+}

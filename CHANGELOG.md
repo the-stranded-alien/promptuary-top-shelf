@@ -2,6 +2,13 @@
 
 Readers see the short version of this in Settings → Versions (`src/lib/releases.ts`). New days and topics are not a release.
 
+## 0.4.0 (2026-12-30)
+
+- A quality bar (`LEAST`, `worth()` in `scripts/core.mjs`): 10 votes for Hacker News (25 for Show HN, 60 for Ask HN and videos) and Hugging Face papers, 25 on DEV, 300 stars for a repository in the news, 500 for a project. No repackaged models, jailbreaks or ways around payment.
+- 354 topics left the shelf (`config/retired.txt`); their addresses send people on.
+- A curator: `config/curation/` (hidden and placed stories, "What matters now" and "Worth your time"), `npm run review`, `npm run curate:publish`, and the skill `curate-shelf` for the daily Claude task.
+- Shorter lists on a topic; releases only from its best-known projects, without test versions.
+
 ## 0.3.0 (2026-12-30)
 
 - Our own dropdown and date picker (`Select`, `DayPicker`, from `brand/templates/pickers`) in place of the browser's.

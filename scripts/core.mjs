@@ -73,6 +73,21 @@ export function heatOf({ from, points = 0, comments = 0 }) {
   return Math.max(0.3, base + k * Math.log1p(points + comments / 2));
 }
 
+// Ways around a price, a limit or a lock: popular, and no use to our readers
+export const JUNK = /jailbreak|bypass|crack(ed|er)?\b|nulled|unlimited|free[- ](claude|gpt|codex|api)|zero[- ]token|account (pool|switch|manag)|multi-account|\brelay\b|leaked|system prompts of|cheat|undetected|reset (the )?trial|\bvpn\b|airdrop/i;
+/** The least it takes to be on the shelf. Labs, blogs and news sites were chosen one by one, so what they write passes. */
+export const LEAST = { hn: 10, hf: 10, dev: 25, repo: 300, model: 75, project: 500 };
+const COPY = /\b(gguf|awq|gptq|mlx|nvfp4|fp8|int[48]|w\d+a\d+|\d-?bit|comfyui|abliterated|uncensored|heretic|onnx|lora|repack\w*)\b/i;
+/** Most of the letters are ones an English reader can read. */
+export const readable = (text) => { const letters = text.match(/\p{L}/gu) ?? []; return letters.filter((c) => /\p{Script=Latin}/u.test(c)).length >= letters.length * 0.7; };
+export function worth({ from, points = 0, title, url = '' }) {
+  if (!readable(title)) return false;
+  if ((from === 'repo' || from === 'model') && JUNK.test(title)) return false;
+  if (from === 'model' && COPY.test(title)) return false; // somebody else's model, packed again
+  if (from === 'hn' && points < (/^ask hn|\[video\]$|youtube\.com|youtu\.be/i.test(`${title}`) || /youtu\.?be/.test(url) ? 60 : /^show hn/i.test(title) ? 25 : LEAST.hn)) return false;
+  return points >= (LEAST[from] ?? 0) || !(from in LEAST);
+}
+
 /** The same page found twice is one story, with the most votes it got anywhere. */
 export function mergeStories(list) {
   const by = new Map();

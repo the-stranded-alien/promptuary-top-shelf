@@ -1,0 +1,32 @@
+{
+ "updated": "2026-12-30",
+ "line": "Someone copied code of two Gemini models from a test environment on 24 and 25 December.",
+ "now": [
+  {
+   "text": "Google says an intruder used an employee's credential to copy code of Gemini 4 Hydrogen and Gemini 4 Carbon from a separate test environment. It found no sign that customer or training data was reached.",
+   "url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment"
+  },
+  {
+   "text": "Since 27 December its newest models refuse to help break widely used cryptography. Moving to post-quantum encryption is still supported.",
+   "url": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini"
+  },
+  {
+   "text": "Gemini Helium matches Hydrogen's best intelligence score with over 40% fewer output tokens, says Google.",
+   "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-post-training-qa-melvin-johnson"
+  }
+ ],
+ "picks": [
+  {
+   "title": "Unauthorized exfiltration from a testing environment",
+   "url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment",
+   "at": "2026-12-29",
+   "why": "Google's own account of the theft: what was taken, and what it says was not."
+  },
+  {
+   "title": "How Gemini got back to the frontier",
+   "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-post-training-qa-melvin-johnson",
+   "at": "2026-12-22",
+   "why": "The head of post-training on what they rebuilt, and how they measure agents that stop early or do too much."
+  }
+ ]
+}

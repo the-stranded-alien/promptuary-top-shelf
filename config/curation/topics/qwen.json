@@ -1,0 +1,34 @@
+{
+ "updated": "2026-12-30",
+ "line": "Qwen4-35B-A3B reads a million tokens and runs at home, under Apache 2.0.",
+ "now": [
+  {
+   "text": "Qwen4-35B-A3B has 35 billion parameters but uses 3 billion at a time, takes text, images and video, and reads about a million tokens.",
+   "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B"
+  },
+  {
+   "text": "One daily user gets about 130 tokens a second from it at home. It overthinks unless thinking is set to low.",
+   "url": "https://devnull.land/qwen4-glimmer-dec"
+  }
+ ],
+ "picks": [
+  {
+   "title": "Qwen4-35B-A3B",
+   "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+   "at": "2026-12-03",
+   "why": "The model itself, with settings and examples."
+  },
+  {
+   "title": "Local daily drivers: Qwen 4 and Muse Glimmer 1.5",
+   "url": "https://devnull.land/qwen4-glimmer-dec",
+   "at": "2026-12-24",
+   "why": "Honest notes from daily use, with the settings that stopped the model from looping."
+  },
+  {
+   "title": "We backdoored an open-weight model in a day",
+   "url": "https://quesma.com/blog/backdooring-open-weight-models",
+   "at": "2026-12-25",
+   "why": "They did it to this very model. A good reason to check who made the version you download."
+  }
+ ]
+}

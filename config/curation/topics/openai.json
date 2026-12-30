@@ -1,0 +1,32 @@
+{
+ "updated": "2026-12-30",
+ "line": "Its own study shows how hard it is for researchers to follow what their agents decide.",
+ "now": [
+  {
+   "text": "OpenAI asked 94 of its researchers about their own recent Codex sessions. In 43% of the answers they weren't sure what the agent had done.",
+   "url": "https://openai.com/index/human-oversight-of-ai-research/"
+  },
+  {
+   "text": "Codex mentioned just under half of its design decisions in its final answer, while it made 16 times as many in November as in April.",
+   "url": "https://openai.com/index/human-oversight-of-ai-research/"
+  },
+  {
+   "text": "It also released mcpfs, a demo that shows MCP servers to an agent as ordinary files and scripts.",
+   "url": "https://github.com/openai/mcpfs"
+  }
+ ],
+ "picks": [
+  {
+   "title": "Staying in the loop: measuring human oversight of AI research",
+   "url": "https://openai.com/index/human-oversight-of-ai-research/",
+   "at": "2026-12-18",
+   "why": "Real data on a question most teams only have opinions about: do people still know what their agents do?"
+  },
+  {
+   "title": "Inside the Codex sandbox",
+   "url": "https://openai.com/index/inside-the-codex-sandbox",
+   "at": "2026-11-18",
+   "why": "How it limits commands on macOS, Linux and Windows without a virtual machine."
+  }
+ ]
+}

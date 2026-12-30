@@ -1,0 +1,32 @@
+{
+ "updated": "2026-12-30",
+ "line": "Better than 5.5 at vision, front ends and documents, at the same price, with stricter limits.",
+ "now": [
+  {
+   "text": "It costs $4 per million tokens in and $20 out, the same as Opus 5.5. Thinking can't be turned off.",
+   "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
+  },
+  {
+   "text": "Anthropic reports 73.0% on Terminal-Bench 4.1, against 69.2% for Opus 5.5, and more false alarms when it looks for security holes.",
+   "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
+  },
+  {
+   "text": "In long Claude Code sessions it reads more files again after its memory is shortened: about 39,000 characters in the first turn, against 11,000 for Opus 5.5.",
+   "url": "https://www.dbreunig.com/2026/12/29/can-you-master-a-tool-you-can-t-understand.html"
+  }
+ ],
+ "picks": [
+  {
+   "title": "Claude Opus 5.6 and Sonnet 5.6",
+   "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+   "at": "2026-12-21",
+   "why": "The announcement: prices, benchmarks, and a plain list of what is blocked."
+  },
+  {
+   "title": "Claude Sonnet 5.6 and Opus 5.6",
+   "url": "https://simonwillison.net/2026/Dec/21/claude-5-6",
+   "at": "2026-12-21",
+   "why": "Independent tests on the first day, including what it was bad at."
+  }
+ ]
+}

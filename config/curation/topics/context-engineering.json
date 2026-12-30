@@ -1,0 +1,28 @@
+{
+ "updated": "2026-12-30",
+ "line": "The advice has turned around: newer models do better with fewer instructions.",
+ "now": [
+  {
+   "text": "Anthropic removed over 80% of Claude Code's system prompt for its Claude 5 models and measured no loss in coding.",
+   "url": "https://claude.dev/blog/the-new-rules-of-context-engineering-for-claude-5-generation-models/"
+  },
+  {
+   "text": "How a tool shortens long sessions matters too. After a change in December, Claude Code keeps pointers to files instead of notes about them.",
+   "url": "https://www.dbreunig.com/2026/12/29/can-you-master-a-tool-you-can-t-understand.html"
+  }
+ ],
+ "picks": [
+  {
+   "title": "The new rules of context engineering for Claude 5 generation models",
+   "url": "https://claude.dev/blog/the-new-rules-of-context-engineering-for-claude-5-generation-models/",
+   "at": "2026-07-24",
+   "why": "Six habits to drop, each with the old and the new version side by side."
+  },
+  {
+   "title": "Can you master a tool you can't understand?",
+   "url": "https://www.dbreunig.com/2026/12/29/can-you-master-a-tool-you-can-t-understand.html",
+   "at": "2026-12-29",
+   "why": "Measures what really stays in the context after a long session is shortened."
+  }
+ ]
+}

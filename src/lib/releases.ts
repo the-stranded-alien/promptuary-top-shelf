@@ -3,6 +3,17 @@ export interface Release { version: string; date: string; title: string; notes: 
 
 export const RELEASES: Release[] = [
   {
+    version: '0.4.0',
+    date: '2026-12-30',
+    title: 'Fewer and better',
+    notes: [
+      'A story now needs real interest before it is shown, and thousands of weak stories and projects are gone.',
+      'The biggest topics say what matters now, with a source for every sentence, and what is worth your time.',
+      'About 350 topics that had little to do with AI, or little to read, have left the shelf.',
+      'From now on AI goes through the shelf every morning: it takes out what is useless and adds what is missing.',
+    ],
+  },
+  {
     version: '0.3.0',
     date: '2026-12-30',
     title: 'Pickers that belong here',

@@ -54,6 +54,7 @@ export function PlaceCard({ topic: t, size }: { topic: Topic; size: Size }) {
         <span className="tc-top"><span className="tc-rank"><span className="sr-only">Number </span>{t.place}</span>{t.rank > 0 && t.rank <= 50 && <span className="move is-hot">{t.rank} today</span>}<Months levels={t.months} /></span>
         <h3><span className="title-link">{t.name}</span></h3>
         <span className="tc-blurb">{t.blurb}</span>
+        {t.line && size !== 'small' && <span className="tc-line">{t.line}</span>}
         <span className="tc-when">{when.now && <span className="dot" aria-hidden="true" />}{when.text}</span>
         <span className="tc-foot"><span className="tc-group">{group.label}</span><span>{count(t.total, 'story', 'stories')}{t.made > 2 && size !== 'small' ? `, ${count(t.made, 'project')}` : ''}</span></span>
       </Link>

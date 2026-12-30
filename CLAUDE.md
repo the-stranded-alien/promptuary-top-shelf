@@ -4,7 +4,7 @@
 
 ## The daily run
 
-`.github/workflows/deploy.yml` runs at 08:00 in India (GitHub often starts it some minutes late, and it takes about half an hour), and at 10:00 again only if that day has no ranking yet: collect → rank → refresh projects → check → build → commit `data/` → deploy. **No AI is involved.** It pushes by itself, so **`git pull` before working here and again before pushing**. If Hacker News or 40% of the sources don't answer, nothing is written, the run fails, and yesterday's shelf stays. Missed days are ranked by the next run, up to two back.
+`.github/workflows/deploy.yml` runs at 08:00 in India (GitHub often starts it some minutes late, and it takes about half an hour), and at 10:00 again only if that day has no ranking yet: collect → rank → refresh projects → check → build → commit `data/` → deploy. No AI is involved in this run. It pushes by itself, so **`git pull` before working here and again before pushing**. If Hacker News or 40% of the sources don't answer, nothing is written, the run fails, and yesterday's shelf stays. Missed days are ranked by the next run, up to two back.
 
 - `config/sources.json`: feeds, timezone, sites never linked. `scripts/sources.mjs`: Hacker News, GitHub, Hugging Face, DEV and the feeds, with their minimum votes and a filter for spam.
 - `config/topics/*.txt`: the topics, one a line: `Name | other names; other names | What it is.` The syntax of names is explained in `scripts/core.mjs` (`=` keeps capitals, `+` needs a word nearby, `!` before the name means the bare name doesn't count).
@@ -15,6 +15,15 @@
 - `scripts/history.mjs` brought in the stories from January 2025 to November 2026, once: Hacker News from 10 points, Hugging Face papers from 5 votes, DEV from 40 reactions. Days before the first file in `data/days` are ranked by the build (`countPast`).
 - `data/items/<day>.jsonl` are the stories, `data/days/<day>.json` a day's ranking. `data/report.json` lists sources that failed and names no topic covers.
 
+## The curator
+
+A Claude cloud task runs every day at 09:30 in India and follows `.claude/skills/curate-shelf/SKILL.md`: take out, find, write, publish. **Don't add everything blindly** is the owner's rule: fewer and better.
+
+- `config/curation/hidden.txt` (never shown or counted, everywhere or on one topic), `placed.txt` (stories whose title doesn't name their topic), `topics/<id>.json` (`line`, `now`, `picks`; `now` and `line` disappear after 45 days, `NOW_DAYS`).
+- `config/retired.txt`: topics that left. Their lines stay in `config/topics`, and the build writes a page that sends people on.
+- The bar for everything is `LEAST`, `worth()` and `JUNK` in `scripts/core.mjs`. Collecting stays wide and nothing stored is deleted: `loadStories()` leaves out what doesn't pass.
+- `npm run review` prepares the day, `npm run review -- <id>` one topic. `npm run curate:publish -- "Curated: …"` (`--dry` to try) is the only way the task publishes: it refuses other files. Its logs are in `data/curator/`.
+
 **Rules**
 
 - **A topic's id (its name as an address) can never change or go away once it was ranked.** `npm run check:data` refuses it. Add names to a topic freely.
@@ -24,7 +33,7 @@
 
 ## Adding topics (worth doing every few weeks)
 
-New names don't appear by themselves. Look at `uncovered` in `data/report.json`, add a line (and a guide with its products if it matters), then try it: `npm run try -- "A headline"` and `npm run try -- --topic <id>`. An everyday word needs `=` and `+`.
+The curator does this too. Look at `uncovered` in `data/report.json`, add a line (and a guide with its products if it matters), then try it: `npm run try -- "A headline"` and `npm run try -- --topic <id>`. An everyday word needs `=` and `+`.
 
 ## Layout
 
