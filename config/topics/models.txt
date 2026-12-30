@@ -106,3 +106,38 @@ Classifiers | classifier; text classification; content moderation; moderation + 
 Model personalities | personality + ai|claude|gpt|model|chatgpt; character training; claude s constitution; model spec | How a model talks, and who decides.
 Model names | naming + model|gpt|claude|openai|gemini|ai; model names; name + model|gpt|gemini | Astra, Fable, Hydrogen, NemoChonk. Who picks these?
 Model knowledge | knowledge cutoff; memorization; memorize + llm|model|models|training; memorized; factual knowledge | What a model knows, and what it copied.
+GPT-4.5 | gpt 4.5 | OpenAI's largest chat model of early 2025.
+GPT-4.1 | gpt 4.1 | OpenAI's 2025 models for developers, with a long context.
+GPT-4o | gpt 4o; 4o image | OpenAI's all-round model of 2024 and 2025, and its image maker.
+OpenAI o-series | =o1 + openai|model|preview|pro; =o3 + openai|model|mini|pro|arc|agi; =o4 mini; o3 mini; o1 pro; o3 pro | OpenAI's first models that think before they answer.
+GPT-5.1 to 5.5 | gpt 5.1; gpt 5.2; gpt 5.3; gpt 5.4; gpt 5.5 | The updates to GPT-5 that followed it.
+GPT-Live | gpt live | OpenAI's model for live conversation.
+Claude 3.5 and 3.7 | claude 3.5; claude 3.7; sonnet 3.5; sonnet 3.7; 3.7 sonnet; 3.5 sonnet | The Claude models that made AI coding popular.
+Claude 4 | claude 4; claude sonnet 4; claude opus 4; sonnet 4; opus 4; opus 4.1 | Anthropic's models of May 2025.
+Claude 4.5 | claude 4.5; sonnet 4.5; opus 4.5 | Anthropic's models of late 2025.
+Claude Opus 4.6 to 4.8 | opus 4.6; opus 4.7; opus 4.8; sonnet 4.6 | Anthropic's large models of early 2026.
+Claude Opus 5 | =Opus 5; claude opus 5 | Anthropic's large model before Opus 5.5.
+Gemini 2.5 | gemini 2.5 | Google's thinking models of 2025.
+Gemini 2.0 | gemini 2.0; gemini 2 + google|flash|pro | Google's models of early 2025.
+Llama 4 | llama 4 | Meta's open models of April 2025, and the row over their scores.
+Kimi K2 | kimi k2 | Moonshot's open model with a trillion parameters.
+Kimi K3 | kimi k3 | Moonshot's open model of 2026.
+Qwen3 | qwen3; qwen 3 | Alibaba's open models of 2025, in every size.
+Qwen3.5 to 3.8 | qwen3.5; qwen3.6; qwen3.7; qwen3.8; qwen 3.5; qwen 3.6; qwen 3.7; qwen 3.8 | Alibaba's open models of 2026.
+Qwen2.5 and QwQ | qwen2.5; qwen 2.5; =QwQ | Alibaba's open models of late 2024 and early 2025.
+DeepSeek V3 | deepseek v3; deepseek v3.1; deepseek v3.2 | The open model that showed how cheaply a large one can be trained.
+Grok 3 | grok 3 | xAI's model of February 2025.
+Grok 4 | grok 4 | xAI's model of July 2025.
+Gemma 3 | gemma 3; gemma3; gemma 3n | Google's small open models of 2025.
+Gemma 4 | gemma 4; gemma4 | Google's small open models of 2026.
+Codestral and Devstral | codestral; devstral | Mistral's models for writing code.
+Magistral | magistral | Mistral's first reasoning models.
+BitNet and 1-bit models | bitnet; 1 bit llm; 1 bit model; bonsai + 1|bit|27b|8b|model | Models whose weights take a bit or two each.
+Vintage language models | history llm; vintage language model; timecapsulellm; pre 1913 text; trained on 1800s | Models that only know the past.
+Tiny language models | tiny language model; tiny llm; tinystories; tiny model | Models small enough to understand, or to run anywhere.
+!Mercury | =Mercury + diffusion|inception|llm|coder|model | Fast language models that write all at once.
+GLM-5 | glm 5; glm 5.1; glm 5.2 | Z.ai's open models of 2026.
+Humanity's Last Exam | humanity's last exam; humanitys last exam; =HLE | A test of the hardest questions experts could write.
+ARC-AGI | arc agi; arc prize | Puzzles that are easy for people and hard for AI.
+LMArena | lmarena; lm arena; chatbot arena | The site where people vote for the better answer.
+Pelicans on bicycles | pelican + bicycle|svg|riding|llm; pelicans + bicycles|bicycle | Simon Willison's drawing test for models.

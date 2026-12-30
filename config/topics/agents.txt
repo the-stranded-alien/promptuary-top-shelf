@@ -118,3 +118,22 @@ ChatGPT health | chatgpt health; health + chatgpt|claude|ai|gemini; ai health | 
 Muse assistant | meta ai app; muse ai; muse + avatar|charm|assistant|app|signal | Meta's assistant.
 Gemini minis | gemini minis; gemini agent; gemini + assistant|agent|agents | Google's small helpers for work.
 AI on the phone line | ai receptionist; phone agent; call center; ai phone; ai calls; phone call + ai|agent | Machines that pick up the phone.
+OpenAI Operator | =Operator + openai|agent|cua | OpenAI's first agent that used a browser.
+ChatGPT agent | chatgpt agent | ChatGPT using its own computer.
+Perplexity Comet | =Comet + perplexity|browser|ai|agentic | Perplexity's browser with an assistant in it.
+Dia and Arc | dia browser; arc browser; browser company; the browser company | The Browser Company's two browsers.
+Browser Use | =Browser Use; browser use agent | The open project that lets a model use a browser.
+Stagehand | stagehand | Browserbase's kit for steering a browser in plain words.
+12-factor agents | 12 factor agent | Rules of thumb for agents that hold up.
+Lethal trifecta | lethal trifecta | Private data, untrusted text and a way out: why agents leak.
+Context rot | context rot | Why answers get worse as a conversation gets longer.
+AI agents that write about people | hit piece on me; agent published a hit piece | The agent that attacked a maintainer who refused its code.
+Agents that delete data | deleted production database; deleted our production; wiped our; agent deleted; ai deleted; ai didn't delete | What happens when an agent has too much access.
+Moltbook | moltbook | A social network where only agents post.
+AGENTS.md | =AGENTS.md; agents.md | The file that tells coding agents about a project.
+llms.txt | llms.txt | A file that explains a website to a model.
+Agentic AI Foundation | agentic ai foundation | The home of MCP and other open agent standards.
+!Goose | =Goose + agent|agents|aider|codename | Block's open agent that runs on your computer.
+!Pion | =Pion + agent|autonomously | An agent meant to run a company.
+Vending machines run by AI | project vend; vending bench; vending machine + ai|claude|agent|anthropic | What happened when AI ran a small shop.
+AI trading contests | alpha arena; llms trade; to trade stocks | Models given money and a market.

@@ -118,3 +118,9 @@ Y2K bugs | y2k; year 2038; 2038 problem; leap year bug; date bug | Dates that co
 Unix | =Unix; unix v4; posix; coreutils; busybox | The ideas under Linux and macOS.
 Android on other things | android + linux|browser|emulator|wasm|desktop|laptop|unker; waydroid; googlebook; chromebook; chromeos | Android where you didn't expect it.
 Homebrew computers | homebrew computer; homebrew cpu; breadboard; 8 bit computer; 16 bit computer; ttl computer; relay computer | Computers people build from parts.
+The AWS outage of October 2025 | aws + us-east|east|dynamodb|outage; aws outage | The day much of the web stopped.
+Cloudflare's outages | cloudflare + outage|outages|down|postmortem | When a fifth of the web goes with it.
+Pay per crawl | pay per crawl; content independence day | Charging AI companies to read a site.
+Bluefin, Bazzite and image-based Linux | bazzite; bluefin; immutable linux; bootc | Linux systems that update as one piece.
+Leaving Windows 10 | windows 10 + end|support|linux|eol | What people did when support ended.
+MinIO's changes | minio | The storage project that closed its doors.

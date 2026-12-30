@@ -61,3 +61,16 @@ Animals and AI | animal + ai|language|communication; whale + ai|language; dolphi
 Blue Origin | blue origin; new glenn; blue moon | Jeff Bezos's rocket company.
 NASA's Moon programme | artemis; lunar + base|lander|surface|rover; moon + base|landing|nasa|lander | Going back, slowly.
 Voyager | voyager 1; voyager 2 | The farthest thing we've made, now about a light day away.
+AlphaEvolve | alphaevolve; openevolve | Google's agent that finds better algorithms.
+AlphaFold | alphafold; openfold | The model that predicts the shape of proteins.
+AlphaGenome | alphagenome; evo 2 + genome|dna|arc | Models that read DNA.
+AI at the Maths Olympiad | imo + gold|openai|deepmind|gemini|ai|2025; math olympiad; international mathematical olympiad | The summer AI won gold.
+Erdős problems | erdos; erdős | Old puzzles that AI has begun to solve.
+1X Neo | 1x + neo|robot|humanoid; =NEO + robot|humanoid|home | A humanoid sold for the home.
+Figure robots | figure ai; figure 02; figure 03; =Figure + humanoid|robot|helix|bmw | Humanoids for factories and homes.
+Unitree | unitree | The affordable robots from Hangzhou.
+Tesla Optimus | optimus + tesla|robot|musk | Tesla's humanoid.
+AI co-scientists | co scientist; ai scientist; ai scientists; futurehouse | Systems that suggest and test ideas.
+Artemis II | artemis ii; artemis 2; =Orion + nasa|moon|artemis | People around the Moon again.
+Majorana and topological qubits | majorana; topological qubit | Microsoft's disputed quantum chip.
+Google Willow | willow + google|quantum|chip | The quantum chip that claimed a big step.

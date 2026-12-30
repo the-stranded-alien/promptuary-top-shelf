@@ -90,3 +90,15 @@ Stalking and location | location tracking; airtag; geolocate; geolocation; locat
 Cars that collect data | connected car; car + data|privacy|subscription|software; vehicle + data|privacy | What your car says about you.
 Digital identity | digital identity; eudi; digital wallet; world id; proof of personhood; identity verification | Showing who you are online.
 Police technology | police + ai|drone|camera|surveillance|facial|software; axon + police|ai; predictive policing; ice + surveillance|palantir|app|data | What officers buy.
+The npm worm | shai hulud; npm worm | The attack that spread from package to package.
+CopyFail and page-cache bugs | copyfail; copy fail + linux|kernel; dirty frag; dirtyfrag | Linux bugs that give anyone full control.
+React2Shell | react2shell; react server components + vulnerability|rce|critical | The hole in React's server components.
+Project Glasswing | glasswing | Anthropic's programme to secure important software.
+AI scrapers | ai crawler; ai crawlers; ai scraper; ai scrapers; anubis + ai|scraper|bot|crawler; llm crawlers | The bots that read the whole web, and how sites defend themselves.
+Tea app breach | tea app | The dating-safety app that leaked its users' photos.
+Signalgate | signalgate; signal chat + war|hegseth|atlantic|plans | The war plans sent to a journalist.
+Bybit hack | bybit | The largest theft in crypto.
+Salt Typhoon | salt typhoon | The hackers inside phone companies.
+Microsoft Recall | =Recall + microsoft|windows|copilot|screenshots | The Windows feature that photographs your screen.
+Notepad++ and hijacked updates | notepad++ + hijacked|hacked|compromised|update|attack | When the updater itself is the attack.
+LiteLLM and AI supply chain attacks | litellm + malicious|compromised|attack|pypi; trivy + compromised|attack | Poisoned packages in AI projects.

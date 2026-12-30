@@ -122,3 +122,33 @@ CRM and marketing tools | hubspot; =CRM; mailchimp; marketing automation; email 
 Consulting and AI | deloitte; mckinsey; accenture; pwc; kpmg; consulting + ai|firm; consultancy + ai | Advice about machines, from people.
 Insurance and AI | insurance + ai|cyber|claims|data|breach; insurer + ai|cyber | Pricing a new kind of risk.
 Housing and AI | real estate + ai|agent|app; rent + ai|algorithm|software; realpage; zillow | Homes, priced by software.
+Meta's superintelligence team | meta superintelligence; superintelligence lab; meta + poaching|poach|100m|superintelligence | The hiring spree with nine-figure offers.
+Thinking Machines Lab | thinking machines; mira murati | Mira Murati's AI company.
+AI 2027 | ai 2027 | The forecast everyone argued about.
+OpenAI's move to a for-profit | openai + nonprofit|non-profit|profit|restructuring|recapitalization | How OpenAI changed what it is.
+Musk against OpenAI | musk + openai|altman | The feud, in court and out.
+Anthropic and the Pentagon | anthropic + pentagon|hegseth|military|war|dod|supply | The argument over what an army may do with Claude.
+Anthropic's book settlement | anthropic + books|authors|settlement|pirated | The $1.5 billion deal with authors.
+OpenAI and Microsoft | openai + microsoft | The partnership that made both, and its strains.
+AI in schools | ai + schools|classroom|teachers|students|homework|exam; chatgpt + students|homework|cheating|essay | Homework, exams and teaching after ChatGPT.
+AI therapy and harm | chatgpt + suicide|psychosis|delusions|death; ai psychosis; chatbot + suicide|teen|psychosis; character.ai | When a conversation with AI goes badly.
+The 95% report | 95% of + ai|generative|pilots|companies; genai divide | The MIT study that said most AI projects fail.
+AI fatigue | tired of ai; sick of ai; ai fatigue; bored of ai; hate ai; hates ai; ai hater; anti ai; llm burnout; tired of talking to ai | People who have had enough.
+AI features nobody asked for | ai features; force feeding of ai; ai down our throats; disable ai; ai in everything | Buttons that appear in every app.
+AI and the open web | google zero; ai overviews; killing the web; ai mode + google|search; dead internet | What happens to sites when AI gives the answer.
+Workslop | workslop | AI-made work that others have to fix.
+AI action plan | ai action plan; ai executive order; ai moratorium | America's plan to win at AI.
+!DOGE | =DOGE + ai|data|software|code|treasury|engineer|access|government|federal|social | Software people inside the US government.
+Tariffs and tech | tariff + chip|tech|apple|iphone|electronics|semiconductor|nintendo|prices; tariffs + chip|chips|tech|apple|iphone|electronics|semiconductors|nintendo | What trade taxes did to devices.
+Ilya Sutskever | sutskever | OpenAI's former chief scientist, now at his own lab.
+Geoffrey Hinton | geoffrey hinton; hinton + ai|nobel|weights|godfather | The Nobel winner who warns about his own field.
+Simon Willison | simon willison; simonw | The blogger who tries every model.
+Demis Hassabis | hassabis | He built Google DeepMind and won a Nobel for AlphaFold.
+Satya Nadella | nadella | The head of Microsoft.
+Mark Zuckerberg | zuckerberg | The head of Meta.
+Peter Thiel | peter thiel; thiel | The investor behind Palantir.
+Builder.ai | builder.ai | The AI company that turned out to be engineers.
+Ads in AI assistants | ads in chatgpt; chatgpt ads; ads + chatgpt|openai|gemini|claude|perplexity; ad supported + ai|chat | How free assistants pay for themselves.
+OpenAI's acquisitions | openai + acquire|acquires|acquisition|buys | The companies OpenAI bought.
+AI circular deals | circular + ai|nvidia|openai|deals|financing; round tripping + ai|nvidia | Chipmakers investing in their own customers.
+Bill Gates | bill gates | What Microsoft's founder says now.

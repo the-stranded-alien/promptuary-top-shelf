@@ -8,18 +8,18 @@ import { get } from './net.mjs';
 import { cleanUrl, robotsAllow } from './core.mjs';
 
 const DAY = 86_400_000;
-const squash = (s) => s.replace(/\s+/g, ' ').trim();
+export const squash = (s) => s.replace(/\s+/g, ' ').trim();
 const plain = (html) => squash(parseHTML(`<!doctype html><html><body>${html}</body></html>`).document.body.textContent ?? '');
 const list = (v) => (v === undefined ? [] : Array.isArray(v) ? v : [v]);
 const iso = (v) => { const t = Date.parse(String(v ?? '')); return Number.isNaN(t) ? null : new Date(t).toISOString(); };
 const textOf = (v) => (v && typeof v === 'object' ? String(v['#text'] ?? '') : String(v ?? ''));
 
-async function read(url, options) {
+export async function read(url, options) {
   const r = await get(url, { tries: 3, wait: 2000, timeout: 30000, ...options });
   if (!r.ok) throw new Error(`HTTP ${r.status}`);
   return r;
 }
-const json = async (url, options) => (await read(url, options)).json();
+export const json = async (url, options) => (await read(url, options)).json();
 
 const robots = new Map();
 /** Stops when the site doesn't let a program open this page. No robots.txt means yes. */

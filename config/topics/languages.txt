@@ -120,3 +120,9 @@ Chess engines | chess; stockfish; go engine + game | A very old test for compute
 Source ports | source port; doom + port|runs|engine|running|on; quake + engine|port; red alert; openra; engine remake; engine reimplementation | Old games with new engines.
 Zelda, Mario and Pokémon | zelda; mario + super|nintendo|64|bros|kart; pokemon; pokémon | Nintendo's worlds, taken apart by fans.
 Grand Theft Auto VI | =GTA; gta 6; gta vi; rockstar games; take two | The biggest game launch in years.
+XSLT and what browsers drop | xslt | The old web feature Chrome wants to remove.
+TypeScript in Go | typescript + go|10x|native|7; tsgo | The compiler rewritten to run ten times faster.
+Rust rewrites | rewrite in rust; rewritten in rust; rewriting + rust; in rust + rewrite|port|ported; coreutils + rust | Old tools made again in Rust.
+Ada and SPARK | ada + language|spark|programming; =SPARK + ada|formal | The safe language that was there all along.
+Jank, Roc and Unison | jank + clojure|lang|language; =Roc + language|lang|compiler|zig; unison + language|lang | Small languages with big ideas.
+Effect systems | effect system; algebraic effect | Code that says what it does to the world.

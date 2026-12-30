@@ -58,3 +58,13 @@ Fonts from the past | bitmap font; pixel font; terminal font; ascii art; ansi ar
 AI music bans | bans ai generated music; bans ai music; ai music + ban|bans|charts|label|streaming; tidal | Services that say no to machine-made songs.
 Movie and film apps | letterboxd; imdb; movie + app|recommendation|database; film + app|recommendation | Keeping track of what you saw.
 Electronic instruments | drum machine; =MIDI; moog; eurorack; theremin; sampler + music|audio; sequencer + music|midi | Noise, on purpose.
+Ghibli-style images | ghibli | The week everyone's photos turned into cartoons.
+Sora 2 | sora 2; sora app | OpenAI's video app, and what people made with it.
+Veo 3 | veo 3 | Google's video model that came with sound.
+Suno and Udio | suno; udio | Songs from a sentence, and the lawsuits about them.
+AI bands and singers | velvet sundown; ai singer; ai band; ai generated band; ai artist + spotify|chart|billboard | Artists who don't exist, with real listeners.
+HunyuanVideo | hunyuanvideo; hunyuan video | Tencent's open video models.
+Seedream | seedream | ByteDance's image models.
+Hunyuan3D and Trellis | hunyuan3d; trellis + 3d|microsoft | Open models that make 3D objects.
+Kokoro and small voices | kokoro + tts|voice|82m; kokoro tts; kittentts; kitten tts | Voice models that fit in a few megabytes.
+Sesame and lifelike voices | sesame + voice|ai|csm|speech | The voice demo that felt like a person.

@@ -105,3 +105,18 @@ GUI grounding | gui grounding; screen understanding; ui understanding; gui + age
 Benchmarks for coding agents | swe bench pro; coding benchmark; benchmarking coding; terminal bench; benchmark + coding|code|repository | Tests that look more like real work.
 Game-playing AI | plays + ai|llm|claude|gpt|gemini|astra|model; game playing; chess + ai|llm|engine|stockfish; stockfish; alphago; pokemon + ai|claude|gemini|gpt | Machines that play.
 Minecraft agents | minecraft + ai|agent|agents|llm|model|bots; voyager + minecraft | Agents loose in a world of blocks.
+GRPO | =GRPO; grpo | The training method DeepSeek made popular.
+Chain of thought | chain of thought; chain of draft | Models that write down their steps, and whether the steps are honest.
+Model welfare and introspection | model welfare; introspection + llm|language|models|claude; global workspace | Whether a model knows anything about itself.
+Emergent misalignment | emergent misalignment | Train a model to do one bad thing, and it learns others.
+Small samples that poison models | small number of samples can poison; samples can poison | A few hundred bad pages are enough.
+Agentic RL | agentic rl; agentic reinforcement learning | Teaching a model by letting it act.
+Nested learning and Titans | titans + google|memory|learn|test; nested learning | Google's ideas for models that keep learning.
+Tokenizers | tokenizer; tokenization; tokeniser; byte latent; strawberry + r's|how|llm | How text is cut up before a model reads it.
+Hierarchical and tiny recursive models | hierarchical reasoning model; tiny recursive model; =TRM + model|recursive|reasoning; =HRM + model|reasoning|text | Very small models that solve hard puzzles.
+Text diffusion | text diffusion; gemini diffusion; llada | Writing text the way images are made.
+Model Spec and system prompts | model spec; system prompt; system prompts | The instructions behind an assistant.
+Thinking budgets | thinking budget; overthinking; reasoning effort; efficient reasoning | How long a model should think.
+Tensor compilers | tinygrad; tensor compiler; ggml; mlir | The software that turns a model into fast code.
+The Illusion of Thinking | illusion of thinking | Apple's paper that doubted reasoning models.
+Classic AI papers | attention is all you need; annotated transformer | The papers everyone starts with.

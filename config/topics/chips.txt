@@ -84,3 +84,13 @@ Heat and cooling | liquid cooling; data center cooling; heat pump; thermal paste
 Geothermal and wind | geothermal; offshore wind; wind farm; wind turbine; hydrogen + fuel|green|energy; tidal power | Other ways to make power.
 Gas turbines for AI | gas turbine; natural gas + data|ai|power; jet engine + data|xai; generator + ai|data|anthropic | Data centres that bring their own power plant.
 Space hardware | rocket engine; rocket + engine|launch|motor|reusable; satellite bus; spacecraft; reusable rocket | Machines that leave.
+The DeepSeek sell-off | nvidia + trillion|plunge|plunges|deepseek|slump|rout | The day a cheap model shook the stock market.
+!Stargate | =Stargate + openai|ai|data|project|softbank|abilene|texas|oracle | OpenAI's plan for giant data centers.
+!Colossus | =Colossus + xai|musk|memphis|gpu|data | xAI's data center in Memphis, and its turbines.
+Groq and Cerebras | =Groq; cerebras | Chips made to answer very fast.
+Jony Ive and OpenAI's device | jony ive; io products; openai device; openai hardware | The gadget OpenAI is building.
+Humane and Rabbit | humane + pin|ai|hp; rabbit r1 | The AI gadgets that came too early.
+Framework computers | framework laptop; framework desktop; =Framework + laptop|desktop|modular | Computers you can take apart.
+Nintendo Switch 2 | switch 2 + nintendo|joy|console|game; nintendo switch 2 | Nintendo's console of 2025.
+Steam Deck and Steam Machine | steam deck; steam machine; steam frame; steamos | Valve's computers for games.
+Pebble's return | pebble + watch|smartwatch|repebble|core|os; repebble | The watch that came back.

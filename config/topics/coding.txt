@@ -98,3 +98,16 @@ SQL agents and database tools | database client; database gui; sql client; sql e
 API clients | postman; bruno + api|postman; insomnia + api|client; api client; curl; http client | Poking at other people's servers.
 Commit messages | commit message; conventional commit; changelog; release notes + ai|generate|tool; semver | Saying what changed.
 Bitbucket and Atlassian | bitbucket; atlassian; confluence | Tools that many companies still use.
+Windsurf | windsurf; codeium | The AI editor that OpenAI, Google and Cognition fought over.
+Google Jules | jules + google|agent|coding|async | Google's coding agent that works in the background.
+Claude Code leak | claude code leak; claude code source; claude code's source | The day Claude Code's source got out.
+Ralph loops | ralph wiggum; ralph loop; =Ralph + loop|claude|agent|wiggum|technique | Running a coding agent over and over until it's done.
+Gas Town | gas town; gastown; beads + yegge|agent|issue | Steve Yegge's town full of coding agents.
+!Beads | =Beads + agent|issue|memory|yegge|tracker | An issue tracker made for agents.
+Tab completion models | tab completion; autocomplete model; next edit | Models that finish your line of code.
+AI and learning to code | skill atrophy; junior developer; junior developers; juniors + ai|llm | What happens to beginners when AI writes the code.
+Vibe coding disasters | vibe coded + leak|exposed|breach|hacked|security|vulnerable; vibe coding + security|disaster|fail | Apps nobody read before they went live.
+METR's developer study | metr + developers|slower|productivity|study; 19 slower | The trial that found AI made experts slower.
+Phoenix.new and Tidewave | phoenix.new; tidewave | Coding agents for Elixir and Phoenix.
+Ghostty | ghostty | A fast terminal from Mitchell Hashimoto.
+Deep modules and simple code | simple made easy; clean code; software complexity; a philosophy of software design | The long argument about what good code is.
