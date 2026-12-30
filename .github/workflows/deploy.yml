@@ -70,9 +70,10 @@ jobs:
       - name: Checks in Chrome
         # The daily run changes only data, which the build checks
         if: github.event_name != 'schedule'
+        shell: bash # with pipefail, so a failed check stops here
         run: |
           npx playwright-core install --with-deps chrome
-          npm run test:browser
+          npm run test:browser 2>&1 | tee e2e.log || { echo "::error::$(grep -v '✔' e2e.log | tail -12 | tr '\n' ' ' | cut -c1-900)"; exit 1; }
       - name: Keep today's ranking
         if: env.DAILY == 'true' && github.ref == 'refs/heads/main'
         run: |
