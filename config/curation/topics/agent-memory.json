@@ -1,0 +1,38 @@
+{
+ "updated": "2026-12-30",
+ "line": "Several tests this autumn: searching the raw history often beats a clever memory system.",
+ "now": [
+  {
+   "text": "Hatchery let an agent search its own log with SQL. In its own tests that matched or beat special memory systems on the major benchmarks.",
+   "url": "https://hatchery.build/blog/the-bitter-lesson-for-agent-memory"
+  },
+  {
+   "text": "Researchers compared many memory systems over several benchmarks. In many cases they did worse than plain search over the raw history.",
+   "url": "https://arxiv.org/abs/2610.34073"
+  },
+  {
+   "text": "Anthropic describes “dreaming”: between two sessions, the model goes through its logs, corrects mistakes and writes new notes.",
+   "url": "https://www.anthropic.com/research/components-of-agent-memory"
+  }
+ ],
+ "picks": [
+  {
+   "title": "The bitter lesson for agent memory",
+   "url": "https://hatchery.build/blog/the-bitter-lesson-for-agent-memory",
+   "at": "2026-12-02",
+   "why": "Shows what gets lost when memories are summarised too early, and a simple design that avoids it."
+  },
+  {
+   "title": "The components of agent memory",
+   "url": "https://www.anthropic.com/research/components-of-agent-memory",
+   "at": "2026-11-06",
+   "why": "Takes memory apart and tests what each part adds. About Claude, but the parts exist everywhere."
+  },
+  {
+   "title": "Is complex agentic memory always needed?",
+   "url": "https://arxiv.org/abs/2610.30755",
+   "at": "2026-10-22",
+   "why": "Try this simple baseline before you build more. It covers long conversations only."
+  }
+ ]
+}

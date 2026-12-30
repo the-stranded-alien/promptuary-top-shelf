@@ -21,6 +21,8 @@ A Claude cloud task runs every day at 09:30 in India and follows `.claude/skills
 
 - `config/curation/hidden.txt` (never shown or counted, everywhere or on one topic), `placed.txt` (stories whose title doesn't name their topic), `topics/<id>.json` (`line`, `now`, `picks`; `now` and `line` disappear after 45 days, `NOW_DAYS`).
 - `config/retired.txt`: topics that left. Their lines stay in `config/topics`, and the build writes a page that sends people on.
+- **New topics are looked for on every run** (the owner's wish): the review lists names on the rise (`rising()` in `scripts/core.mjs`), `candidates.txt` keeps those that aren't ready, and publishing needs `## New topics` in the log.
+- `/skills`, for people who build with AI: `config/skills.txt` (areas, level, why, first pages) and `config/tools.txt`. A skill is always a topic with a guide. What is on the rise there is counted, never written.
 - The bar for everything is `LEAST`, `worth()` and `JUNK` in `scripts/core.mjs`. Collecting stays wide and nothing stored is deleted: `loadStories()` leaves out what doesn't pass.
 - `npm run review` prepares the day, `npm run review -- <id>` one topic. `npm run curate:publish -- "Curated: …"` (`--dry` to try) is the only way the task publishes: it refuses other files. Its logs are in `data/curator/`.
 
@@ -39,9 +41,9 @@ The curator does this too. Look at `uncovered` in `data/report.json`, add a line
 
 Follow `../CLAUDE.md` and the root `promptuary` skill.
 
-- `plugins/shelf.ts`: `virtual:shelf` (the first hundred overall), `/data/today.json` (every topic), `/data/search.json` (products, projects, the strongest stories), `/data/days/<day>.json`, `/data/topics/<id>.json`, and on build an HTML page per address, `rss.xml`, `sitemap.xml`, `robots.txt`.
+- `plugins/shelf.ts`: `virtual:shelf` (the first hundred overall), `/data/today.json` (every topic), `/data/search.json` (products, projects, the strongest stories), `/data/skills.json`, `/data/days/<day>.json`, `/data/topics/<id>.json`, and on build an HTML page per address, `rss.xml`, `sitemap.xml`, `robots.txt`.
 - `src/data/shelf.ts`: loading and search. `types.ts`: the shapes both sides use.
-- Pages: Home (`/`, with `?q ?group ?month`), Day (`/today`, `/day/:day`, with `?show ?group ?sort ?q`), Topic (`/t/:id`), Following, About.
+- Pages: Home (`/`, with `?q ?group ?month`), Day (`/today`, `/day/:day`, with `?show ?group ?sort ?q`), Skills (`/skills`, with `?level`), `group=skills` on the first two, Topic (`/t/:id`), Following, About.
 - `src/components/Spines.tsx` is the shelf of books; `TopicCard.tsx` the cards, smaller further down.
 - `src/settings.ts` + `src/context/ThemeContext.tsx`: settings. The script in `index.html` mirrors `applySettings`: keep them in sync.
 - `src/sw.js` + `scripts/offline.mjs`: the offline copy. `src/lib/releases.ts`: version and notes, same number as `package.json`. New days and topics are not a release.

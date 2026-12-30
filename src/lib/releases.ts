@@ -3,6 +3,17 @@ export interface Release { version: string; date: string; title: string; notes: 
 
 export const RELEASES: Release[] = [
   {
+    version: '0.5.0',
+    date: '2026-12-30',
+    title: 'Skills to know',
+    notes: [
+      'A new page, Skills: what to know when you build with AI, why, and where to start.',
+      'It opens with the skills and technology on the rise this week, and new versions of the tools to know.',
+      'Press Skills to know under the search to see only those topics, on any day.',
+      'New topics are now looked for every morning. The first one is Code Mode.',
+    ],
+  },
+  {
     version: '0.4.0',
     date: '2026-12-30',
     title: 'Fewer and better',

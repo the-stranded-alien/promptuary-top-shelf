@@ -7,7 +7,7 @@ const STEPS: [string, string][] = [
   ['Collect', `Every morning at eight in India a script asks ${meta.sources} sources what was posted: Hacker News, GitHub, Hugging Face, DEV, and the blogs and news sites of labs, engineers and reporters. The past, back to January 2025, came from Hacker News, Hugging Face and DEV.`],
   ['Sort', `It looks for ${meta.catalogue.toLocaleString('en-GB')} topics in the headlines, and in the descriptions of ${meta.projects.toLocaleString('en-GB')} GitHub projects, by the names people use for them. One story can belong to several.`],
   ['Leave out', 'A story needs a minimum of votes, and a project of stars. Copies, tricks to get around limits and advertising are left out.'],
-  ['Curate', `Then AI (Claude) goes through what is new. It takes out what is useless or in the wrong place, looks on the web for what the sources missed, reads the best pages, and writes what matters now. So far it has done that for ${count(meta.curated, 'topic')}, the biggest first.`],
+  ['Curate', `Then AI (Claude) goes through what is new. It takes out what is useless or in the wrong place, looks on the web for what the sources missed, looks for new topics, reads the best pages, and writes what matters now. So far it has done that for ${count(meta.curated, 'topic')}, the biggest first.`],
 ];
 const OVERALL: [string, string][] = [
   ['Attention', 'Each story counts by where it was found and how many people voted for it. Papers count half. The months are added up so that one loud month can\'t beat a topic that keeps coming back, and a month counts half as much for every nine months that pass.'],
@@ -48,6 +48,10 @@ export default function About() {
         <section aria-labelledby="ai" className="about-text">
           <h2 id="ai" className="sub-h">What AI does here</h2>
           <p>It doesn't decide the order: that's counted by plain scripts, which anyone can read on <a href="https://github.com/the-stranded-alien/promptuary-top-shelf" target="_blank" rel="noopener">GitHub<span className="sr-only"> (opens in a new tab)</span></a>. It does decide what's left out, and it writes the descriptions, the lists of products, What matters now and Worth your time. It has to read a page before it writes about it, and to link the source of every sentence. No person checks each text before it appears, so follow the link when it matters. Some introductions come from Wikipedia, and say so. The site is made by <a href="https://guptasahil.in" target="_blank" rel="noopener">Sahil Gupta<span className="sr-only"> (opens in a new tab)</span></a>.</p>
+        </section>
+        <section aria-labelledby="skills" className="about-text">
+          <h2 id="skills" className="sub-h">How skills are chosen</h2>
+          <p><Link to="/skills">Skills</Link> has {meta.skills} topics that someone who builds with AI should know. AI chooses them, and looks every day whether one should be added or has had its time. A skill has to be something you can learn and use, that many teams work with or are starting to, and it needs a good first page that is free to read. How far a skill is on the rise is counted, like everything else here. The tools were chosen the same way, and nobody pays to be on the list.</p>
         </section>
         <section aria-labelledby="limits" className="about-text">
           <h2 id="limits" className="sub-h">What it can get wrong</h2>

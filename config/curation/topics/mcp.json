@@ -33,6 +33,12 @@
    "url": "https://github.com/openai/mcpfs",
    "at": "2026-12-01",
    "why": "A fresh idea with its limits written down. Worth reading even if you never run it."
+  },
+  {
+   "title": "The 2026-07-28 specification",
+   "url": "https://blog.modelcontextprotocol.io/posts/2026-07-28/",
+   "at": "2026-07-28",
+   "why": "The big change: no more sessions. Read it before you follow any older guide, from the people who wrote it."
   }
  ]
 }

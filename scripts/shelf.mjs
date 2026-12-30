@@ -85,5 +85,7 @@ export const loadProjects = () => lines('data/projects.jsonl').flatMap((p) => {
   const about = (all.length <= 3 ? all : named).filter((id) => !hidden.on(id, p.name));
   return about.length ? [{ ...p, topics: about }] : [];
 });
+/** Stars and version of every project we count, also those on no topic: owner/project in small letters → project. */
+export const loadRepos = () => new Map(lines('data/projects.jsonl').map((p) => [p.name.toLowerCase(), p]));
 export const loadWikipedia = () => (existsSync('data/wikipedia.json') ? JSON.parse(readFileSync('data/wikipedia.json', 'utf8')) : {});
 export { addDays };

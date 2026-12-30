@@ -1,0 +1,34 @@
+{
+ "updated": "2026-12-30",
+ "line": "You can now estimate how large a LoRA your data needs, before you train it.",
+ "now": [
+  {
+   "text": "Engram found a way to predict the size of LoRA a dataset needs, from how many bits it takes to store it. Data from training with rewards often fits in the smallest size.",
+   "url": "https://engram.com/blog/lora-size"
+  },
+  {
+   "text": "Hugging Face trained a LoRA that makes Qwen4-35B-A3B more thrifty as a coding agent. At high effort it solves as many tasks as before (69.3%), and uses 21% fewer tokens per solved task than the plain model at low effort.",
+   "url": "https://huggingface.co/blog/qwen4-harness-adapters"
+  }
+ ],
+ "picks": [
+  {
+   "title": "LoRA without regret",
+   "url": "https://thinkingmachines.ai/blog/lora/",
+   "at": "2025-09-29",
+   "why": "When LoRA is as good as full training, and which settings matter. Still the best place to begin."
+  },
+  {
+   "title": "Predicting LoRA size for any dataset",
+   "url": "https://engram.com/blog/lora-size",
+   "at": "2026-11-24",
+   "why": "For when you must choose a rank. The first half needs no maths; the second does."
+  },
+  {
+   "title": "The finest Qwen4 harness adapters",
+   "url": "https://huggingface.co/blog/qwen4-harness-adapters",
+   "at": "2026-12-18",
+   "why": "A whole project from idea to result, including the variants that were tried."
+  }
+ ]
+}

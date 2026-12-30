@@ -1,0 +1,3 @@
+# Names that may become a topic. The curator looks through this list every day.
+#   Name | first seen, YYYY-MM-DD | Where it was seen so far, and what is still missing.
+# One that is ready goes to config/topics and leaves this list. One that nobody mentioned for 30 days is deleted.

@@ -1,0 +1,14 @@
+{
+ "updated": "2026-12-30",
+ "line": "For coding agents, Playwright advises its command line rather than its MCP server.",
+ "now": [
+  {
+   "text": "Playwright advises playwright-cli for coding agents, because it uses fewer tokens. Its MCP server suits long work that has to remember the state of a page.",
+   "url": "https://playwright.dev/docs/getting-started-mcp"
+  },
+  {
+   "text": "agweb is a new Mac browser for several coding agents at once that never takes the focus. Its maker measured 590 MB for five idle pages, against 1.6 GB for Chrome through Playwright.",
+   "url": "https://github.com/paul-nameless/agweb"
+  }
+ ]
+}

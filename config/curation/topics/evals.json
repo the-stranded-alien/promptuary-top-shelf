@@ -1,0 +1,28 @@
+{
+ "updated": "2026-12-30",
+ "line": "In 8 of 12 public tests there are signs that good work was marked as wrong.",
+ "now": [
+  {
+   "text": "Eugene Yan went through twelve public tests. In eight there is evidence that the grader failed work that should have passed.",
+   "url": "https://eugeneyan.com/writing/public-evals"
+  },
+  {
+   "text": "Spotify asked when tests alone are enough to ship a change. Only under strong assumptions, it says, and noise can hide how well a test predicts what users do.",
+   "url": "https://engineering.atspotify.com/2026/11/when-can-you-ship-on-offline-evals-alone"
+  }
+ ],
+ "picks": [
+  {
+   "title": "Lessons from 12 evals",
+   "url": "https://eugeneyan.com/writing/public-evals",
+   "at": "2026-11-22",
+   "why": "How a test is put together, and where each of twelve goes wrong. Long: the first part is the most useful."
+  },
+  {
+   "title": "When can you ship on offline evals alone?",
+   "url": "https://engineering.atspotify.com/2026/11/when-can-you-ship-on-offline-evals-alone",
+   "at": "2026-11-19",
+   "why": "For teams that want to skip A/B tests. Some statistics, but the advice is clear without it."
+  }
+ ]
+}

@@ -1,0 +1,14 @@
+{
+ "updated": "2026-12-30",
+ "line": "Plain search over the raw text did better than most memory systems in a new comparison.",
+ "now": [
+  {
+   "text": "In tests on long conversations, plain search with re-ranking came first in six of seven set-ups, ahead of memory systems built for the job.",
+   "url": "https://arxiv.org/abs/2610.30755"
+  },
+  {
+   "text": "Apple trains a small network once for a collection of documents, so it learns where typical questions find their answer. That makes the search step faster.",
+   "url": "https://machinelearning.apple.com/research/faster-retrieval"
+  }
+ ]
+}

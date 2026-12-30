@@ -77,6 +77,42 @@ export function loadGuides(topics, dir = 'config/guides') {
   return out;
 }
 
+export const LEVELS = ['base', 'now', 'new'];
+/** What someone who builds with AI should know: config/skills.txt. Areas in order, each with its skills. */
+export function loadSkills(topics, file = 'config/skills.txt') {
+  const known = new Set(topics.map((t) => t.id)), gone = loadRetired(), seen = new Set(), areas = [], wrong = [];
+  for (const line of readFileSync(file, 'utf8').split('\n')) {
+    if (line.startsWith('## ')) { areas.push({ name: line.slice(3).trim(), skills: [] }); continue; }
+    if (!line.trim() || line.startsWith('#')) continue;
+    const [id, level, why, list] = line.split(' | ').map((p) => p.trim());
+    if (gone.has(id)) continue;
+    const start = (list ?? '').split(/; (?=[^;]* = https:)/).map((p) => { const [name, url] = p.split(' = '); return { name, url }; });
+    if (!known.has(id)) wrong.push(`there is no topic “${id}”`);
+    if (seen.has(id)) wrong.push(`“${id}” is there twice`);
+    if (!areas.length) wrong.push(`“${id}” stands before the first area`);
+    if (!LEVELS.includes(level)) wrong.push(`${id}: the level is base, now or new`);
+    if (!why || why.length > 200 || !/[.?]$/.test(why) || /[—–]/.test(why)) wrong.push(`${id}: the reason is one or two sentences, at most 200 characters, without a long dash`);
+    if (start.length > 2 || start.some((s) => !s.name || !/^https:\/\/\S+$/.test(s.url ?? ''))) wrong.push(`${id}: give one or two first pages, "Name = https://…"`);
+    seen.add(id); areas.at(-1)?.skills.push({ id, level, why, start });
+  }
+  for (const a of areas) if (!a.skills.length) wrong.push(`the area “${a.name}” is empty`);
+  if (wrong.length) throw new Error(`config/skills.txt:\n${wrong.join('\n')}`);
+  return areas;
+}
+
+/** Tools worth knowing, from config/tools.txt: "Name | owner/project | topic-id | What you'd use it for." */
+export function loadTools(topics, file = 'config/tools.txt') {
+  const known = new Set(topics.map((t) => t.id)), seen = new Set();
+  return readFileSync(file, 'utf8').split('\n').filter((l) => l.trim() && !l.startsWith('#')).map((l) => {
+    const [name, repo, topic, what] = l.split(' | ').map((p) => p.trim());
+    if (!what || what.length > 110 || !/[.?]$/.test(what) || /[—–]/.test(what) || !/^[\w.-]+\/[\w.-]+$/.test(repo)) throw new Error(`config/tools.txt: “${l}” should read "Name | owner/project | topic-id | What you'd use it for."`);
+    if (!known.has(topic)) throw new Error(`config/tools.txt: there is no topic “${topic}”`);
+    if (seen.has(repo.toLowerCase())) throw new Error(`config/tools.txt: ${repo} is there twice`);
+    seen.add(repo.toLowerCase());
+    return { name, repo, topic, what };
+  });
+}
+
 /** What the curator took off, from config/curation/hidden.txt. */
 export function loadHidden(file = 'config/curation/hidden.txt') {
   const all = new Set(), one = new Set(), sites = new Set(), owners = new Set();

@@ -1,0 +1,14 @@
+{
+ "updated": "2026-12-30",
+ "line": "The usual estimate of how long a job takes was 12 hours off, on average, in 272 real jobs.",
+ "now": [
+  {
+   "text": "Dharma-AI compared 272 real jobs with the usual calculation, which was 12.4 hours off on average. A small model that knew the settings beforehand was 1.7 hours off.",
+   "url": "https://huggingface.co/blog/Dharma-AI/predicting-fine-tuning-time"
+  },
+  {
+   "text": "Evolution strategies, an old method that needs no backpropagation, can fine-tune models with billions of weights. The authors report steadier training than with reinforcement learning.",
+   "url": "https://arxiv.org/abs/2509.24372"
+  }
+ ]
+}

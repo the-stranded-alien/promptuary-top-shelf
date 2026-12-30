@@ -1,0 +1,28 @@
+{
+ "updated": "2026-12-30",
+ "line": "Still a trial in Chrome and Edge, but every Shopify storefront with Liquid has it.",
+ "now": [
+  {
+   "text": "WebMCP is an early draft, not a standard. As of December 2026 you can try it in Chrome and Edge through an origin trial, so expect it to change.",
+   "url": "https://vercel.com/blog/making-the-web-agent-native-with-webmcp"
+  },
+  {
+   "text": "Shopify added WebMCP tools to every Liquid storefront in August, and to its checkout in September. The buyer still confirms the order.",
+   "url": "https://shopify.engineering/webmcp"
+  }
+ ],
+ "picks": [
+  {
+   "title": "Shipping WebMCP tools in storefronts and Checkout",
+   "url": "https://shopify.engineering/webmcp",
+   "at": "2026-12-01",
+   "why": "What went wrong at large scale and what Shopify wants changed, from people who shipped it."
+  },
+  {
+   "title": "Making the web agent-native with WebMCP",
+   "url": "https://vercel.com/blog/making-the-web-agent-native-with-webmcp",
+   "at": "2026-12-15",
+   "why": "Explains how it differs from MCP, with code. Vercel sells hosting for the sites it's about."
+  }
+ ]
+}

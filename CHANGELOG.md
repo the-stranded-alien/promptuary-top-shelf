@@ -2,6 +2,13 @@
 
 Readers see the short version of this in Settings → Versions (`src/lib/releases.ts`). New days and topics are not a release.
 
+## 0.5.0 (2026-12-30)
+
+- `/skills`: what someone who builds with AI should know (`config/skills.txt`), tools to know with their newest version (`config/tools.txt`), and what is on the rise this week. A chip "Skills to know" on both views, and "Why learn it" on the topic itself.
+- The curator looks for new topics on every run: `npm run review` lists names that many places suddenly use, `config/curation/candidates.txt` keeps those that aren't ready, and `curate:publish` wants a "New topics" part in the log.
+- New topic: Code Mode. Nine more topics written, and thirteen guides. LoRa radio no longer counts as LoRA.
+- A deploy that failed can be run again.
+
 ## 0.4.0 (2026-12-30)
 
 - A quality bar (`LEAST`, `worth()` in `scripts/core.mjs`): 10 votes for Hacker News (25 for Show HN, 60 for Ask HN and videos) and Hugging Face papers, 25 on DEV, 300 stars for a repository in the news, 500 for a project. No repackaged models, jailbreaks or ways around payment.

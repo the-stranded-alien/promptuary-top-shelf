@@ -1,12 +1,17 @@
 import { useEffect, useRef, useState } from 'react';
 import { first, meta } from 'virtual:shelf';
 import { fold, wordsOf } from '../lib/platform';
-import type { Day, Group, SearchFile, Today, Topic, TopicFile } from './types';
+import type { Day, Group, Level, SearchFile, SkillsFile, Today, Topic, TopicFile } from './types';
 
 export { first, meta };
 export const GROUPS = meta.groups;
 const byId = new Map(GROUPS.map((g) => [g.id, g]));
 export const groupOf = (t: { group: string }): Group => byId.get(t.group)!;
+
+/** What the chips above the cards choose from: skills first, then the kinds of topics. */
+export const KINDS: Group[] = [{ id: 'skills', label: 'Skills to know', facet: 'amber' }, ...GROUPS];
+export const isKind = (t: Topic, kind: string) => (kind === 'skills' ? !!t.skill : t.group === kind);
+export const LEVELS: Record<Level, { label: string; note: string }> = { base: { label: 'Basics', note: 'Everything else builds on it' }, now: { label: 'Use now', note: 'In daily use where people build with AI' }, new: { label: 'New', note: 'Young, and worth an hour' } };
 
 const kept = new Map<string, Promise<unknown>>();
 /** Asks once per visit. One that failed is asked again next time. */
@@ -21,6 +26,7 @@ function load<T>(path: string): Promise<T> {
 export const loadToday = () => load<Today>('/data/today.json');
 export const loadDay = (day: string) => load<Day>(`/data/days/${day}.json`);
 export const loadTopic = (id: string) => load<TopicFile>(`/data/topics/${encodeURIComponent(id)}.json`);
+export const loadSkills = () => load<SkillsFile>('/data/skills.json');
 export const loadSearch = () => load<SearchFile>('/data/search.json');
 export interface Loaded<T> { data: T | null; failed: boolean }
 /** What a promise gives, or that it failed. `key` says when it's another question; null asks for nothing yet. */

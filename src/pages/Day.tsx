@@ -1,6 +1,6 @@
 import { useDeferredValue, useMemo } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import { count, fmtDay, GROUPS, loadDay, loadToday, meta, searchTopics, topicsOn, useLoaded } from '../data/shelf';
+import { count, isKind, fmtDay, KINDS, loadDay, loadToday, meta, searchTopics, topicsOn, useLoaded } from '../data/shelf';
 import type { Topic } from '../data/types';
 import DayPicker from '../components/DayPicker';
 import SearchBox from '../components/SearchBox';
@@ -23,7 +23,7 @@ export default function Day() {
   const { settings } = useSettings();
   const { params, set, clear } = useChoices();
   const navigate = useNavigate();
-  const query = params.get('q') ?? '', group = GROUPS.find((g) => g.id === params.get('group'))?.id ?? '';
+  const query = params.get('q') ?? '', group = KINDS.find((g) => g.id === params.get('group'))?.id ?? '';
   const climbing = isToday && params.get('sort') === 'climbing';
   const wanted = Number(params.get('show')), show = SIZES.find((n) => n === wanted) ?? settings.show;
   const words = useDeferredValue(query);
@@ -40,7 +40,7 @@ export default function Day() {
   }, [known, isToday, today.data, past.data]);
 
   const { list, total } = useMemo(() => {
-    let l = (all ?? []).filter((t) => !group || t.group === group);
+    let l = (all ?? []).filter((t) => !group || isKind(t, group));
     if (climbing) l = l.filter((t) => t.rank <= 500 && t.score - t.weekAgo > 0).sort((a, b) => b.score - b.weekAgo - (a.score - a.weekAgo));
     l = searchTopics(l, words);
     return { list: l.slice(0, show), total: l.length };
@@ -70,7 +70,7 @@ export default function Day() {
         <div className="shell">
           <div className="mast-head">
             <h1>{isToday ? 'What AI is talking about today' : `What AI was talking about on ${fmtDay(day)}`}</h1>
-            <ViewSwitch day />
+            <ViewSwitch at="/today" />
             <div className="days" role="group" aria-label="Day">
               <button type="button" className="icon-btn" aria-label="The day before" disabled={day <= meta.from} onClick={() => go(beside(-1))}><ArrowLeft size={18} /></button>
               <DayPicker label="Choose a day" value={day} min={meta.from} max={meta.day} onChange={go} />
@@ -90,7 +90,7 @@ export default function Day() {
           </div>
           <div className="groups scroll-x" role="group" aria-label="Kind of topic">
             <button type="button" className="group-chip" aria-pressed={!group} onClick={() => set('group', '')}>Everything</button>
-            {GROUPS.map((g) => <button key={g.id} type="button" className={`group-chip f-${g.facet}`} aria-pressed={group === g.id} onClick={() => set('group', group === g.id ? '' : g.id)}>{g.label}</button>)}
+            {KINDS.map((g) => <button key={g.id} type="button" className={`group-chip f-${g.facet}`} aria-pressed={group === g.id} onClick={() => set('group', group === g.id ? '' : g.id)}>{g.label}</button>)}
           </div>
         </div>
       </div>

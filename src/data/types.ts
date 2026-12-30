@@ -21,9 +21,16 @@ export interface Topic {
   top?: Headline;
   /** What changed lately, in one sentence, written by the curator. */
   line?: string;
+  /** Something to know when you build with AI. */
+  skill?: Level;
 }
+/** base: everything builds on it. now: in daily use. new: young. */
+export type Level = 'base' | 'now' | 'new';
+export interface Skill { id: string; level: Level; why: string; start: { name: string; url: string }[] }
+export interface SkillsFile { areas: { name: string; skills: Skill[] }[]; tools: Tool[] }
+export interface Tool { name: string; repo: string; topic: string; what: string; stars: number; version?: string; url?: string; at?: string }
 export interface Group { id: string; label: string; facet: string }
-export interface Meta { day: string; at: string; from: string; months: string[]; ranked: number; catalogue: number; stories: number; projects: number; sources: number; asked: number; failed: string[]; curated: number; groups: Group[] }
+export interface Meta { day: string; at: string; from: string; months: string[]; ranked: number; catalogue: number; stories: number; projects: number; sources: number; asked: number; failed: string[]; curated: number; skills: number; groups: Group[] }
 export interface Today { meta: Meta; topics: Topic[] }
 /** id, score, stories, sites, rank the day before, headline */
 export type DayRow = [string, number, number, number, number, Headline?];
@@ -42,6 +49,7 @@ export interface TopicFile {
   about: { text: string; from?: string } | null;
   /** Written by the curator on `updated`, each sentence with its source. */
   updated?: string; now?: { text: string; url: string; site: string }[]; picks?: { title: string; url: string; why: string; at: string; site: string }[];
+  skill?: Skill & { area: string };
   products: Product[]; projects: Project[]; rising: Project[]; projectCount: number; releases: Release[];
   models: Story[]; papers: Story[]; moments: Story[]; stories: Story[];
 }

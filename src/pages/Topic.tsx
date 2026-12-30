@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { count, first, fmtDay, groupOf, loadToday, loadTopic, meta, monthLong, useLoaded, whenBuzzing } from '../data/shelf';
+import { count, first, fmtDay, groupOf, LEVELS, loadToday, loadTopic, meta, monthLong, useLoaded, whenBuzzing } from '../data/shelf';
 import type { Kind, Project, Story, Topic as T, TopicFile } from '../data/types';
 import Segmented from '../components/Segmented';
 import StoryList from '../components/StoryList';
@@ -82,6 +82,14 @@ function Page({ topic: t, all, file, failed }: { topic: T; all: T[]; file: Topic
             <section className="now" aria-labelledby="h-now">
               <div className="now-head"><h2 id="h-now">What matters now</h2><span>{shortDay(file.updated!)}</span></div>
               <ul>{file.now.map((n) => <li key={n.text}>{n.text} <Out href={n.url}>{n.site}</Out></li>)}</ul>
+            </section>
+          )}
+          {file?.skill && (
+            <section className="learn" aria-labelledby="h-learn">
+              <div className="now-head"><h2 id="h-learn">Why learn it</h2><span className={`level is-${file.skill.level}`}>{LEVELS[file.skill.level].label}</span></div>
+              <p>{file.skill.why}</p>
+              <p className="starts">Start with {file.skill.start.map((s, i) => <span key={s.url}>{i > 0 && ' or '}<Out href={s.url}>{s.name}</Out></span>)}</p>
+              <p className="meta">Part of <Link to="/skills">Skills</Link>, under {file.skill.area}.</p>
             </section>
           )}
           {file?.picks && (

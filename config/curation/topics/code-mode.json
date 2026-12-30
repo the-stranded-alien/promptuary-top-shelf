@@ -1,0 +1,44 @@
+{
+ "updated": "2026-12-30",
+ "line": "Claude Code can try it as an experiment, and Pi uses it to connect MCP servers.",
+ "now": [
+  {
+   "text": "Claude Code has an experimental Code Mode, off by default. It suits work with many related tool calls, needs version 2.1.323 or later, and runs only in the terminal.",
+   "url": "https://code.claude.com/docs/en/code-mode"
+  },
+  {
+   "text": "Pi 1.0 connects MCP servers through Codemode. The script runs in a small sandbox without network, files or timers, so all it can do is call more tools.",
+   "url": "https://lucumr.pocoo.org/2026/10/6/codemode"
+  },
+  {
+   "text": "Check Point found five holes in workerd, the runtime below Cloudflare's Code Mode, two of them critical. Cloudflare has fixed its own service. If you run workerd yourself, update to v1.20260619.1.",
+   "url": "https://research.checkpoint.com/2026/when-agentic-glue-melts/"
+  }
+ ],
+ "picks": [
+  {
+   "title": "What is Codemode",
+   "url": "https://lucumr.pocoo.org/2026/10/6/codemode",
+   "at": "2026-10-06",
+   "why": "The clearest explanation of where the script runs, and why that matters for safety. The author helps to build Pi."
+  },
+  {
+   "title": "Why agents are soon only going to have 1 tool",
+   "url": "https://www.philschmid.de/code-mode",
+   "at": "2026-11-01",
+   "why": "How tools for agents got here, with example code. The title is a prediction, so read it as one."
+  },
+  {
+   "title": "What Code Mode saved in one real job",
+   "url": "https://www.agent-swarm.dev/blog/code-mode-token-savings",
+   "at": "2026-07-23",
+   "why": "26 calls became one script. It says plainly that 99% is a modelled number for one step, and about half is what the job really saves."
+  },
+  {
+   "title": "Why we ditched the JS sandbox for Code Mode",
+   "url": "https://www.omnara.com/blog/building-a-better-code-mode",
+   "at": "2026-12-23",
+   "why": "Compares ways to build it, with Codex and Pi as examples. The company sells the version it prefers."
+  }
+ ]
+}

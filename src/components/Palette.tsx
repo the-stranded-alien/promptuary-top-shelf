@@ -1,7 +1,7 @@
 import { useId, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { DEFAULTS, useSettings, type SectionId } from '../context/ThemeContext';
-import { first, groupOf, GROUPS, loadToday, searchTopics, useLoaded } from '../data/shelf';
+import { first, groupOf, KINDS, loadToday, searchTopics, useLoaded } from '../data/shelf';
 import type { Topic } from '../data/types';
 import { useLibrary } from '../lib/library';
 import { fold, wordsOf } from '../lib/platform';
@@ -40,7 +40,7 @@ export default function Palette() {
       { id: 'today', group, label: "Today's shelf", words: 'day date first ranking', icon: Calendar, run: go('/today') },
       { id: 'climbing', group, label: 'Climbing', words: 'rising trending up gain', icon: ArrowUp, run: go('/today?sort=climbing') },
       { id: 'following', group, label: 'Following', words: 'my topics saved list history', icon: Bookmark, run: go('/following') },
-      ...GROUPS.map((g) => ({ id: `group-${g.id}`, group, label: `Kind: ${g.label}`, words: 'category topics', icon: Tag, run: go(`/?group=${g.id}`) })),
+      ...KINDS.map((g) => ({ id: `group-${g.id}`, group, label: `Kind: ${g.label}`, words: 'category topics', icon: Tag, run: go(`/?group=${g.id}`) })),
       { id: 'help', group, label: 'Help and shortcuts', keys: '?', icon: Help, run: () => open('help') },
       { id: 'settings', group, label: 'Settings', keys: ',', icon: Settings, run: settingsAt('appearance') },
       ...SECTIONS.slice(1).map((s) => ({ id: `s-${s.id}`, group, label: `Settings: ${s.label}`, words: s.words, icon: s.icon, run: settingsAt(s.id) })),

@@ -1,0 +1,34 @@
+# Tools someone who builds with AI should know: shown on /skills with their stars and newest version.
+#   Name | owner/project on GitHub | topic-id | What you'd use it for (at most 110 characters).
+# Only tools that people really work with, still looked after, and that do what they say. About thirty at most: a new one replaces a weaker one.
+Claude Code | anthropics/claude-code | claude-code | Anthropic's coding agent, in the terminal and in editors.
+Codex | openai/codex | codex | OpenAI's coding agent, with an open command line.
+OpenCode | anomalyco/opencode | opencode | An open coding agent that works with any model.
+Pi | earendil-works/pi | pi-coding-agent | A small coding agent you can change and extend yourself.
+Spec Kit | github/spec-kit | spec-driven-development | Write down what should be built before an agent builds it.
+LangGraph | langchain-ai/langgraph | langgraph | Agents as steps you can stop, resume and inspect.
+Pydantic AI | pydantic/pydantic-ai | pydantic-ai | Agents in Python with checked inputs and answers.
+OpenAI Agents SDK | openai/openai-agents-python | openai-agents-sdk | Agents that hand work to each other, in little code.
+Claude Agent SDK | anthropics/claude-agent-sdk-python | claude-agent-sdk | The machinery behind Claude Code, for your own agents.
+AI SDK | vercel/ai | vercel-ai-sdk | Models and agents in TypeScript apps, with streaming.
+DSPy | stanfordnlp/dspy | dspy | Describe the task, and let it search for the best prompt.
+FastMCP | PrefectHQ/fastmcp | mcp-servers | The short way to an MCP server in Python.
+MCP Inspector | modelcontextprotocol/inspector | mcp-servers | Try out and debug an MCP server before an agent uses it.
+Playwright MCP | microsoft/playwright-mcp | playwright-for-agents | Lets an agent drive a real browser, by the structure of the page.
+Chrome DevTools MCP | ChromeDevTools/chrome-devtools-mcp | agent-browsers | Lets a coding agent see errors, requests and speed in Chrome.
+Browser Use | browser-use/browser-use | browser-use | Browser tasks in plain words, from Python.
+E2B | e2b-dev/E2B | e2b | A sandbox in the cloud for code that an agent wrote.
+Unsloth | unslothai/unsloth | unsloth | Fine-tuning with less memory, on one graphics card.
+TRL | huggingface/trl | post-training | Training with examples, preferences or rewards.
+PEFT | huggingface/peft | lora | LoRA and other small additions to a model.
+Verifiers | PrimeIntellect-ai/verifiers | rl-environments | Build environments to train and test a model in.
+nanochat | karpathy/nanochat | nanochat-and-tiny-gpts | A whole chat model from nothing, in code you can read.
+vLLM | vllm-project/vllm | vllm | Serve an open model to many people at once.
+SGLang | sgl-project/sglang | llm-inference | Fast serving, above all for agents and structured answers.
+llama.cpp | ggml-org/llama.cpp | llama-cpp | Run models on nearly any computer.
+Ollama | ollama/ollama | ollama | Download and run a local model with one command.
+LiteLLM | BerriAI/litellm | llm-gateways | One interface for many providers, with keys and budgets.
+Docling | docling-project/docling | document-understanding | Turns PDFs, tables and slides into clean text.
+Qdrant | qdrant/qdrant | vector-databases | A database for searching by meaning.
+Langfuse | langfuse/langfuse | agent-observability | See every step, cost and score of your AI app.
+promptfoo | promptfoo/promptfoo | evals | Test prompts and models, and attack your own app.

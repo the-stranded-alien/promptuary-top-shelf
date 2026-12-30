@@ -10,6 +10,7 @@ const NAV_LINKS = [
   { to: '/', label: 'Everything' },
   { to: '/today', label: 'Today' },
   { to: '/today?sort=climbing', label: 'Climbing' },
+  { to: '/skills', label: 'Skills' },
   { to: '/following', label: 'Following' },
   { to: '/about', label: 'About' },
 ];

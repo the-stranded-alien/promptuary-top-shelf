@@ -1,6 +1,6 @@
 import { useDeferredValue, useMemo } from 'react';
 import { Link, Navigate } from 'react-router-dom';
-import { count, find, first, fmtDay, GROUPS, groupOf, loadSearch, loadToday, LOUD, meta, monthLong, searchTopics, useLoaded } from '../data/shelf';
+import { count, isKind, find, first, fmtDay, KINDS, groupOf, loadSearch, loadToday, LOUD, meta, monthLong, searchTopics, useLoaded } from '../data/shelf';
 import type { Topic } from '../data/types';
 import Select from '../components/Select';
 import Spines from '../components/Spines';
@@ -19,7 +19,7 @@ const MONTHS = [{ value: '', label: 'Any time' }, ...[...meta.months].reverse().
 /** Everything there is, whatever the day: by how much it matters in AI. One search for topics, products, projects and stories. */
 export default function Home() {
   const { params, set, clear } = useChoices();
-  const query = params.get('q') ?? '', group = GROUPS.find((g) => g.id === params.get('group'))?.id ?? '';
+  const query = params.get('q') ?? '', group = KINDS.find((g) => g.id === params.get('group'))?.id ?? '';
   const month = meta.months.includes(params.get('month') ?? '') ? params.get('month')! : '';
   const words = useDeferredValue(query.trim());
   useTitle();
@@ -29,7 +29,7 @@ export default function Home() {
 
   const list = useMemo(() => {
     const at = meta.months.indexOf(month);
-    return searchTopics(all.filter((t) => (!group || t.group === group) && (!month || Number(t.months[at]) >= LOUD)), words);
+    return searchTopics(all.filter((t) => (!group || isKind(t, group)) && (!month || Number(t.months[at]) >= LOUD)), words);
   }, [all, group, month, words]);
   const names = useMemo(() => new Map(all.map((t) => [t.id, t])), [all]);
   const others = useMemo(() => {
@@ -59,7 +59,7 @@ export default function Home() {
           </div>
           <div className="groups scroll-x" role="group" aria-label="Kind of topic">
             <button type="button" className="group-chip" aria-pressed={!group} onClick={() => set('group', '')}>Everything</button>
-            {GROUPS.map((g) => <button key={g.id} type="button" className={`group-chip f-${g.facet}`} aria-pressed={group === g.id} onClick={() => set('group', group === g.id ? '' : g.id)}>{g.label}</button>)}
+            {KINDS.map((g) => <button key={g.id} type="button" className={`group-chip f-${g.facet}`} aria-pressed={group === g.id} onClick={() => set('group', group === g.id ? '' : g.id)}>{g.label}</button>)}
           </div>
         </div>
       </div>

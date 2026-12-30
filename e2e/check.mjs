@@ -90,10 +90,11 @@ async function looks(width, height, theme, contrast) {
   await page.getByRole('button', { name: 'Delete the topics you opened' }).click(); await audit('toast')
   await page.getByRole('button', { name: 'Undo', exact: true }).last().click(); await page.keyboard.press('Escape')
   if (width < 1024) { await page.getByRole('button', { name: 'Open menu' }).click(); await audit('menu') }
-  for (const path of [`/t/${second.id}`, '/t/agent-browsers', '/t/mcp', '/today?show=1000', '/?q=browser', '/today?sort=climbing', `/day/${meta.from}`, '/following', '/about']) {
+  for (const path of [`/t/${second.id}`, '/t/agent-browsers', '/t/mcp', '/today?show=1000', '/?q=browser', '/today?sort=climbing', `/day/${meta.from}`, '/following', '/about', '/skills', '/t/code-mode']) {
     await page.goto(BASE + path)
     if (path.startsWith('/t/')) await page.locator('.story').first().waitFor()
     else if (path === '/following') await page.locator('.follow ul a').first().waitFor()
+    else if (path === '/skills') await page.locator('.tools li').first().waitFor()
     else if (path !== '/about') await page.locator('.spine').first().waitFor().then(() => page.locator('.topic-card').nth(path.includes('q=') ? 3 : 20).waitFor())
     if (path.includes('q=')) await page.locator('#f-stories').waitFor()
     await audit(path.replace(/\W+/g, '-').slice(1))
@@ -128,6 +129,15 @@ async function shelf() {
   await box.press('Enter'); await page.keyboard.press('Home'); await page.keyboard.press('Enter')
   await page.waitForFunction((n) => document.querySelectorAll('.topic-card').length === n, topics.length)
   ok(await page.locator('select, input[type=date]').count() === 0, "and nothing is the browser's own")
+  await page.goto(`${BASE}/skills`); await page.locator('.tools li').first().waitFor()
+  const skills = topics.filter((t) => t.skill)
+  ok(await page.locator('.skills > li').count() === skills.length && await page.locator('.skills > li:not(:has(.starts a))').count() === 0 && await page.locator('.movers li').count() > 6, 'Skills has every skill with a first page, and what is on the rise')
+  await page.getByRole('radio', { name: 'New', exact: true }).click()
+  await page.waitForFunction((n) => document.querySelectorAll('.skills > li').length === n, skills.filter((t) => t.skill === 'new').length)
+  await page.goto(`${BASE}/?group=skills`)
+  await page.waitForFunction((n) => document.querySelectorAll('.topic-card').length === n, skills.length)
+  await page.goto(`${BASE}/t/mcp`); await page.locator('.learn .starts a').first().waitFor()
+  ok(true, 'skills can be chosen by level, on the shelf, and say why on their own page')
   await page.goto(`${BASE}/?sort=climbing`); await page.waitForURL('**/today?sort=climbing')
   const curated = topics.find((t) => t.line && fileOf(t.id).picks)
   if (curated) { await page.goto(`${BASE}/t/${curated.id}`); await page.locator('.now').waitFor() }
@@ -309,7 +319,7 @@ async function colours(path) {
   await page.context().close()
 }
 
-const jobs = [['shelf', shelf], ['data', data], ['offline', offline], ...['/', '/today', '/?q=browser', '/t/agent-browsers', '/following', '/about'].map((p) => [`colours ${p}`, () => colours(p)])]
+const jobs = [['shelf', shelf], ['data', data], ['offline', offline], ...['/', '/today', '/?q=browser', '/t/agent-browsers', '/following', '/about', '/skills'].map((p) => [`colours ${p}`, () => colours(p)])]
 const add = (w, h, theme, hc = false) => jobs.push([`${w}-${theme}`, () => looks(w, h, theme, hc)])
 for (const theme of ['light', 'dark', 'sepia']) add(1280, 820, theme)
 add(1280, 820, 'light', true); add(1280, 820, 'dark', true)

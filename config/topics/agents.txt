@@ -16,6 +16,7 @@ Agent skills | claude skill; codex skill; =SKILL.md; skill for claude; skills fo
 Agent sandboxes | agent sandbox; sandbox + agent|ai|codex|llm; sandboxed agent; ai sandbox | Closed-off places where an agent can run code safely.
 MCP | =MCP; model context protocol | The common way to connect models to tools and data.
 MCP servers | mcp server | Small programs that give any agent a new ability.
+Code Mode | =Code Mode; =Codemode; =CodeMode; code-mode + agent|mcp|tool|token; programmatic tool calling; code execution with mcp | An agent writes one script that calls its tools, instead of calling them one by one.
 MCP Apps | mcp app; =MCP-UI | Tools that show their own interface inside a chat.
 WebMCP | | Websites that offer their functions straight to agents.
 A2A protocol | =A2A; agent2agent; agent to agent | A way for agents from different makers to talk to each other.

@@ -1,0 +1,66 @@
+# What someone who builds with AI should know: /skills. Each skill is a topic on the shelf.
+#   topic-id | base, now or new | Why it's worth learning (at most 200 characters). | Name = https://a-good-first-page; Name = https://…
+# base: everything else builds on it. now: in daily use at teams that build with AI. new: young, and worth an hour.
+# One or two first pages, free to read, best from whoever made it. "## " starts an area.
+
+## Working with agents
+tool-calling | base | Everything an agent does goes through this: the model asks, your code acts, and the answer goes back. | Function calling = https://developers.openai.com/api/docs/guides/function-calling; Writing tools for agents = https://www.anthropic.com/research/writing-tools-for-agents
+ai-agents | base | Know when a plain script with one model call is enough, and when a loop with tools earns its cost. | Building effective agents = https://www.anthropic.com/research/building-effective-agents
+context-engineering | now | Models get worse when their context fills with noise. Choosing what goes in is most of the work on a real agent. | Effective context engineering = https://www.anthropic.com/research/effective-context-engineering-for-ai-agents
+agent-harnesses | now | The loop, tools, checks and permissions around a model decide much of what goes wrong. You can build a small one in a day. | How to build a coding agent = https://ghuntley.com/agent/; Harness engineering = https://martinfowler.com/articles/harness-engineering.html
+agent-memory | now | An agent forgets everything between two sessions unless you give it a place to write, and rules for what to keep. | Memory tool = https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool
+subagents | now | Helpers with their own context keep the main one clean, but cost more tokens and need a clear task. | How a research system was built = https://www.anthropic.com/research/multi-agent-research-system
+long-running-agents | new | Work that takes hours has to survive a full context, a crash and a wrong turn. | Harnesses for long-running agents = https://www.anthropic.com/research/effective-harnesses-for-long-running-agents
+
+## Connecting agents to the world
+mcp | base | The common way to give a model tools and data. The version of July 2026 dropped sessions, so older guides are out of date. | Build an MCP server = https://modelcontextprotocol.io/docs/develop/build-server; What changed in July 2026 = https://blog.modelcontextprotocol.io/posts/2026-07-28/
+code-mode | new | The model writes one script that makes many tool calls, so far less passes through its context. | What is Codemode = https://lucumr.pocoo.org/2026/10/6/codemode; Agents with one tool = https://www.philschmid.de/code-mode
+agent-skills | now | A folder with instructions that an agent opens only when it needs them. The easiest way to teach it how your team works. | Quickstart = https://agentskills.io/skill-creation/quickstart; Best practices = https://agentskills.io/skill-creation/best-practices
+agent-browsers | now | Most of the world has no API. An agent that can use a browser can test your app, fill in forms and look things up. | Playwright MCP = https://playwright.dev/docs/getting-started-mcp; Chrome DevTools for agents = https://github.com/ChromeDevTools/chrome-devtools-mcp
+computer-use-agents | new | For programs without an API or a web page: the model looks at the screen, clicks and types. Slow, and it needs a sandbox. | Computer use tool = https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool
+mcp-apps | new | A tool can answer with a small interface, such as a chart or a form, inside the chat. | MCP Apps = https://modelcontextprotocol.io/extensions/apps/overview
+webmcp | new | Lets your website offer its actions to browser agents, so they needn't guess where to click. | WebMCP in Chrome = https://developer.chrome.com/docs/ai/webmcp
+
+## Coding with agents
+ai-coding-agents | base | Plan first, give the agent a way to check its own work, and read what it changed. | Agentic engineering patterns = https://simonwillison.net/guides/agentic-engineering-patterns/; Best practices = https://code.claude.com/docs/en/best-practices
+agents-md | base | One short file tells every coding agent how your project is built, tested and named. | AGENTS.md = https://agents.md
+spec-driven-development | now | Agree on what should be built before the agent writes it. Know the tools, and where the extra text isn't worth it. | Three tools compared = https://martinfowler.com/articles/exploring-gen-ai/sdd-3-tools.html
+git-worktrees | now | Several agents can work on one project at the same time without overwriting each other. | Parallel sessions = https://code.claude.com/docs/en/worktrees
+agent-hooks | now | A rule in a prompt can be forgotten. A hook runs every time: format, test, or stop a dangerous command. | Hooks guide = https://code.claude.com/docs/en/hooks-guide
+
+## Training and changing weights
+transformers | base | You don't need the maths by heart, but knowing what attention does explains most limits and prices. | The model in 3D = https://bbycroft.net/llm; The Illustrated Transformer = https://jalammar.github.io/illustrated-transformer/
+fine-tuning | base | Changes how a model behaves, and is poor at teaching it facts. Know when a better prompt or search is enough. | Fine-tuning guide = https://unsloth.ai/docs/get-started/fine-tuning-llms-guide; smol course = https://huggingface.co/learn/smol-course/unit0/1
+lora | base | Trains a small addition instead of the whole model, which is why fine-tuning fits on one graphics card. | LoRA without regret = https://thinkingmachines.ai/blog/lora/; PEFT = https://huggingface.co/docs/peft/main/en/index
+post-training | now | Turns a model that continues text into one that follows instructions, reasons and uses tools. | The RLHF book = https://rlhfbook.com; TRL = https://huggingface.co/docs/trl/index
+grpo | now | The best-known way to train reasoning with rewards you can check, such as passing tests. | GRPO trainer = https://huggingface.co/docs/trl/grpo_trainer
+on-policy-distillation | new | A large model corrects a small one while the small one writes, which can cost far less than training with rewards. | On-policy distillation = https://thinkingmachines.ai/blog/on-policy-distillation/
+rl-environments | new | A task with a check the model can practise on. Teams now build these for their own work, and they double as tests. | Verifiers = https://github.com/PrimeIntellect-ai/verifiers
+pretraining | base | Few people train from nothing, but one small run teaches how data, size and money hang together. | nanochat = https://github.com/karpathy/nanochat; The smol training playbook = https://huggingface.co/spaces/HuggingFaceTB/smol-training-playbook
+
+## Running models
+llm-inference | base | Why the first word is slow and the rest is quick, and what batching does to your bill. | How to scale your model = https://jax-ml.github.io/scaling-book/
+kv-cache | base | Put what never changes first in a prompt, and the provider needn't read it again. Often the biggest saving there is. | Prompt caching = https://platform.claude.com/docs/en/build-with-claude/prompt-caching; Build one yourself = https://magazine.sebastianraschka.com/p/coding-the-kv-cache-in-llms
+quantization | base | Smaller numbers make a model fit your hardware. Learn which sizes keep the quality. | Overview = https://huggingface.co/docs/transformers/main/en/quantization/overview
+local-ai | now | Private, works offline and has no price per token. Good for small, frequent jobs. | llama.cpp = https://github.com/ggml-org/llama.cpp; Ollama = https://docs.ollama.com/
+vllm | now | A widely used way to serve open models to many people at once. | vLLM = https://docs.vllm.ai/en/latest/
+speculative-decoding | now | A small model guesses ahead and the large one checks, for faster answers of the same quality. | In vLLM = https://docs.vllm.ai/en/latest/features/speculative_decoding/
+llm-gateways | now | One place for keys, limits, costs and a second provider for when the first one is down. | LiteLLM = https://docs.litellm.ai/
+
+## Giving models your knowledge
+embeddings | base | Turns meaning into numbers, so you can search, group and compare text. | Retrieve and re-rank = https://sbert.net/examples/sentence_transformer/applications/retrieve_rerank/README.html
+rag | base | Look it up, then answer with the source. Most failures come from the search, not from the model. | Contextual retrieval = https://www.anthropic.com/research/contextual-retrieval
+vector-databases | base | Where embeddings are kept and searched. For a small collection, the database you already have may do. | Qdrant's guides = https://qdrant.tech/documentation/
+document-understanding | now | Your knowledge is in PDFs and tables. Reading them badly spoils everything that comes after. | Docling = https://docling-project.github.io/docling/
+
+## Knowing whether it works
+evals | base | Without tests on your own examples, every change is a guess. Start with twenty real failures. | Evals: what to know = https://hamel.dev/blog/posts/evals-faq/
+structured-output | base | Answers in a shape your code can read, checked against a schema instead of hoped for. | Structured outputs = https://developers.openai.com/api/docs/guides/structured-outputs
+llm-as-a-judge | now | A model can grade thousands of answers, once you've checked that it agrees with people. | LLM as a judge = https://hamel.dev/blog/posts/llm-judge/
+agent-evaluation | now | An agent takes many steps, so you test the result, the way there and how often it works. | Evals for agents = https://www.anthropic.com/research/demystifying-evals-for-ai-agents
+agent-observability | now | When an agent does something odd, you want to see every step, tool call and cost. | Tracing overview = https://langfuse.com/docs/observability/overview
+
+## Keeping it safe
+prompt-injection | base | Any text a model reads can try to give it orders. There's no complete fix, so design for it. | Prompt injection = https://genai.owasp.org/llmrisk/llm01-prompt-injection/
+lethal-trifecta | base | Private data, untrusted text and a way to send things out: never give one agent all three. | The lethal trifecta = https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/; The rule of two = https://ai.meta.com/blog/practical-ai-agent-security/
+agent-sandboxes | now | Run what an agent does where it can't reach your files, keys or network. | Sandboxing Claude Code = https://www.anthropic.com/research/claude-code-sandboxing

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { candidates, cleanUrl, dayIn, heatOf, kindOf, makeMatcher, mergeStories, monthsBetween, overall, publisherOf, rank, robotsAllow, runTime, topStory, worth } from './core.mjs';
-import { loadCuration, loadGuides, loadHidden, loadRetired, loadTopics, parseTopics, slug } from './catalogue.mjs';
+import { candidates, cleanUrl, dayIn, heatOf, kindOf, makeMatcher, mergeStories, monthsBetween, overall, publisherOf, rank, robotsAllow, runTime, topStory, worth, rising } from './core.mjs';
+import { loadCuration, loadGuides, loadHidden, loadRetired, loadSkills, loadTools, loadTopics, parseTopics, slug } from './catalogue.mjs';
 import { LURES, parseFeed } from './sources.mjs';
 
 const topic = (id, aliases, nameIsAlias = false) => ({ id, name: id, aliases, nameIsAlias });
@@ -138,4 +138,22 @@ describe('what is good enough for the shelf', () => {
     expect(hidden.on('rag', 'https://goodrag.design/')).toBe(true);
     expect(hidden.on('design-systems', 'https://goodrag.design/')).toBe(false);
   });
+});
+
+describe('names on the rise', () => {
+  const on = (day, title, site) => ({ title, url: `https://${site}/${day}`, at: `${day}T08:00:00.000Z` });
+  it('finds a name that several places suddenly use, once, and not one that was always there', () => {
+    const old = Array.from({ length: 12 }, (_, i) => on('2026-11-10', 'Python in production', `old${i}.com`));
+    const fresh = ['Trying Quiet Falcon with Python', 'Quiet Falcon is out', 'Why we use Quiet Falcon', 'A look at Quiet Falcon in Python'].map((t, i) => on('2026-12-28', t, `new${i}.com`));
+    const found = rising([...old, ...fresh], Date.parse('2026-12-30T00:00:00Z'));
+    expect(found.map((f) => f.name)).toContain('Quiet Falcon');
+    expect(found.map((f) => f.name)).not.toContain('Python');
+    expect(found.filter((f) => /Falcon/.test(f.name)).length).toBe(1);
+  });
+  it('needs three different places', () => { expect(rising([on('2026-12-28', 'Quiet Falcon', 'a.com'), on('2026-12-28', 'Quiet Falcon', 'a.com'), on('2026-12-29', 'Quiet Falcon', 'b.com')], Date.parse('2026-12-30T00:00:00Z'))).toEqual([]); });
+});
+it('has skills and tools on known topics, each with a first page', () => {
+  const topics = loadTopics(), skills = loadSkills(topics).flatMap((a) => a.skills);
+  expect(skills.length).toBeGreaterThan(30); expect(skills.every((s) => s.start.length && s.start[0].url)).toBe(true);
+  expect(loadTools(topics).length).toBeGreaterThan(15);
 });

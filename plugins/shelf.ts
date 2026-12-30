@@ -11,13 +11,13 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import type { Plugin } from 'vite';
-import type { DayRow, Product, Project, SearchFile, Story, Topic, TopicFile } from '../src/data/types';
+import type { DayRow, Product, Project, SearchFile, SkillsFile, Story, Topic, TopicFile } from '../src/data/types';
 // @ts-expect-error plain ESM, shared with the daily run
-import { config, countPast, FIRST_DAY, listDays, loadProjects, loadStories, loadWikipedia, showDay, topics as catalogue } from '../scripts/shelf.mjs';
+import { config, countPast, FIRST_DAY, listDays, loadProjects, loadRepos, loadStories, loadWikipedia, showDay, topics as catalogue } from '../scripts/shelf.mjs';
 // @ts-expect-error plain ESM
 import { heatOf, kindOf, monthsBetween, overall, publisherOf } from '../scripts/core.mjs';
 // @ts-expect-error plain ESM
-import { GROUPS, loadCuration, loadGuides, loadRetired } from '../scripts/catalogue.mjs';
+import { GROUPS, loadCuration, loadGuides, loadRetired, loadSkills, loadTools } from '../scripts/catalogue.mjs';
 
 const SITE = 'https://top.promptuary.in';
 const SITE_NAME = 'Promptuary Top Shelf';
@@ -56,6 +56,7 @@ function make() {
   const lasting = new Map((overall(catalogue, all, months, (t: Entry) => AI_GROUPS.includes(t.group), (id: string) => (built.get(id) ?? []).slice(0, 10).reduce((n, p) => n + p.stars, 0)) as Lasting[]).map((r) => [r.id, r]));
 
   const curation: Map<string, Curated> = loadCuration(catalogue), stale = new Date(Date.parse(today.at) - NOW_DAYS * 864e5).toISOString().slice(0, 10);
+  const areas: SkillsFile['areas'] = loadSkills(catalogue), skill = new Map(areas.flatMap((a) => a.skills.map((s) => [s.id, { ...s, area: a.name }] as const)));
   const row = new Map(today.topics.map((r) => [r[0], r]));
   const topics: Topic[] = (catalogue as Entry[]).map((t) => {
     const r = row.get(t.id), now = ranks[last].get(t.id), all_ = lasting.get(t.id)!;
@@ -65,7 +66,7 @@ function make() {
       rank: now?.rank ?? 0, before: ranks[last - 1]?.get(t.id)?.rank ?? 0, weekAgo: ranks[last - 7]?.get(t.id)?.score ?? 0,
       score: now?.score ?? 0, stories: r?.[2] ?? 0, sites: r?.[3] ?? 0,
       spark: ranks.slice(-SPARK_DAYS).map((d) => d.get(t.id)?.score ?? 0),
-      ...(r?.[4] && { top: r[4] }), ...(curation.get(t.id)?.line && curation.get(t.id)!.updated >= stale && { line: curation.get(t.id)!.line }),
+      ...(r?.[4] && { top: r[4] }), ...(curation.get(t.id)?.line && curation.get(t.id)!.updated >= stale && { line: curation.get(t.id)!.line }), ...(skill.has(t.id) && { skill: skill.get(t.id)!.level }),
     };
   }).sort((a, b) => a.place - b.place);
 
@@ -101,6 +102,7 @@ function make() {
       id, related, total: list.length, first: list.at(-1)?.at.slice(0, 10) ?? '', weeks, best, close: lasting.get(id)!.close,
       about: guide ? { text: guide.text } : wiki ? { text: wiki.text, from: `https://en.wikipedia.org/wiki/${encodeURIComponent(wiki.title.replace(/ /g, '_'))}` } : null,
       ...(note && { updated: note.updated, ...(note.updated >= stale && note.now && { now: note.now.map((n) => ({ ...n, site: publisherOf(n.url).replace(/^(youtube\.com|reddit\.com)\/.*/, '$1') })) }), ...(note.picks && { picks: note.picks.map((p) => ({ ...p, site: publisherOf(p.url).replace(/^(youtube\.com|reddit\.com)\/.*/, '$1') })) }) }),
+      ...(skill.has(id) && { skill: skill.get(id)! }),
       products: productsOf(id),
       projects: top.map(project), rising: rising.map(project), projectCount: mine.length,
       releases: mine.slice(0, 25).filter((p) => p.stars >= 2000 && p.release && p.release.at <= today.at && !/nightly|alpha|beta|canary|snapshot|preview|hotfix|[-.]rc|[-.]dev|\d{8}/i.test(p.release.tag)).sort((a, b) => (a.release!.at < b.release!.at ? 1 : -1)).slice(0, 8).map((p) => ({ project: p.name, ...p.release! })),
@@ -121,13 +123,20 @@ function make() {
     products: [...products.values()], projects: projects.filter((p) => p.topics.length).sort((a, b) => b.stars - a.stars).map((p) => [p.name, p.text.length > 90 ? `${p.text.slice(0, 88).trimEnd()}…` : p.text, p.stars, leading(p.topics)]),
     stories: all.filter((s) => s.topics.length && s.at >= FIRST_DAY && s.from !== 'repo').sort((a, b) => heatOf(b) - heatOf(a)).slice(0, SEARCH_STORIES).map((s) => [s.title, s.url, s.at.slice(0, 10), leading(s.topics)]),
   };
+  // Tools to know: chosen by the curator, with stars and a version from GitHub
+  const repo: Map<string, RawProject> = loadRepos();
+  const tools = (loadTools(catalogue) as Omit<SkillsFile['tools'][number], 'stars'>[]).map((t) => {
+    const p = repo.get(t.repo.toLowerCase()), r = p?.release, version = r && r.at <= today.at && !/@|==/.test(r.tag) && /\d+(\.\d+)+/.exec(r.tag)?.[0];
+    return { ...t, stars: p?.stars ?? 0, ...(version && { version, url: r.url, at: r.at }) };
+  });
+  const skills: SkillsFile = { areas, tools };
   const meta = {
     day: today.day, at: today.at, from: names[0], months, ranked: today.topics.length, catalogue: topics.length, stories: all.filter((s) => s.at >= FIRST_DAY).length, projects: projects.length,
     sources: config.feeds.length + 5, asked: report.sources, failed: report.failed.map((f: { name: string }) => f.name),
-    curated: curation.size,
+    curated: curation.size, skills: skill.size,
     groups: GROUPS.map(({ id, label, facet }: { id: string; label: string; facet: string }) => ({ id, label, facet })),
   };
-  return { meta, topics, files, past, days, search };
+  return { meta, topics, files, past, days, search, skills };
 }
 /** Stars won in the last weeks, when they were counted before. */
 const gained = (p: RawProject) => (p.was.length > 1 ? Math.max(0, p.stars - p.was[Math.max(0, p.was.length - 3)][1]) : 0);
@@ -167,6 +176,7 @@ export default function shelfPlugin(): Plugin {
   const filesOf = (m: ReturnType<typeof make>) => new Map<string, () => unknown>([
     ['/data/today.json', () => ({ meta: m.meta, topics: m.topics })],
     ['/data/search.json', () => m.search],
+    ['/data/skills.json', () => m.skills],
     ...m.past.map((d) => [`/data/days/${d.day}.json`, () => d] as const),
     ...m.files.map((f) => [`/data/topics/${f.id}.json`, () => f] as const),
   ]);
@@ -207,6 +217,10 @@ export default function shelfPlugin(): Plugin {
         ld: { '@context': 'https://schema.org', '@type': 'ItemList', name: 'Topics that matter in AI', itemListElement: topics.slice(0, 50).map((t) => ({ '@type': 'ListItem', position: t.place, name: t.name, url: `${SITE}/t/${t.id}` })) },
       });
       page('/today', { title: 'Today · Top Shelf', share: 'What AI is talking about today', desc: `On ${longDay(meta.day)}, AI is talking about ${ranked.slice(0, 5).map((t) => t.name).join(', ')}.`, plain: `<h1>What AI is talking about today</h1><ol>${ranked.slice(0, 100).map((t) => `<li>${link(t.id)}: ${esc(t.blurb)}</li>`).join('')}</ol>` });
+      page('/skills', {
+        title: 'Skills · Top Shelf', share: 'What to know to build with AI', desc: `${meta.skills} skills for people who build with AI, from tool calling to fine-tuning: why each is worth learning, and where to start.`,
+        plain: `<h1>What to know to build with AI</h1>${m.skills.areas.map((a) => `<h2>${esc(a.name)}</h2><ul>${a.skills.map((s) => `<li>${link(s.id)}: ${esc(s.why)} ${s.start.map((x) => `<a href="${esc(x.url)}">${esc(x.name)}</a>`).join(', ')}</li>`).join('')}</ul>`).join('')}`,
+      });
       page('/about', { title: 'About · Top Shelf', desc: 'How the ranking is counted, where the stories come from, and what it can get wrong.' });
       page('/following', { title: 'Following · Top Shelf', desc: 'The topics you follow, kept in your browser.', hide: true });
       // An address that was once a topic sends people on
@@ -246,7 +260,7 @@ ${items}
   </channel>
 </rss>
 `);
-      const urls: [string, string][] = [['/', meta.day], ['/today', meta.day], ['/about', meta.day], ...days.map((d): [string, string] => [`/day/${d.day}`, d.day]), ...files.filter((f) => f.stories.length).map((f): [string, string] => [`/t/${f.id}`, f.stories[0].at.slice(0, 10)])];
+      const urls: [string, string][] = [['/', meta.day], ['/today', meta.day], ['/skills', meta.day], ['/about', meta.day], ...days.map((d): [string, string] => [`/day/${d.day}`, d.day]), ...files.filter((f) => f.stories.length).map((f): [string, string] => [`/t/${f.id}`, f.stories[0].at.slice(0, 10)])];
       put('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.map(([u, d]) => `  <url><loc>${SITE}${u}</loc><lastmod>${d}</lastmod></url>`).join('\n')}

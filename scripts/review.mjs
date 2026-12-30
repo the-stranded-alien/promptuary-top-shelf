@@ -4,9 +4,9 @@
  *   npm run review -- <topic>   everything known about one topic, to write its page
  */
 import { existsSync, readFileSync } from 'node:fs';
-import { heatOf, runTime } from './core.mjs';
-import { loadCuration, loadGuides } from './catalogue.mjs';
-import { countDay, dayOf, listDays, loadProjects, loadStories, readDay, topics } from './shelf.mjs';
+import { heatOf, rising, runTime } from './core.mjs';
+import { loadCuration, loadGuides, loadSkills, loadTools } from './catalogue.mjs';
+import { countDay, dayOf, listDays, loadProjects, match, loadStories, readDay, topics } from './shelf.mjs';
 
 const only = process.argv[2], today = dayOf(new Date().toISOString()), last = listDays().at(-1);
 const ago = (n) => new Date(Date.now() - n * 864e5).toISOString();
@@ -42,6 +42,16 @@ console.log('\n## 3. Names that no topic covers');
 if (existsSync('data/report.json')) console.log(`  ${(JSON.parse(readFileSync('data/report.json', 'utf8')).uncovered ?? []).map((u) => (Array.isArray(u) ? u.join(' ') : typeof u === 'object' ? Object.values(u).slice(0, 2).join(' ') : u)).slice(0, 80).join(', ')}`);
 console.log('  Big stories on no topic:');
 console.log(stories.filter((s) => !s.topics.length && s.at >= ago(3)).sort((a, b) => heatOf(b) - heatOf(a)).slice(0, 30).map(show).join('\n'));
+console.log('  Names that several places suddenly use (a name, how many places, whether a topic already has it):');
+const known = (name) => topics.find((t) => match(name).includes(t.id))?.id;
+console.log(rising(stories, Date.now()).slice(0, 45).map((r) => `  ${r.name} (${r.places})${known(r.name) ? ` = ${known(r.name)}` : ''} | ${r.titles[0].slice(0, 110)}`).join('\n') || '  none');
+console.log(`  Waiting in candidates.txt:\n${readFileSync('config/curation/candidates.txt', 'utf8').split('\n').filter((l) => l.trim() && !l.startsWith('#')).map((l) => `  ${l}`).join('\n') || '  none'}`);
+const skills = loadSkills(topics).flatMap((a) => a.skills), score = new Map(rows.map((r) => [r[0], r[1]])), week = new Map((listDays().length > 7 ? readDay(listDays().at(-8)).topics : []).map((r) => [r[0], r[1]]));
+console.log(`\n## 3b. Skills and tools: does something belong here, or not any more?`);
+console.log(`  Skills: ${skills.map((s) => `${s.id} (${s.level})`).join(', ')}\n  Tools: ${loadTools(topics).map((t) => t.name).join(', ')}`);
+console.log(`  Technology that gained this week and isn't a skill: ${rows.map((r) => r[0]).filter((id) => ['agents', 'techniques', 'infra', 'coding'].includes(topics.find((t) => t.id === id)?.group) && !skills.some((s) => s.id === id)).sort((a, b) => score.get(b) - (week.get(b) ?? 0) - score.get(a) + (week.get(a) ?? 0)).slice(0, 20).join(', ')}`);
+console.log('  Skills without a written page, highest first:');
+console.log(`  ${skills.filter((s) => !curation.has(s.id)).map((s) => s.id).sort((a, b) => (rank.indexOf(a) + 1 || 9999) - (rank.indexOf(b) + 1 || 9999)).join(', ') || 'none'}`);
 console.log('\n## 4. Topics to write or renew, highest first (rank, id, last written)');
 const need = rank.slice(0, 150).map((id, i) => ({ id, i, c: curation.get(id) })).filter(({ c, i }) => !c || c.updated < ago(i < 30 ? 7 : 21).slice(0, 10));
 console.log(need.slice(0, 40).map(({ id, i, c }) => `  ${i + 1} ${id} ${c?.updated ?? 'never'}${guides.has(id) ? '' : ', no guide'}`).join('\n'));

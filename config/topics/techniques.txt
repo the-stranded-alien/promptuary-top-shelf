@@ -5,7 +5,7 @@ Post-training | post training; instruction tuning; =SFT; preference optimization
 Pretraining | pre training; pretrain; training run | The long, expensive first stage of training.
 Mid-training | mid training; continued pretraining; domain adaptation | Extra training between raw text and good manners.
 Fine-tuning | fine tuning; fine tune; finetune; finetuning; fine tuned | Teaching an existing model your own task.
-LoRA | =LoRA; =QLoRA; low rank adaptation; low rank adapter | Fine-tuning by changing only a small add-on.
+!LoRA | =LoRA; =LoRAs; =QLoRA; lora + adapter|training|trainer|fine|llm|diffusion|comfyui; low rank adaptation; low rank adapter | Fine-tuning by changing only a small add-on.
 Quantization | quantisation; quantized; =GSQ; 4 bit; 1 bit; 2 bit; ternary; =NVFP4; bitnet; =FP8 | Shrinking a model by storing its numbers with less detail.
 GGUF | | The file format for running models at home.
 Speculative decoding | speculative; draft model; multi token prediction; =MTP; dflash; speculators | Guessing several words ahead to go faster.

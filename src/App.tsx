@@ -3,6 +3,7 @@ import { ThemeProvider } from './context/ThemeContext';
 import Layout from './components/Layout';
 import Home from './pages/Home';
 import Day from './pages/Day';
+import Skills from './pages/Skills';
 import Topic from './pages/Topic';
 import Following from './pages/Following';
 import About from './pages/About';
@@ -28,6 +29,7 @@ const router = createBrowserRouter([
       { index: true, element: <Home /> },
       { path: 'today', element: <Day /> },
       { path: 'day/:day', element: <Day /> },
+      { path: 'skills', element: <Skills /> },
       { path: 't/:id', element: <Topic /> },
       { path: 'following', element: <Following /> },
       { path: 'about', element: <About /> },

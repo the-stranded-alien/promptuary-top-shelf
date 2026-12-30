@@ -249,3 +249,30 @@ export function candidates(stories, match, min = 4) {
   return [...seen.values()].filter((e) => e.who.size >= min && !match(e.phrase).length)
     .map(({ phrase, who, titles }) => ({ phrase, publishers: who.size, titles })).sort((a, b) => b.publishers - a.publishers);
 }
+
+/**
+ * Names that several places suddenly use: words with a capital, one to three in a row, in the titles of the last `days`,
+ * from at least three places, and at most a fifth as often in the 60 days before. For the curator, who decides if one is a topic.
+ */
+export function rising(stories, now, days = 7) {
+  const from = new Date(now - days * 864e5).toISOString(), before = new Date(now - (days + 60) * 864e5).toISOString();
+  const fresh = new Map(), old = [];
+  for (const s of stories) {
+    if (s.at < before || s.at > new Date(now).toISOString()) continue;
+    if (s.at < from) { old.push(s.title.toLowerCase()); continue; }
+    const words = s.title.replace(/[^\p{L}\p{N}\-.+# ]/gu, ' , ').split(/\s+/).map((w) => w.replace(/^[.-]+|[.-]+$/g, '') || ',');
+    let place; try { const u = new URL(s.url); place = /github|arxiv|huggingface|dev\.to|youtube/.test(u.hostname) ? u.hostname + u.pathname.split('/').slice(0, 2).join('/') : u.hostname; } catch { continue; }
+    for (let i = 0; i < words.length; i++) for (const n of [1, 2, 3]) {
+      const part = words.slice(i, i + n);
+      if (part.length < n || part.some((w) => w === ',' || !/^[\p{Lu}\p{N}]/u.test(w)) || !/^\p{Lu}/u.test(part[0]) || (n === 1 && (part[0].length < 4 || i === 0))) continue;
+      const name = part.join(' ');
+      if (!fresh.has(name)) fresh.set(name, { places: new Set(), titles: new Set() });
+      fresh.get(name).places.add(place); fresh.get(name).titles.add(s.title);
+    }
+  }
+  const past = old.join('\n'), often = (name) => past.split(name.toLowerCase()).length - 1;
+  const good = [...fresh].filter(([, f]) => f.places.size >= 3).map(([name, f]) => ({ name, places: f.places.size, titles: [...f.titles] }))
+    .filter((f) => often(f.name) <= f.places / 5 * 60 / days).sort((a, b) => b.places - a.places || b.name.length - a.name.length);
+  // Of "Falcon" and "Quiet Falcon" in the same titles, only the longer
+  return good.filter((f) => !good.some((g) => g !== f && g.name.length > f.name.length && ` ${g.name} `.includes(` ${f.name} `) && g.places >= f.places * 0.7));
+}

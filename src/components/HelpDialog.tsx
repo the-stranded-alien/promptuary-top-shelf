@@ -25,6 +25,11 @@ const TOPICS: { title: string; items: Topic[] }[] = [
     { q: 'Going back to another day', a: 'Use the date at the top of the shelf, or the arrows beside it.' },
     { q: 'When does it change?', a: 'Every morning, soon after eight in India, and again later in the morning when AI has gone through it. The ranking of a past day stays as it was.' },
   ] },
+  { title: 'Skills', items: [
+    { q: 'What is on Skills?', a: 'What someone who builds with AI should know: why each skill is worth learning, and one or two good pages to begin with. Above it stands what is on the rise this week, and below it the tools to know.' },
+    { q: 'Basics, Use now and New', a: 'Everything else builds on the basics. Use now is in daily use where people build with AI. New is young, and worth an hour.' },
+    { q: 'Seeing skills in the order of the shelf', a: 'On Everything or By day, press Skills to know under the search.' },
+  ] },
   { title: 'A topic', items: [
     { q: 'Who writes What matters now?', a: 'AI does, after reading the pages it links to, and it shows the day it was written. Worth your time is chosen by AI too, each for the reason below it. Topics without them have not been written yet.' },
     { q: 'Where do the products come from?', a: 'The list was written by AI and every link was opened to check it. The order is counted: most stories in the last three months first. Projects, stars and releases come from GitHub, and models from Hugging Face.' },
