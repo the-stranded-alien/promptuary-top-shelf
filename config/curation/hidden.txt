@@ -14,3 +14,18 @@ claude: https://twitter.com/wallyrashid/status/2137979876678525100 | An attack o
 anthropic: https://twitter.com/wallyrashid/status/2137979876678525100 | An attack on a person
 ai-agents: thedaviddias/Front-End-Checklist | A checklist for websites
 ai-agents: openbq-org/OpenBB | Data for investors
+https://chatgpt.com/c/6b343271-c0f4-83ea-b266-516231a77273 | A shared chat passed around as a joke
+https://claude.ai/share/ea7650b0-06db-4957-8d22-c571a39f8829 | A shared chat passed around as a joke
+https://www.theguardian.com/uk-news/2026/dec/29/google-pranksters-trick-tourists-levenshulme-waterfall-puddle-manchester | A local prank, nothing to do with AI or tools
+https://twitter.com/QadmiriOmar/status/2137953039151755546 | A claim in a post with no published test behind it
+spacex: https://www.cnbc.com/2020/12/01/elon-musk-highly-confident-spacex-will-land-humans-on-mars-by-2026.html | A prediction from 2020, not news
+linkedin-and-hiring: https://www.semafor.com/article/12/28/2026/linkedin-is-increasingly-being-used-as-a-dating-site | About dating, not hiring or AI
+ai-research-papers: the-shop/mitnc | A licence, not research
+elsyegvirre/Clipboard-crypto-guard | Days old with hundreds of stars, and its download links point to a differently named repository: don't trust it
+andrew-babo/gflow4ai | Thousands of stars on its first day, which doesn't fit its age
+binkljinokef/hyperframes | Uses the name of HeyGen's HyperFrames and pushes downloads
+soci-art/3uFPSync-iOS | A way to install encrypted apps outside Apple's store
+eymenhuda/elnino-autoloader | A tool to break a game console's protections
+Ping-2o/lara-f2 | A kernel exploit, not a tool to build with
+JoasASantos/artex-arsenal-kit | Attack kit that advertises hiding from detection
+LEXUGE/robotic | Empty: its page says only "Removed"

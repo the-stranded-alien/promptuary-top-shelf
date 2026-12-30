@@ -1,0 +1,32 @@
+{
+ "updated": "2026-12-30",
+ "line": "Anthropic turned off a hidden check in Claude's apps and says it collected device details, not chats.",
+ "now": [
+  {
+   "text": "Claude Desktop ran a fraud test from 15 to 27 December on fewer than 10% of the personal accounts using it. It collected hashed device identifiers, system settings and more, and did not read chats or files.",
+   "url": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude"
+  },
+  {
+   "text": "Anthropic says the iOS and Android apps had a similar test, also now off. The data is being deleted unless the law requires keeping it.",
+   "url": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude"
+  },
+  {
+   "text": "Anthropic admits the code was broader than the test needed and could have given access to data it did not collect.",
+   "url": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude"
+  }
+ ],
+ "picks": [
+  {
+   "title": "Removing a fraud prevention test from Claude",
+   "url": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude",
+   "at": "2026-12-28",
+   "why": "The company's own list of what was collected and which versions remove the code."
+  },
+  {
+   "title": "Check whether the hidden device check ran on your computer",
+   "url": "https://github.com/LayoutXML/Umber-Finch-check",
+   "at": "2026-12-28",
+   "why": "A small script that only reads local records. Not from Anthropic; read it before running it."
+  }
+ ]
+}

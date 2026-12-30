@@ -1,0 +1,32 @@
+{
+ "updated": "2026-12-30",
+ "line": "Check your settings: what Anthropic, Google and Sony say they may train on.",
+ "now": [
+  {
+   "text": "Anthropic may train on your chats unless you opt out in settings. Its policy of 10 December says chats flagged for safety review, or that you report, can be used even if you did.",
+   "url": "https://www.anthropic.com/legal/privacy"
+  },
+  {
+   "text": "Google now lets you keep search history and still say no to AI training on it. It covers only new activity, and was announced on 30 November for rollout over several months.",
+   "url": "https://www.malwarebytes.com/blog/ai/2026/12/google-will-stop-making-you-turn-off-search-history-to-opt-out-of-ai-training"
+  },
+  {
+   "text": "Sony's PlayStation privacy policy now allows training AI on players' personal information, with no setting just for that. Emails about it went out in late December.",
+   "url": "https://www.notebookcheck.net/New-PlayStation-Privacy-Policy-lets-Sony-train-AI-on-personal-data-with-no-opt-out.1488073.0.html"
+  }
+ ],
+ "picks": [
+  {
+   "title": "Anthropic's privacy policy",
+   "url": "https://www.anthropic.com/legal/privacy",
+   "at": "2026-12-10",
+   "why": "The source for what is used and when opting out does not count."
+  },
+  {
+   "title": "Google will stop making you turn off search history to opt out",
+   "url": "https://www.malwarebytes.com/blog/ai/2026/12/google-will-stop-making-you-turn-off-search-history-to-opt-out-of-ai-training",
+   "at": "2026-12-02",
+   "why": "Says where the switches are, for Search and for Gemini. The publisher sells security software."
+  }
+ ]
+}

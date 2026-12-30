@@ -1,0 +1,32 @@
+{
+ "updated": "2026-12-30",
+ "line": "Three serious holes to patch: root through su, a remote kernel bug and a backdoor in anacron.",
+ "now": [
+  {
+   "text": "A bug in glibc lets a local user become root on many Linux systems that have translations installed. The fix shipped on 8 December, so update glibc. Wakefield says its AI agents found the bug.",
+   "url": "https://wakefield.co/research/glibc-local-privilege-escalation"
+  },
+  {
+   "text": "ConfusedTCP lets someone on the network corrupt kernel memory. It's fixed in 7.4, 7.3.11 and 6.18.71; on 29 December the 6.12, 6.6 and 6.1 branches had no patch yet.",
+   "url": "https://www.openwall.com/lists/oss-security/2026/12/29/9"
+  },
+  {
+   "text": "A backdoor was found in anacron 2.3-46 to 2.3-53, in Debian testing and unstable and in Ubuntu 26.10. Debian 13 and Ubuntu 26.04 are not affected.",
+   "url": "https://linuxiac.com/year-old-backdoor-discovered-in-anacron-packages-shipped-by-debian-ubuntu/"
+  }
+ ],
+ "picks": [
+  {
+   "title": "A 26-year-old glibc bug that gives you root without a password",
+   "url": "https://wakefield.co/research/glibc-local-privilege-escalation",
+   "at": "2026-12-29",
+   "why": "The finders' full account, with which systems are affected and which are not."
+  },
+  {
+   "title": "ConfusedTCP: remote kernel memory corruption",
+   "url": "https://www.openwall.com/lists/oss-security/2026/12/29/9",
+   "at": "2026-12-29",
+   "why": "The disclosure itself, with workarounds for kernels that have no patch. Dense reading."
+  }
+ ]
+}

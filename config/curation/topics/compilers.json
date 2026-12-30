@@ -1,0 +1,32 @@
+{
+ "updated": "2026-12-30",
+ "line": "A proven-correct Wasm compiler shows where agents go wrong, and a C compiler runs on a graphics card.",
+ "now": [
+  {
+   "text": "Researchers present Unute, which they call the first formally verified WebAssembly compiler. On SPEC 2006 it matches wasm2c with Clang.",
+   "url": "https://arxiv.org/abs/2612.42643"
+  },
+  {
+   "text": "Their first try, done entirely by agents, passed all tests and had a checked proof, but proved the wrong things. People then wrote the specification themselves.",
+   "url": "https://arxiv.org/abs/2612.42643"
+  },
+  {
+   "text": "gpucc compiles Linux about 49 times faster on an RTX 3090 than gcc -O2 on a server CPU, but on heavy loops its programs can run 2 to 7 times slower. It's experimental.",
+   "url": "https://github.com/kklemon/gpucc"
+  }
+ ],
+ "picks": [
+  {
+   "title": "Unute, a verified WebAssembly compiler",
+   "url": "https://arxiv.org/abs/2612.42643",
+   "at": "2026-12-26",
+   "why": "A useful warning about proofs written by agents, with numbers. A new preprint."
+  },
+  {
+   "title": "gpucc, a C compiler on the GPU",
+   "url": "https://github.com/kklemon/gpucc",
+   "at": "2026-12-27",
+   "why": "Unusual idea with its limits written down. Its speed figures are the author's own."
+  }
+ ]
+}

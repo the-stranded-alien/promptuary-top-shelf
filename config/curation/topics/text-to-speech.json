@@ -1,0 +1,28 @@
+{
+ "updated": "2026-12-30",
+ "line": "Small open voices: one fits in 254 KB, another is built to run on your own server.",
+ "now": [
+  {
+   "text": "Kanti Tiny speaks English from 254 KB, small enough for some microcontrollers. Code and weights are Apache 2.0.",
+   "url": "https://kantiai.com"
+  },
+  {
+   "text": "Spero-1 is an open English model with two voices, under Apache 2.0. Its authors report that on 4 December it ranked first among speech models on Design Arena for realism.",
+   "url": "https://arxiv.org/abs/2612.08475"
+  }
+ ],
+ "picks": [
+  {
+   "title": "Kanti TTS",
+   "url": "https://kantiai.com",
+   "at": "2026-12-29",
+   "why": "Try it in the browser and see which boards can run it. The maker's own figures."
+  },
+  {
+   "title": "Spero-1 technical report",
+   "url": "https://arxiv.org/abs/2612.08475",
+   "at": "2026-12-05",
+   "why": "Shows how an existing model was tuned to make fewer mistakes. The results are the authors' own."
+  }
+ ]
+}

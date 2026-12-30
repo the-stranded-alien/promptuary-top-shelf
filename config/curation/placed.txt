@@ -1,3 +1,4 @@
 # Stories whose title doesn't name their topic: "topic-id: https://… | why". Only for stories that are already collected.
 gemini: https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment | Someone copied code of two Gemini models
 cyberattacks: https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment | The theft at Google
+linux: https://wakefield.co/research/glibc-local-privilege-escalation | A root bug in glibc, on many Linux systems

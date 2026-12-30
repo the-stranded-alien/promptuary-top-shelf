@@ -1,0 +1,32 @@
+{
+ "updated": "2026-12-30",
+ "line": "Code of two Gemini models was copied, and Ansible's official registry was broken into.",
+ "now": [
+  {
+   "text": "Google says an attacker using a weakness around an employee's login copied code of two Gemini models from a test environment on 24 and 25 December. It found no sign that customer or training data was reached.",
+   "url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment"
+  },
+  {
+   "text": "An attacker got into Ansible Galaxy, Ansible's official library of add-ons, on 7 December. It was found on 26 December, and the site is offline. Check what you downloaded from it since the 7th.",
+   "url": "https://lava.security/blog/ansible-galaxy-compromise"
+  },
+  {
+   "text": "Springer Nature, which publishes Nature, took its sites offline on 24 December. On 28 December it said they would return in stages, without an exact date.",
+   "url": "https://thenextweb.com/news/springer-nature-cybersecurity-incident-nature-offline"
+  }
+ ],
+ "picks": [
+  {
+   "title": "Ansible Galaxy compromise",
+   "url": "https://lava.security/blog/ansible-galaxy-compromise",
+   "at": "2026-12-29",
+   "why": "Says how to check what you installed. The finders also offer their own scanner."
+  },
+  {
+   "title": "Unauthorized exfiltration from a testing environment",
+   "url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment",
+   "at": "2026-12-29",
+   "why": "Google's own short account. It does not name the attacker or say much about how they got in."
+  }
+ ]
+}

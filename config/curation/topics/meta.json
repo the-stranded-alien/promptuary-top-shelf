@@ -1,0 +1,18 @@
+{
+ "updated": "2026-12-30",
+ "line": "Its AI chief apologised for private remarks, and authors detail its torrenting of books in court.",
+ "now": [
+  {
+   "text": "The New York Times reported private remarks by Alexandr Wang, Meta's chief AI officer, who called humans stupid. Wang apologised and said the excerpts were taken out of context.",
+   "url": "https://techcrunch.com/2026/12/29/meta-has-been-selling-a-sunny-story-about-ai-but-in-private-its-chief-ai-officer-painted-a-different-picture"
+  },
+  {
+   "text": "In a court filing, authors and publishers say Meta torrented over 80 TB of pirated books and shared parts while downloading. Meta must answer by 12 January.",
+   "url": "https://torrentfreak.com/im-a-pirate-unredacted-filing-details-metas-torrenting-of-millions-of-books"
+  },
+  {
+   "text": "Meta offers its Muse Wonder models to developers through the Meta Model API and Muse Code.",
+   "url": "https://about.fb.com/news/2026/10/introducing-muse-wonder-models/"
+  }
+ ]
+}

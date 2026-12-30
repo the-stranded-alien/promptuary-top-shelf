@@ -1,0 +1,32 @@
+{
+ "updated": "2026-12-30",
+ "line": "On 1 January new state laws on the largest AI developers start in New York and Illinois.",
+ "now": [
+  {
+   "text": "New York's RAISE Act starts on 1 January. Makers of the largest models must report critical safety incidents within 72 hours, and those earning over $500 million a year must publish a safety framework.",
+   "url": "https://www.wiley.law/alert-New-York-Finalizes-RAISE-Act-for-Frontier-AI-Models-Law-Takes-Effect-January-1-2027"
+  },
+  {
+   "text": "Illinois's law also starts on 1 January, but its safety framework and independent audit duties begin only in 2028.",
+   "url": "https://www.lw.com/en/insights/illinois-joins-growing-state-level-effort-to-regulate-frontier-ai-with-new-safety-measures-act"
+  },
+  {
+   "text": "In the EU, the main rules for high-risk uses such as hiring and credit moved to 2 December 2027. The duty to be open about AI has applied since August 2026.",
+   "url": "https://usercentrics.com/knowledge-hub/eu-ai-act-high-risk-delay-article-50-transparency-consent/"
+  }
+ ],
+ "picks": [
+  {
+   "title": "New York finalizes the RAISE Act",
+   "url": "https://www.wiley.law/alert-New-York-Finalizes-RAISE-Act-for-Frontier-AI-Models-Law-Takes-Effect-January-1-2027",
+   "at": "2026-04-03",
+   "why": "Who is covered, what they must do and the fines, in plain order. By a law firm."
+  },
+  {
+   "title": "Illinois's new AI safety measures act",
+   "url": "https://www.lw.com/en/insights/illinois-joins-growing-state-level-effort-to-regulate-frontier-ai-with-new-safety-measures-act",
+   "at": "2026-07-15",
+   "why": "Shows which duties start when, which headlines often miss. By a law firm."
+  }
+ ]
+}
