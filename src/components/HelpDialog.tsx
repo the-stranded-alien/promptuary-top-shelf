@@ -18,7 +18,7 @@ const TOPICS: { title: string; items: Topic[] }[] = [
   ] },
   { title: 'By day', items: [
     { q: 'What is buzz?', a: 'How much a topic is being written about and voted for right now, compared with how much it usually is. The number one of the day has 100 points. About explains every step.' },
-    { q: 'Seeing more than a hundred', a: 'Choose Top 200, 500 or 1000 above the cards. You can also choose what the shelf starts with.', open: ['Open The shelf', 'shelf'] },
+    { q: 'Seeing more than a hundred', a: 'Choose Top 200, Top 500 or All above the cards. You can also choose what the shelf starts with.', open: ['Open The shelf', 'shelf'] },
     { q: 'Finding a topic', a: `On either view type in the search box, or press ${keys('Mod+K')} anywhere. The buttons under the search show one kind of topic.` },
     { q: 'What do the arrows mean?', a: 'How many places a topic went up or down since the day before. New means it was not on the shelf that day.' },
     { q: 'What is Climbing?', a: 'Topics with more buzz than a week ago, with those that gained most at the top.' },

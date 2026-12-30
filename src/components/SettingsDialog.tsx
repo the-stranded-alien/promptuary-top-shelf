@@ -130,7 +130,7 @@ function Accessibility({ settings, set }: P) {
 function Shelf({ settings, set }: P) {
   return (
     <Group title="The view by day">
-      <Row label="Topics to show first" hint="You can always open more on the page."><Segmented label="Topics to show first" value={settings.show} onChange={(v) => set('show', v)} options={([100, 200, 500, 1000] as const).map((n) => ({ value: n, label: `${n}` }))} /></Row>
+      <Row label="Topics to show first" hint="You can always open more on the page."><Segmented label="Topics to show first" value={settings.show} onChange={(v) => set('show', v)} options={([100, 200, 500, 1000] as const).map((n) => ({ value: n, label: n === 1000 ? 'All' : `${n}` }))} /></Row>
       <Toggle label="Show headlines" hint="The story behind each of the hundred at the top." checked={settings.showHeadlines} onChange={(v) => set('showHeadlines', v)} />
     </Group>
   );

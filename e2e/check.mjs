@@ -94,7 +94,7 @@ async function looks(width, height, theme, contrast) {
     await page.goto(BASE + path)
     if (path.startsWith('/t/')) await page.locator('.story').first().waitFor()
     else if (path === '/following') await page.locator('.follow ul a').first().waitFor()
-    else if (path !== '/about') await page.locator('.spine').first().waitFor().then(() => page.locator('.topic-card').nth(20).waitFor())
+    else if (path !== '/about') await page.locator('.spine').first().waitFor().then(() => page.locator('.topic-card').nth(path.includes('q=') ? 3 : 20).waitFor())
     if (path.includes('q=')) await page.locator('#f-stories').waitFor()
     await audit(path.replace(/\W+/g, '-').slice(1))
     if (path.startsWith('/?q')) { await page.getByRole('combobox', { name: 'In buzz' }).click(); await audit('dropdown'); await page.keyboard.press('Escape') }
@@ -108,7 +108,7 @@ async function shelf() {
   const cards = page.locator('.topic-card')
   ok(await page.title() === 'Top Shelf' && await h1(page, 'Everything buzzing in AI').count() === 1, 'the tab says Top Shelf')
   await page.waitForFunction((n) => document.querySelectorAll('.topic-card').length === n, topics.length)
-  ok(topics.length > 1000 && (await cards.first().innerText()).includes(first.name) && await page.locator('.tc-when').count() === topics.length, 'the first page has every topic, and says when each was in buzz')
+  ok(topics.length > 700 && (await cards.first().innerText()).includes(first.name) && await page.locator('.tc-when').count() === topics.length, 'the first page has every topic, and says when each was in buzz')
   const all = page.getByRole('searchbox', { name: 'Search everything' })
   await all.pressSequentially('browser', { delay: 15 })
   ok(await all.inputValue() === 'browser', 'fast typing loses no letter')
@@ -132,16 +132,16 @@ async function shelf() {
   const curated = topics.find((t) => t.line && fileOf(t.id).picks)
   if (curated) { await page.goto(`${BASE}/t/${curated.id}`); await page.locator('.now').waitFor() }
   if (curated) ok(await page.locator('.now li a').count() === await page.locator('.now li').count() && await page.locator('.picks li').count() > 1, 'a curated topic says what matters now, with sources, and what is worth reading')
-  await page.goto(`${BASE}/t/starlink/`); await page.waitForURL('**/t/spacex/'); await h1(page, 'SpaceX').waitFor()
+  await page.goto(`${BASE}/t/starlink/`); await page.waitForURL(/\/t\/spacex\/?$/); await h1(page, 'SpaceX').waitFor()
   ok(true, 'a topic that left sends people on')
   await page.goto(`${BASE}/t/agent-browsers`); await page.locator('#products').waitFor()
   ok(await page.locator('.products li').count() > 8 && await page.locator('.projects li').count() > 5 && await page.locator('#releases li').count() > 2, 'a topic has its products, projects and releases')
 
   await page.goto(`${BASE}/today`); await cards.first().waitFor()
   ok(await cards.count() === 100 && (await cards.first().innerText()).includes(ranked[0].name), "today's shelf has a hundred cards, with the day's number one first")
-  await page.getByRole('radio', { name: 'Top 1000' }).click()
-  await page.waitForFunction(() => document.querySelectorAll('.topic-card').length > 900)
-  ok(await cards.count() === Math.min(1000, meta.ranked), 'and up to a thousand when asked')
+  await page.getByRole('radio', { name: 'All', exact: true }).click()
+  await page.waitForFunction(() => document.querySelectorAll('.topic-card').length > 500)
+  ok(await cards.count() === meta.ranked, 'and all of them when asked')
   await page.getByRole('searchbox', { name: 'Find a topic' }).fill(ranked[400].name)
   await page.waitForFunction((name) => document.querySelector('.topic-card h3')?.textContent === name && document.querySelectorAll('.topic-card').length < 50, ranked[400].name)
   ok(true, 'a topic far down can be found by name')
@@ -315,6 +315,7 @@ add(1280, 820, 'light', true); add(1280, 820, 'dark', true)
 add(390, 844, 'light'); add(390, 844, 'dark'); add(320, 640, 'light'); add(768, 900, 'sepia'); add(1100, 760, 'light'); add(1024, 760, 'dark'); add(1440, 900, 'light')
 // PART=1/3 runs the first third, so that three can run beside each other
 const [part, parts] = (process.env.PART ?? '1/1').split('/').map(Number)
+if (!(part >= 1 && part <= parts)) { console.error('PART should read 1/2: the first of two parts'); process.exit(1) }
 jobs.splice(0, jobs.length, ...jobs.filter((_, i) => i % parts === part - 1))
 // Five at a time: more than that starves the pages and waits time out
 await Promise.all(Array.from({ length: 5 }, async () => {

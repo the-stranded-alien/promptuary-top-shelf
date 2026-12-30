@@ -212,7 +212,7 @@ export default function shelfPlugin(): Plugin {
       // An address that was once a topic sends people on
       for (const [id, { to }] of loadRetired() as Map<string, { to: string }>) {
         const target = to ? `/t/${to}/` : '/';
-        this.emitFile({ type: 'asset', fileName: `t/${id}/index.html`, source: `<!doctype html><html lang="en"><meta charset="utf-8"><title>Top Shelf</title><meta name="robots" content="noindex"><link rel="canonical" href="${SITE}${target}"><meta http-equiv="refresh" content="0; url=${target}"><p>This topic left the shelf. <a href="${target}">Go on</a>.</p></html>` });
+        put(`t/${id}/index.html`, `<!doctype html><html lang="en"><meta charset="utf-8"><title>Top Shelf</title><meta name="robots" content="noindex"><link rel="canonical" href="${SITE}${target}"><meta http-equiv="refresh" content="0; url=${target}"><p>This topic left the shelf. <a href="${target}">Go on</a>.</p></html>`);
       }
       for (const d of days) page(`/day/${d.day}`, {
         title: `${longDay(d.day)} · Top Shelf`, desc: `On ${longDay(d.day)}, AI was talking about ${d.topics.slice(0, 5).map((r) => name.get(r[0])).join(', ')}.`,

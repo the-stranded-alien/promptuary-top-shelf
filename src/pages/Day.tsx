@@ -85,7 +85,7 @@ export default function Day() {
         <div className="shell">
           <div className="controls-row">
             <SearchBox value={query} onChange={(v) => set('q', v)} label="Find a topic" placeholder="Find a topic" />
-            <Segmented label="How many" value={show} onChange={(n) => set('show', n === settings.show ? '' : `${n}`)} options={SIZES.map((n) => ({ value: n, label: `Top ${n}` }))} />
+            <Segmented label="How many" value={show} onChange={(n) => set('show', n === settings.show ? '' : `${n}`)} options={SIZES.map((n) => ({ value: n, label: n === 1000 ? 'All' : `Top ${n}` }))} />
             {isToday && <Segmented label="Order" value={climbing ? 'climbing' : 'buzz'} onChange={(v) => set('sort', v === 'buzz' ? '' : v)} options={[{ value: 'buzz', label: 'Buzz' }, { value: 'climbing', label: 'Climbing' }]} />}
           </div>
           <div className="groups scroll-x" role="group" aria-label="Kind of topic">
@@ -118,7 +118,7 @@ export default function Day() {
             })
           : <section aria-labelledby="found"><h2 id="found" className="sr-only">Topics</h2>{cards(list.slice(0, 60), 'medium')}{list.length > 60 && cards(list.slice(60), 'small')}</section>)}
         {all && next && !climbing && total > show && (
-          <p className="text-center"><button type="button" className="btn" onClick={() => set('show', `${next}`)}>Show the top {next}</button></p>
+          <p className="text-center"><button type="button" className="btn" onClick={() => set('show', `${next}`)}>{next === 1000 ? 'Show all' : `Show the top ${next}`}</button></p>
         )}
       </div>
     </>
