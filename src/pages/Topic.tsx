@@ -140,12 +140,12 @@ function Part({ id, title, note, tools, children }: { id: string; title: string;
 
 function Stories({ stories, total, since }: { stories: Story[]; total: number; since: number }) {
   const [kind, setKind] = useState<Kind | 'all'>('all');
-  const [shown, setShown] = useState(15);
+  const [shown, setShown] = useState(8);
   const kinds = useMemo(() => (['article', 'paper', 'project'] as const).filter((k) => stories.some((s) => s.kind === k)), [stories]);
   const list = stories.filter((s) => kind === 'all' || s.kind === kind);
   return (
     <Part id="stories" title="Latest stories" note={total > stories.length ? `The newest and strongest ${stories.length} of ${total.toLocaleString('en-GB')}.` : undefined}
-      tools={kinds.length > 1 && <Segmented label="Kind of story" value={kind} onChange={(k) => { setKind(k); setShown(15); }} options={[{ value: 'all', label: 'All' }, ...kinds.map((k) => ({ value: k, label: { article: 'Articles', paper: 'Papers', project: 'Projects' }[k] }))]} />}>
+      tools={kinds.length > 1 && <Segmented label="Kind of story" value={kind} onChange={(k) => { setKind(k); setShown(8); }} options={[{ value: 'all', label: 'All' }, ...kinds.map((k) => ({ value: k, label: { article: 'Articles', paper: 'Papers', project: 'Projects' }[k] }))]} />}>
       {list.length ? <StoryList stories={list.slice(0, shown)} since={since} /> : <p className="text-ink-2">Nothing since January 2025.</p>}
       {list.length > shown && <p className="mt-6"><button type="button" className="btn" onClick={() => setShown(shown + 50)}>Show older stories</button></p>}
     </Part>
@@ -156,8 +156,8 @@ function Projects({ file }: { file: TopicFile }) {
   const [view, setView] = useState<'top' | 'new'>('top');
   const list = view === 'new' ? file.rising : file.projects;
   return (
-    <Part id="projects" title="Projects on GitHub" note={view === 'new' ? 'Started in the last six months, fastest growing first.' : `The most starred${file.projectCount > list.length ? ` of ${file.projectCount}` : ''}.`}
-      tools={file.rising.length > 0 && <Segmented label="Which projects" value={view} onChange={setView} options={[{ value: 'top', label: 'Most starred' }, { value: 'new', label: 'New and rising' }]} />}>
+    <Part id="projects" title="Projects on GitHub" note={view === 'new' ? 'Started in the last six months, fastest growing first.' : `${file.projectCount > list.length ? `The top ${list.length} of ${file.projectCount.toLocaleString('en-GB')}, by` : 'By'} stars, and by how much each is about this.`}
+      tools={file.rising.length > 0 && <Segmented label="Which projects" value={view} onChange={setView} options={[{ value: 'top', label: 'Best known' }, { value: 'new', label: 'New and rising' }]} />}>
       <ul className="projects">{list.map((p) => <ProjectCard key={p.name} p={p} />)}</ul>
     </Part>
   );

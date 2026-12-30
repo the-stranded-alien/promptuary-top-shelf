@@ -47,7 +47,8 @@ function make() {
 
   const projects: RawProject[] = loadProjects(), built = new Map<string, RawProject[]>();
   for (const p of projects) for (const id of p.topics) { if (!built.has(id)) built.set(id, []); built.get(id)!.push(p); }
-  for (const list of built.values()) list.sort((a, b) => b.stars - a.stars);
+  // One that names eight tools is about none of them: the stars are shared between its topics
+  for (const list of built.values()) list.sort((a, b) => b.stars / b.topics.length - a.stars / a.topics.length);
 
   const months: string[] = monthsBetween(FIRST_DAY.slice(0, 7), today.day.slice(0, 7));
   const AI_GROUPS = ['agents', 'models', 'techniques'];
@@ -114,7 +115,7 @@ function make() {
   for (const f of files) for (const p of f.products) if (p.url && !products.has(p.url)) products.set(p.url, [p.name, p.url, p.what, f.id]);
   const leading = (ids: string[]) => ids.reduce((a, b) => (topicOf.get(a)!.total <= topicOf.get(b)!.total ? a : b)); // the narrower topic says more
   const search: SearchFile = {
-    products: [...products.values()], projects: projects.filter((p) => p.topics.length).map((p) => [p.name, p.text, p.stars, leading(p.topics)]),
+    products: [...products.values()], projects: projects.filter((p) => p.topics.length).sort((a, b) => b.stars - a.stars).map((p) => [p.name, p.text.length > 90 ? `${p.text.slice(0, 88).trimEnd()}…` : p.text, p.stars, leading(p.topics)]),
     stories: all.filter((s) => s.topics.length && s.at >= FIRST_DAY && s.from !== 'repo').sort((a, b) => heatOf(b) - heatOf(a)).slice(0, SEARCH_STORIES).map((s) => [s.title, s.url, s.at.slice(0, 10), leading(s.topics)]),
   };
   const meta = {

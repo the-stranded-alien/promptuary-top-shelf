@@ -1,14 +1,16 @@
 import { useDeferredValue, useMemo } from 'react';
-import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
+import { Link, useNavigate, useParams } from 'react-router-dom';
 import { count, fmtDay, GROUPS, loadDay, loadToday, meta, searchTopics, topicsOn, useLoaded } from '../data/shelf';
 import type { Topic } from '../data/types';
+import SearchBox from '../components/SearchBox';
 import ViewSwitch from '../components/ViewSwitch';
 import Segmented from '../components/Segmented';
 import Spines from '../components/Spines';
 import TopicCard, { type Size } from '../components/TopicCard';
 import { useSettings } from '../context/ThemeContext';
+import { useChoices } from '../lib/params';
 import { useTitle } from '../lib/title';
-import { ArrowLeft, ArrowRight, Search, X } from '../icons';
+import { ArrowLeft, ArrowRight, X } from '../icons';
 
 const SIZES = [100, 200, 500, 1000] as const;
 /** Boards of the shelf: the further down, the smaller the cards. */
@@ -18,7 +20,7 @@ export default function Day() {
   const { day: asked } = useParams();
   const day = asked ?? meta.day, isToday = day === meta.day, known = /^\d{4}-\d\d-\d\d$/.test(day) && day >= meta.from && day <= meta.day && fmtDay(day) !== 'Invalid Date';
   const { settings } = useSettings();
-  const [params, setParams] = useSearchParams();
+  const { params, set, clear } = useChoices();
   const navigate = useNavigate();
   const query = params.get('q') ?? '', group = GROUPS.find((g) => g.id === params.get('group'))?.id ?? '';
   const climbing = isToday && params.get('sort') === 'climbing';
@@ -43,7 +45,6 @@ export default function Day() {
     return { list: l.slice(0, show), total: l.length };
   }, [all, group, climbing, words, show]);
 
-  const set = (key: string, value: string) => setParams((p) => { const n = new URLSearchParams(p); if (value) n.set(key, value); else n.delete(key); return n; }, { replace: true, preventScrollReset: true });
   const go = (d: string) => navigate(d === meta.day ? '/today' : `/day/${d}`, { preventScrollReset: true });
   const beside = (n: number) => new Date(Date.parse(`${day}T12:00:00Z`) + n * 864e5).toISOString().slice(0, 10);
   const next = SIZES[SIZES.indexOf(show) + 1];
@@ -82,7 +83,7 @@ export default function Day() {
       <div className="controls">
         <div className="shell">
           <div className="controls-row">
-            <label className="search-box"><Search size={16} /><input type="search" value={query} onChange={(e) => set('q', e.target.value)} placeholder="Find a topic" aria-label="Find a topic" /></label>
+            <SearchBox value={query} onChange={(v) => set('q', v)} label="Find a topic" placeholder="Find a topic" />
             <Segmented label="How many" value={show} onChange={(n) => set('show', n === settings.show ? '' : `${n}`)} options={SIZES.map((n) => ({ value: n, label: `Top ${n}` }))} />
             {isToday && <Segmented label="Order" value={climbing ? 'climbing' : 'buzz'} onChange={(v) => set('sort', v === 'buzz' ? '' : v)} options={[{ value: 'buzz', label: 'Buzz' }, { value: 'climbing', label: 'Climbing' }]} />}
           </div>
@@ -102,7 +103,7 @@ export default function Day() {
                   : `${count(list.length, 'topic')}${words ? ` for “${words}”` : ''}, by buzz.`}
         </p>
         {all && !list.length && (
-          <div className="empty"><h2>Nothing on the shelf matches</h2><p>Try one word, or look through everything.</p><button type="button" className="btn" onClick={() => setParams({}, { replace: true, preventScrollReset: true })}><X size={14} />Clear the search</button></div>
+          <div className="empty"><h2>Nothing on the shelf matches</h2><p>Try one word, or look through everything.</p><button type="button" className="btn" onClick={clear}><X size={14} />Clear the search</button></div>
         )}
         {list.length > 0 && (plain
           ? BOARDS.map(({ to, size }, i) => {

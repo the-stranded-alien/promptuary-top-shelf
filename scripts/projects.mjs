@@ -1,5 +1,5 @@
 /**
- * The projects behind each topic: data/projects.jsonl, one a line, most stars first.
+ * The projects behind each topic: data/projects.jsonl, one a line, by name so that git stores little for each day.
  *   node scripts/projects.mjs         searches for a seventh of the topics, then refreshes stars and releases
  *   node scripts/projects.mjs --all   every popular project in pages of a hundred, then the topics that got few
  * Runs in GitHub Actions: 30 searches a minute with GITHUB_TOKEN, 10 without, and no releases without it.
@@ -40,13 +40,13 @@ async function ask(url, options, until) {
 
 const known = new Map(existsSync(FILE) ? readFileSync(FILE, 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l)).map((p) => [p.name.toLowerCase(), p]) : []);
 const found = new Map(known);
-function take({ name, about, home, stars, forks, made, pushed, lang, release }) {
+function take({ name, about, home, stars, forks, made, lang, release }) {
   const text = squash(about ?? '').slice(0, 200), id = name.toLowerCase(), had = known.get(id);
   // Bought stars come without forks
   if (stars < 50 || LURES.test(`${name} ${text}`) || forks < stars * 0.01 || !match(`${name}: ${text}`).length) { found.delete(id); return; }
   const was = had?.was ?? [], last = release === undefined ? had?.release : release;
   found.set(id, {
-    name, text, stars, made: made.slice(0, 10), pushed: pushed?.slice(0, 10), ...(lang && { lang }), ...(/^https?:/.test(home ?? '') && { home }), ...(last && { release: last }),
+    name, text, stars, made: made.slice(0, 10), ...(lang && { lang }), ...(/^https?:/.test(home ?? '') && { home }), ...(last && { release: last }),
     // Stars once a week for five weeks: enough to say what is rising
     was: !was.length || Date.parse(today) - Date.parse(was.at(-1)[0]) >= 7 * DAY ? [...was, [today, stars]].slice(-5) : was,
   });
@@ -57,7 +57,7 @@ let next = 0;
 async function search(q, page = 1) {
   await sleep(Math.max(0, next - Date.now())); next = Date.now() + (token ? 2100 : 6300);
   const d = await ask(`https://api.github.com/search/repositories?per_page=100&page=${page}&sort=stars&order=desc&q=${encodeURIComponent(q)}`, {}, searchEnd);
-  for (const r of d?.items ?? []) if (!r.archived && !r.fork) take({ name: r.full_name, about: r.description, home: r.homepage, stars: r.stargazers_count, forks: r.forks_count, made: r.created_at, pushed: r.pushed_at, lang: r.language });
+  for (const r of d?.items ?? []) if (!r.archived && !r.fork) take({ name: r.full_name, about: r.description, home: r.homepage, stars: r.stargazers_count, forks: r.forks_count, made: r.created_at, lang: r.language });
   return d?.items ?? [];
 }
 /** Everything a query has, from the most stars down. GitHub shows a thousand at a time, so it goes on from the last one's stars. */
@@ -95,10 +95,12 @@ for (const list of perTopic().values()) {
   for (const p of list.filter((x) => now - Date.parse(x.made) < 200 * DAY).sort((a, b) => pace(b) - pace(a)).slice(0, 25)) keep.add(p.name);
 }
 
-// Stars and releases of those, fifty at a time. One that doesn't answer stays as it was
+// Stars and releases, fifty at a time. Each day: the big ones, the new ones and a seventh of the rest.
+// One that doesn't answer stays as it was
 if (token) {
-  const FIELDS = 'nameWithOwner description homepageUrl stargazerCount forkCount createdAt pushedAt isArchived primaryLanguage { name } latestRelease { tagName name url publishedAt }';
-  const parts = [], names = [...keep], quote = (s) => JSON.stringify(s);
+  const FIELDS = 'nameWithOwner description homepageUrl stargazerCount forkCount createdAt isArchived primaryLanguage { name } latestRelease { tagName name url publishedAt }';
+  const due = (name) => { const p = found.get(name.toLowerCase()); return all || !known.has(name.toLowerCase()) || p.stars >= 10000 || now - Date.parse(p.made) < 120 * DAY || [...name].reduce((n, c) => n + c.charCodeAt(0), 0) % 7 === turn; };
+  const parts = [], names = [...keep].filter(due), quote = (s) => JSON.stringify(s);
   for (let i = 0; i < names.length; i += 50) parts.push(names.slice(i, i + 50));
   const count = parts.length;
   await Promise.all([1, 2, 3].map(async () => {
@@ -111,7 +113,7 @@ if (token) {
         if (r.isArchived || r.nameWithOwner !== name) found.delete(name.toLowerCase()); // renamed: it comes back under its new name
         if (r.isArchived) return;
         const l = r.latestRelease;
-        take({ name: r.nameWithOwner, about: r.description, home: r.homepageUrl, stars: r.stargazerCount, forks: r.forkCount, made: r.createdAt, pushed: r.pushedAt, lang: r.primaryLanguage?.name, release: l?.publishedAt ? { tag: l.tagName, ...(l.name && l.name !== l.tagName && { name: squash(l.name).slice(0, 100) }), url: l.url, at: l.publishedAt } : null });
+        take({ name: r.nameWithOwner, about: r.description, home: r.homepageUrl, stars: r.stargazerCount, forks: r.forkCount, made: r.createdAt, lang: r.primaryLanguage?.name, release: l?.publishedAt ? { tag: l.tagName, ...(l.name && l.name !== l.tagName && { name: squash(l.name).slice(0, 100) }), url: l.url, at: l.publishedAt } : null });
         keep.add(r.nameWithOwner);
       });
       say(`releases, ${count - parts.length} of ${count}`);
@@ -119,7 +121,7 @@ if (token) {
   }));
 }
 
-const rows = [...found.values()].filter((p) => keep.has(p.name)).sort((a, b) => b.stars - a.stars || a.name.localeCompare(b.name));
+const rows = [...found.values()].filter((p) => keep.has(p.name)).sort((a, b) => (a.name.toLowerCase() < b.name.toLowerCase() ? -1 : 1));
 // Something is wrong when most of what was there has gone: keep yesterday's
 if (rows.length < 200 || rows.length < known.size * 0.7) { console.error(`Only ${rows.length} of ${known.size} projects are left. Nothing was written.`); process.exit(1); }
 writeFileSync(FILE, rows.map((p) => JSON.stringify(p)).join('\n') + '\n');

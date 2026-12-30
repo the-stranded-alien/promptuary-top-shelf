@@ -1,19 +1,21 @@
 import { useDeferredValue, useMemo } from 'react';
-import { Link, Navigate, useSearchParams } from 'react-router-dom';
+import { Link, Navigate } from 'react-router-dom';
 import { count, find, first, fmtDay, GROUPS, groupOf, loadSearch, loadToday, LOUD, meta, monthLong, searchTopics, useLoaded } from '../data/shelf';
 import type { Topic } from '../data/types';
 import Spines from '../components/Spines';
+import SearchBox from '../components/SearchBox';
 import ViewSwitch from '../components/ViewSwitch';
 import { PlaceCard, type Size } from '../components/TopicCard';
+import { useChoices } from '../lib/params';
 import { useTitle } from '../lib/title';
-import { Search, X } from '../icons';
+import { X } from '../icons';
 
 /** Boards of the shelf: the further down, the smaller the cards. */
 const BOARDS: { to: number; size: Size }[] = [{ to: 10, size: 'large' }, { to: 50, size: 'medium' }, { to: 100, size: 'medium' }, { to: 250, size: 'small' }, { to: 500, size: 'small' }, { to: 1000, size: 'small' }, { to: Infinity, size: 'small' }];
 
 /** Everything there is, whatever the day: by how much it matters in AI. One search for topics, products, projects and stories. */
 export default function Home() {
-  const [params, setParams] = useSearchParams();
+  const { params, set, clear } = useChoices();
   const query = params.get('q') ?? '', group = GROUPS.find((g) => g.id === params.get('group'))?.id ?? '';
   const month = meta.months.includes(params.get('month') ?? '') ? params.get('month')! : '';
   const words = useDeferredValue(query.trim());
@@ -33,7 +35,6 @@ export default function Home() {
   }, [search.data, words]);
 
   if (params.get('sort') === 'climbing') return <Navigate to="/today?sort=climbing" replace />;
-  const set = (key: string, value: string) => setParams((p) => { const n = new URLSearchParams(p); if (value) n.set(key, value); else n.delete(key); return n; }, { replace: true, preventScrollReset: true });
   const plain = !group && !words && !month, nothing = !list.length && (!words || (others && !others.products.total && !others.projects.total && !others.stories.total));
   const cards = (items: Topic[], size: Size, lead = false) => <ol className={`cards is-${size}`}>{items.map((t, i) => <PlaceCard key={t.id} topic={t} size={lead && !i ? 'lead' : size} />)}</ol>;
   const inTopic = (id: string) => { const t = names.get(id); return t && <Link to={`/t/${id}`} className={`in-topic f-${groupOf(t).facet}`}>{t.name}</Link>; };
@@ -50,7 +51,7 @@ export default function Home() {
       <div className="controls">
         <div className="shell">
           <div className="controls-row">
-            <label className="search-box is-wide"><Search size={18} /><input type="search" value={query} onChange={(e) => set('q', e.target.value)} placeholder="Search every topic, product, project and story" aria-label="Search everything" /></label>
+            <SearchBox wide value={query} onChange={(v) => set('q', v)} label="Search everything" placeholder="Search every topic, product, project and story" />
             <label className="pick"><span>In buzz</span><select value={month} onChange={(e) => set('month', e.target.value)}><option value="">any time</option>{[...meta.months].reverse().map((m) => <option key={m} value={m}>{monthLong(m)}</option>)}</select></label>
           </div>
           <div className="groups scroll-x" role="group" aria-label="Kind of topic">
@@ -66,7 +67,7 @@ export default function Home() {
             : plain ? `${meta.catalogue.toLocaleString('en-GB')} topics, by how much they matter in AI. The bars are ${meta.months.length} months, and the strong ones are when a topic was in buzz.`
               : `${count(list.length, 'topic')}${words ? ` for “${words}”` : ''}${month ? `, in buzz in ${monthLong(month)}` : ''}${others ? `, ${count(others.products.total, 'product')}, ${count(others.projects.total, 'project')}, ${count(others.stories.total, 'story', 'stories')}` : words && !search.failed ? ', and still looking…' : ''}.`}
         </p>
-        {nothing && <div className="empty"><h2>Nothing here matches</h2><p>Try one word, or look through everything.</p><button type="button" className="btn" onClick={() => setParams({}, { replace: true, preventScrollReset: true })}><X size={14} />Clear the search</button></div>}
+        {nothing && <div className="empty"><h2>Nothing here matches</h2><p>Try one word, or look through everything.</p><button type="button" className="btn" onClick={clear}><X size={14} />Clear the search</button></div>}
 
         {plain ? BOARDS.map(({ to, size }, i) => {
           const from = i ? BOARDS[i - 1].to : 0, part = list.slice(from, to);

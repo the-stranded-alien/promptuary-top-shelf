@@ -55,11 +55,11 @@ export function searchTopics(topics: Topic[], query: string) {
     .map((t, i) => ({ t, i, s: starts(t) })).sort((a, b) => b.s - a.s || a.i - b.i).map((x) => x.t);
 }
 
-/** What a search box finds in names and texts: every word has to be there. Names that start with it come first. */
+/** What a search box finds in names and texts: every word has to be there. Those with every word in their name come first, then in the order they stand in. */
 export function find<T>(list: T[], query: string, name: (x: T) => string, more: (x: T) => string, max: number): { found: T[]; total: number } {
   const words = wordsOf(query);
   if (!words.length) return { found: [], total: 0 };
-  const hits = list.flatMap((x) => { const n = fold(name(x)); return words.every((w) => n.includes(w) || fold(more(x)).includes(w)) ? [{ x, s: Number(words.every((w) => n.includes(w))) + Number(n.startsWith(words[0])) }] : []; });
+  const hits = list.flatMap((x) => { const n = fold(name(x)); return words.every((w) => n.includes(w) || fold(more(x)).includes(w)) ? [{ x, s: Number(words.every((w) => n.includes(w))) }] : []; });
   return { found: hits.sort((a, b) => b.s - a.s).slice(0, max).map((h) => h.x), total: hits.length };
 }
 
