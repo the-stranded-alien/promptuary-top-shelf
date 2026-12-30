@@ -45,7 +45,7 @@ export default function About() {
         </section>
         <section aria-labelledby="ai" className="about-text">
           <h2 id="ai" className="sub-h">What AI does here</h2>
-          <p>Nothing in the rankings: they're plain scripts that count, and anyone can read it on <a href="https://github.com/the-stranded-alien/promptuary-top-shelf" target="_blank" rel="noopener">GitHub<span className="sr-only"> (opens in a new tab)</span></a>. The list of topics, the descriptions and the lists of products were written by AI, and the links were opened to check them. Some introductions come from Wikipedia, and say so. The site is made by <a href="https://guptasahil.in" target="_blank" rel="noopener">Sahil Gupta<span className="sr-only"> (opens in a new tab)</span></a>.</p>
+          <p>Nothing in the rankings: they're plain scripts that count, and anyone can read them on <a href="https://github.com/the-stranded-alien/promptuary-top-shelf" target="_blank" rel="noopener">GitHub<span className="sr-only"> (opens in a new tab)</span></a>. The list of topics, the descriptions and the lists of products were written by AI, and the links were opened to check them. Some introductions come from Wikipedia, and say so. The site is made by <a href="https://guptasahil.in" target="_blank" rel="noopener">Sahil Gupta<span className="sr-only"> (opens in a new tab)</span></a>.</p>
         </section>
         <section aria-labelledby="limits" className="about-text">
           <h2 id="limits" className="sub-h">What it can get wrong</h2>

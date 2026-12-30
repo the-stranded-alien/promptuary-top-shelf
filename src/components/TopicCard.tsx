@@ -39,7 +39,7 @@ export default function TopicCard({ topic: t, size, headline, climb }: { topic: 
   );
 }
 
-/** Two years, a bar for each month. Dark bars are the months it was in buzz. Two shapes, not 24: the page has a thousand of these. */
+/** Two years, a bar for each month. Strong bars are the months it was in buzz. Two shapes, not 24: the page has a thousand of these. */
 export function Months({ levels }: { levels: string }) {
   const bars = (loud: boolean) => [...levels].map((l, i) => (Number(l) >= LOUD) === loud ? `M${i * 4} 27v-${Math.max(1, Number(l) * 3)}h3v${Math.max(1, Number(l) * 3)}z` : '').join('');
   return <svg className="months" viewBox={`0 0 ${levels.length * 4 - 1} 27`} preserveAspectRatio="none" aria-hidden="true"><path d={bars(false)} /><path className="is-loud" d={bars(true)} /></svg>;

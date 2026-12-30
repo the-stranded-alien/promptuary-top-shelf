@@ -63,7 +63,7 @@ export default function Home() {
       <div className="shell boards">
         <p className="meta" role="status">
           {today.failed ? "Only the first hundred are here. The rest couldn't be loaded: check your connection, then reload."
-            : plain ? `${meta.catalogue.toLocaleString('en-GB')} topics, by how much they matter in AI. The bars are ${meta.months.length} months, and the dark ones are when a topic was in buzz.`
+            : plain ? `${meta.catalogue.toLocaleString('en-GB')} topics, by how much they matter in AI. The bars are ${meta.months.length} months, and the strong ones are when a topic was in buzz.`
               : `${count(list.length, 'topic')}${words ? ` for “${words}”` : ''}${month ? `, in buzz in ${monthLong(month)}` : ''}${others ? `, ${count(others.products.total, 'product')}, ${count(others.projects.total, 'project')}, ${count(others.stories.total, 'story', 'stories')}` : words && !search.failed ? ', and still looking…' : ''}.`}
         </p>
         {nothing && <div className="empty"><h2>Nothing here matches</h2><p>Try one word, or look through everything.</p><button type="button" className="btn" onClick={() => setParams({}, { replace: true, preventScrollReset: true })}><X size={14} />Clear the search</button></div>}

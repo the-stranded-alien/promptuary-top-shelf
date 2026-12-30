@@ -12,7 +12,7 @@ interface Topic { q: string; a: string; open?: [string, SectionId] }
 const TOPICS: { title: string; items: Topic[] }[] = [
   { title: 'Everything', items: [
     { q: 'How are topics ordered?', a: 'By how much they matter in AI, whatever the day: the attention each got since January 2025, with recent months counting more, the projects built on it, and how much of it is about AI. About explains every step.' },
-    { q: 'What do the small bars mean?', a: 'One bar is one month. The dark ones are the months a topic was in buzz, compared with its own loudest month.' },
+    { q: 'What do the small bars mean?', a: 'One bar is one month. The strong ones are the months a topic was in buzz, compared with its own loudest month.' },
     { q: 'Searching everything', a: 'The box at the top looks through every topic, product, project and the strongest stories at once.' },
     { q: 'What was in buzz at some time?', a: 'Choose a month beside the search. For one exact day, choose By day.' },
   ] },
