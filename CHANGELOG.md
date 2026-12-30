@@ -2,6 +2,14 @@
 
 Readers see the short version of this in Settings → Versions (`src/lib/releases.ts`). New days and topics are not a release.
 
+## 0.2.0 (2026-12-30)
+
+- A new first page: all topics (now about 1,270) by how much they matter in AI, with the months each was in buzz. The view by day moved to `/today`.
+- One search over topics, products, projects and stories, and a choice of month.
+- Topic pages with an explanation, products, GitHub projects (most starred, new and rising), releases, models, papers and key moments.
+- Two years of stories, back to 1 January 2025. Days before 1 December 2026 are ranked at build time.
+- A daily refresh of GitHub projects.
+
 ## 0.1.0 (2026-12-30)
 
 - First version: about 1,100 topics, ranked by buzz every day from 1 December 2026 on, from 170 sources.

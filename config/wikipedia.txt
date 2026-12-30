@@ -1,0 +1,209 @@
+# Which Wikipedia article a topic means. "-" means none fits.
+grok-bot | -
+ai-coding-agents | -
+langgraph | -
+perplexity | Perplexity AI
+claude-cowork | -
+openai-operator | -
+chatgpt-agent | -
+lethal-trifecta | -
+llms-txt | -
+agentic-ai-foundation | -
+decision-models | -
+claude-fable | -
+claude-opus-5-5 | -
+claude-haiku | -
+gemini-4 | -
+gemini-3 | -
+gemini-live | -
+deepseek-r1 | -
+minimax | MiniMax (company)
+muse-glimmer | -
+grok-build | -
+amazon-nova | -
+claude-4 | -
+gemini-2-5 | -
+gemini-2-0 | -
+llama-4 | -
+kimi-k2 | -
+kimi-k3 | -
+qwen3 | -
+deepseek-v3 | -
+grok-3 | -
+grok-4 | -
+gemma-3 | -
+gemma-4 | -
+glm-5 | -
+arc-agi | -
+in-context-learning | -
+world-simulation | -
+visual-reasoning | -
+unlearning | Machine unlearning
+github-actions | -
+pull-requests | -
+system-design | -
+static-recompilation | -
+linear | -
+csharp-and-net | C Sharp (programming language)
+r | R (programming language)
+nim | Nim (programming language)
+kafka | Apache Kafka
+ansible | Ansible (software)
+data-centers-in-space | Space-based data center
+chip-export-controls | -
+dgx-spark | -
+stargate | Stargate LLC
+signal | Signal (software)
+shadow-ai | -
+java4shell | -
+web-security | -
+react2shell | -
+music-production | -
+seedream | -
+starship | SpaceX Starship
+erdos-problems | -
+content-management | Content management system
+search-engines | Search engine
+elixir | Elixir (programming language)
+go | Go (programming language)
+java | Java (programming language)
+swift | Swift (programming language)
+zig | Zig (programming language)
+ruby | Ruby (programming language)
+julia | Julia (programming language)
+scala | Scala (programming language)
+mojo | Mojo (programming language)
+lean | Lean (proof assistant)
+rust-in-linux | Rust for Linux
+react | React (software)
+angular | Angular (web framework)
+deno | Deno (software)
+bun | Bun (software)
+electron-and-tauri | Electron (software framework)
+flutter | Flutter (software)
+godot | Godot (game engine)
+unity | Unity (game engine)
+forth | Forth (programming language)
+crystal-d-and-v | -
+roguelikes-and-procedural-worlds | Procedural generation
+bluesky-and-at-protocol | Bluesky
+mastodon-and-the-fediverse | Fediverse
+x-and-twitter | Twitter
+tor-and-anonymity | Tor (network)
+cline-and-roo | -
+snowflake | Snowflake Inc.
+supabase | -
+nix | Nix (package manager)
+docker | Docker (software)
+terraform | Terraform (software)
+oracle | Oracle Corporation
+meta | Meta Platforms
+apple | Apple Inc.
+amazon | Amazon (company)
+stripe | Stripe, Inc.
+slack | Slack (software)
+notion | Notion (productivity software)
+adobe | Adobe Inc.
+blender | Blender (software)
+telegram | Telegram (platform)
+tesla | Tesla, Inc.
+spotify | Spotify
+zed | Zed (text editor)
+manus | Manus (AI agent)
+devin | Devin AI
+kiro | -
+lovable | Lovable (company)
+sora | Sora (text-to-video model)
+sora-2 | -
+veo-and-flow | Veo (text-to-video model)
+veo-3 | -
+runway | Runway (company)
+kling | Kling AI
+flux | Flux (text-to-image model)
+suno-and-udio | Suno (platform)
+bitcoin | Bitcoin
+prediction-markets | Prediction market
+asml-and-chipmaking | ASML Holding
+google-tpus | Tensor Processing Unit
+apple-silicon | Apple silicon
+nvidia-blackwell | Blackwell (microarchitecture)
+vera-rubin | Rubin (microarchitecture)
+colossus | Colossus (supercomputer)
+usb-and-cables | USB
+wi-fi-and-bluetooth | Wi-Fi
+lora-and-meshtastic | Meshtastic
+fusion | Fusion power
+nuclear-power | Nuclear power
+batteries | Electric battery
+solar-power | Solar power
+drones | Unmanned aerial vehicle
+arm | Arm Holdings
+e-ink-devices | Electronic paper
+warp | -
+visual-studio-code | -
+emacs | Emacs
+language-servers | Language Server Protocol
+command-line-tools | Command-line interface
+wayland | Wayland (protocol)
+unix | Unix
+vpns-and-wireguard | WireGuard
+tls-certificates | Transport Layer Security
+oauth-and-sign-in | OAuth
+captchas-and-bots | CAPTCHA
+license-plate-readers | Automatic number-plate recognition
+facial-recognition | Facial recognition system
+gdpr-and-privacy-law | General Data Protection Regulation
+merkle-trees-and-transparency-logs | Merkle tree
+crypto-industry | Cryptocurrency
+quant-trading | Quantitative analysis (finance)
+effective-altruism | Effective altruism
+pause-ai | PauseAI
+gene-editing | Genome editing
+brain-research | Neuroscience
+protein-design | Protein design
+self-driving-labs | -
+starlink | Starlink
+satellites-and-orbits | Satellite
+godel-and-logic | Gödel's incompleteness theorems
+fourier-and-signals | Fourier transform
+trains-and-transport | -
+ros | Robot Operating System
+the-riemann-hypothesis-claim | Riemann hypothesis
+interactive-explainers | -
+ghibli-style-images | -
+grpo | -
+chain-of-thought | Reasoning model
+siri-ai | Siri
+genie | Genie (AI model)
+phi | -
+step | -
+ernie | Ernie Bot
+hugging-face-transformers | -
+jax | JAX (software)
+model-merging | -
+muon | -
+watermarking | AI content watermarking
+adversarial-robustness | Adversarial machine learning
+state-hackers | Advanced persistent threat
+sandbox-escapes | -
+rocq-and-agda | Rocq
+lisp-and-scheme | Lisp (programming language)
+vue-and-nuxt | Vue.js
+tailwind-css | Tailwind CSS
+prolog-and-logic | Prolog
+fortran-and-cobol | Fortran
+erlang-and-the-beam | Erlang (programming language)
+vulkan-and-metal | Vulkan
+ladybird-and-servo | Ladybird (web browser)
+safari-and-webkit | Safari (web browser)
+grand-theft-auto-vi | Grand Theft Auto VI
+freebsd-and-openbsd | FreeBSD
+massively-multiplayer-games | Massively multiplayer online game
+undersea-cables | Submarine communications cable
+universal-basic-income | Universal basic income
+taiwan | -
+net-neutrality-and-broadband | Net neutrality
+robot-simulators | Robotics simulator
+jujutsu | -
+odin | -
+astro | -

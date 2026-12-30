@@ -1,7 +1,8 @@
 /** Stops a build whose data would show something broken. */
 import { existsSync, readFileSync } from 'node:fs';
 import { addDays } from './core.mjs';
-import { listDays, readDay, topics } from './shelf.mjs';
+import { listDays, loadWikipedia, readDay, topics } from './shelf.mjs';
+import { loadGuides } from './catalogue.mjs';
 
 const problems = [], known = new Set(topics.map((t) => t.id)), days = listDays();
 for (const t of topics) {
@@ -9,6 +10,9 @@ for (const t of topics) {
   if (t.name.length > 44) problems.push(`${t.name}: the name is over 44 characters`);
   if (/[—–]/.test(t.blurb)) problems.push(`${t.name}: no dashes in the description`);
 }
+const guides = loadGuides(topics); // stops by itself when one is wrong
+for (const [id, g] of guides) if (/[—–]/.test(g.text) || g.text.length > 600) problems.push(`The guide to ${id} has a dash or is over 600 characters`);
+for (const id of Object.keys(loadWikipedia())) if (!known.has(id)) problems.push(`data/wikipedia.json has “${id}”, which isn't a topic`);
 if (!days.length) problems.push('data/days is empty. Run npm run update');
 days.forEach((d, i) => {
   const { day, topics: rows } = readDay(d);

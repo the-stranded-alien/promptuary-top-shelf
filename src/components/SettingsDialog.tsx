@@ -129,7 +129,7 @@ function Accessibility({ settings, set }: P) {
 /* ── The shelf ──────────────────────────────────────────────── */
 function Shelf({ settings, set }: P) {
   return (
-    <Group title="Cards">
+    <Group title="The view by day">
       <Row label="Topics to show first" hint="You can always open more on the page."><Segmented label="Topics to show first" value={settings.show} onChange={(v) => set('show', v)} options={([100, 200, 500, 1000] as const).map((n) => ({ value: n, label: `${n}` }))} /></Row>
       <Toggle label="Show headlines" hint="The story behind each of the hundred at the top." checked={settings.showHeadlines} onChange={(v) => set('showHeadlines', v)} />
     </Group>
@@ -259,7 +259,7 @@ function About() {
     <div className="grid justify-items-start gap-3 text-[14px]">
       <img src="/favicon.svg" alt="" width={48} height={48} />
       <h4 className="m-0 text-[16px] font-bold">Promptuary Top Shelf <span className="status">Version {APP_VERSION}</span></h4>
-      <p className="m-0 text-ink-2 leading-relaxed">What AI and the technology around it is talking about today. A script counts the ranking every morning, with no AI in it. The one-line descriptions were written by AI.</p>
+      <p className="m-0 text-ink-2 leading-relaxed">Everything buzzing in AI: what it is, who makes it, and what is new. Scripts count the rankings every morning, with no AI in them. The descriptions and lists of products were written by AI.</p>
       <p className="m-0 flex items-center gap-2 text-[13px] text-ink-2"><Lock size={14} /> Your list and settings stay in this browser. Nothing is uploaded.</p>
       <div className="flex flex-wrap gap-2">
         <a className="btn btn-sm" href="https://promptuary.in" target="_blank" rel="noopener">More Promptuary apps<span className="sr-only"> (opens in a new tab)</span></a>

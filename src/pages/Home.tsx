@@ -1,89 +1,57 @@
 import { useDeferredValue, useMemo } from 'react';
-import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
-import { count, first, fmtDay, GROUPS, loadDay, loadToday, meta, searchTopics, topicsOn, useLoaded } from '../data/shelf';
+import { Link, Navigate, useSearchParams } from 'react-router-dom';
+import { count, find, first, fmtDay, GROUPS, groupOf, loadSearch, loadToday, LOUD, meta, monthLong, searchTopics, useLoaded } from '../data/shelf';
 import type { Topic } from '../data/types';
-import Segmented from '../components/Segmented';
 import Spines from '../components/Spines';
-import TopicCard, { type Size } from '../components/TopicCard';
-import { useSettings } from '../context/ThemeContext';
+import ViewSwitch from '../components/ViewSwitch';
+import { PlaceCard, type Size } from '../components/TopicCard';
 import { useTitle } from '../lib/title';
-import { ArrowLeft, ArrowRight, Search, X } from '../icons';
+import { Search, X } from '../icons';
 
-const SIZES = [100, 200, 500, 1000] as const;
 /** Boards of the shelf: the further down, the smaller the cards. */
-const BOARDS: { to: number; size: Size }[] = [{ to: 10, size: 'large' }, { to: 50, size: 'medium' }, { to: 100, size: 'medium' }, { to: 200, size: 'small' }, { to: 500, size: 'small' }, { to: 1000, size: 'small' }];
+const BOARDS: { to: number; size: Size }[] = [{ to: 10, size: 'large' }, { to: 50, size: 'medium' }, { to: 100, size: 'medium' }, { to: 250, size: 'small' }, { to: 500, size: 'small' }, { to: 1000, size: 'small' }, { to: Infinity, size: 'small' }];
 
+/** Everything there is, whatever the day: by how much it matters in AI. One search for topics, products, projects and stories. */
 export default function Home() {
-  const { day: asked } = useParams();
-  const day = asked ?? meta.day, isToday = day === meta.day, known = meta.days.includes(day);
-  const { settings } = useSettings();
   const [params, setParams] = useSearchParams();
-  const navigate = useNavigate();
   const query = params.get('q') ?? '', group = GROUPS.find((g) => g.id === params.get('group'))?.id ?? '';
-  const climbing = isToday && params.get('sort') === 'climbing';
-  const wanted = Number(params.get('show')), show = SIZES.find((n) => n === wanted) ?? settings.show;
-  const words = useDeferredValue(query);
-  useTitle(asked ? (known ? fmtDay(day) : 'No shelf for this day') : climbing ? 'Climbing' : undefined);
+  const month = meta.months.includes(params.get('month') ?? '') ? params.get('month')! : '';
+  const words = useDeferredValue(query.trim());
+  useTitle();
+  // The first hundred are in the page. The others follow at once, without anyone asking
+  const today = useLoaded('today', loadToday), search = useLoaded(words ? 'search' : null, loadSearch);
+  const all = today.data?.topics ?? first;
 
-  // The first hundred are already here. Everything else waits until it's needed.
-  const more = !isToday || climbing || show > 100 || !!group || !!words;
-  const today = useLoaded(known && more ? 'today' : null, loadToday);
-  const past = useLoaded(known && !isToday ? day : null, () => loadDay(day));
-  const failed = today.failed || past.failed;
+  const list = useMemo(() => {
+    const at = meta.months.indexOf(month);
+    return searchTopics(all.filter((t) => (!group || t.group === group) && (!month || Number(t.months[at]) >= LOUD)), words);
+  }, [all, group, month, words]);
+  const names = useMemo(() => new Map(all.map((t) => [t.id, t])), [all]);
+  const others = useMemo(() => {
+    const s = search.data; if (!s || !words) return null;
+    return { products: find(s.products, words, (p) => p[0], (p) => p[2], 24), projects: find(s.projects, words, (p) => p[0], (p) => p[1], 24), stories: find(s.stories, words, (p) => p[0], () => '', 60) };
+  }, [search.data, words]);
 
-  const all = useMemo<Topic[] | null>(() => {
-    if (!known) return [];
-    if (!isToday) return today.data && past.data ? topicsOn(past.data, today.data.topics) : null;
-    return today.data?.topics.filter((t) => t.rank) ?? (more ? null : first);
-  }, [known, isToday, today.data, past.data, more]);
-
-  const { list, total } = useMemo(() => {
-    let l = (all ?? first).filter((t) => !group || t.group === group);
-    if (climbing) l = l.filter((t) => t.rank <= 500 && t.score - t.weekAgo > 0).sort((a, b) => b.score - b.weekAgo - (a.score - a.weekAgo));
-    l = searchTopics(l, words);
-    return { list: l.slice(0, show), total: l.length };
-  }, [all, group, climbing, words, show]);
-
+  if (params.get('sort') === 'climbing') return <Navigate to="/today?sort=climbing" replace />;
   const set = (key: string, value: string) => setParams((p) => { const n = new URLSearchParams(p); if (value) n.set(key, value); else n.delete(key); return n; }, { replace: true, preventScrollReset: true });
-  const at = meta.days.indexOf(day), go = (d: string) => navigate(d === meta.day ? '/' : `/day/${d}`, { preventScrollReset: true });
-  const next = SIZES[SIZES.indexOf(show) + 1];
-  const plain = !group && !words && !climbing;
-
-  if (!known) return (
-    <div className="band"><div className="shell py-24 text-center space-y-4">
-      <h1 className="text-[34px] font-extrabold tracking-[-0.03em]">There's no shelf for this day</h1>
-      <p className="text-ink-2">They start on {fmtDay(meta.days[0])}.</p>
-      <Link to="/" className="btn btn-primary">See today's</Link>
-    </div></div>
-  );
-
-  const leaders = isToday ? first.slice(0, 15) : (all ?? []).slice(0, 15);
-  const cards = (items: Topic[], size: Size, lead = false) => (
-    <ol className={`cards is-${size}`}>{items.map((t, i) => <TopicCard key={t.id} topic={t} size={lead && !i ? 'lead' : size} headline={settings.showHeadlines} climb={climbing} />)}</ol>
-  );
+  const plain = !group && !words && !month, nothing = !list.length && (!words || (others && !others.products.total && !others.projects.total && !others.stories.total));
+  const cards = (items: Topic[], size: Size, lead = false) => <ol className={`cards is-${size}`}>{items.map((t, i) => <PlaceCard key={t.id} topic={t} size={lead && !i ? 'lead' : size} />)}</ol>;
+  const inTopic = (id: string) => { const t = names.get(id); return t && <Link to={`/t/${id}`} className={`in-topic f-${groupOf(t).facet}`}>{t.name}</Link>; };
 
   return (
     <>
       <div className="masthead">
         <div className="shell">
-          <div className="mast-head">
-            <h1>{isToday ? 'What AI is talking about today' : `What AI was talking about on ${fmtDay(day, { day: 'numeric', month: 'long' })}`}</h1>
-            <div className="days" role="group" aria-label="Day">
-              <button type="button" className="icon-btn" aria-label="The day before" disabled={at <= 0} onClick={() => go(meta.days[at - 1])}><ArrowLeft size={18} /></button>
-              <input type="date" aria-label="Choose a day" value={day} min={meta.days[0]} max={meta.day} onChange={(e) => { if (e.target.value) go(e.target.value); }} />
-              <button type="button" className="icon-btn" aria-label="The day after" disabled={at >= meta.days.length - 1} onClick={() => go(meta.days[at + 1])}><ArrowRight size={18} /></button>
-            </div>
-          </div>
-          {leaders.length ? <Spines topics={leaders} /> : <div className="shelf is-empty" aria-busy={!failed} />}
+          <div className="mast-head"><h1>Everything buzzing in AI</h1><ViewSwitch /></div>
+          <Spines topics={first.slice(0, 15)} overall />
         </div>
       </div>
 
       <div className="controls">
         <div className="shell">
           <div className="controls-row">
-            <label className="search-box"><Search size={16} /><input type="search" value={query} onChange={(e) => set('q', e.target.value)} placeholder="Find a topic" aria-label="Find a topic" /></label>
-            <Segmented label="How many" value={show} onChange={(n) => set('show', n === settings.show ? '' : `${n}`)} options={SIZES.map((n) => ({ value: n, label: `Top ${n}` }))} />
-            {isToday && <Segmented label="Order" value={climbing ? 'climbing' : 'buzz'} onChange={(v) => set('sort', v === 'buzz' ? '' : v)} options={[{ value: 'buzz', label: 'Buzz' }, { value: 'climbing', label: 'Climbing' }]} />}
+            <label className="search-box is-wide"><Search size={18} /><input type="search" value={query} onChange={(e) => set('q', e.target.value)} placeholder="Search every topic, product, project and story" aria-label="Search everything" /></label>
+            <label className="pick"><span>In buzz</span><select value={month} onChange={(e) => set('month', e.target.value)}><option value="">any time</option>{[...meta.months].reverse().map((m) => <option key={m} value={m}>{monthLong(m)}</option>)}</select></label>
           </div>
           <div className="groups scroll-x" role="group" aria-label="Kind of topic">
             <button type="button" className="group-chip" aria-pressed={!group} onClick={() => set('group', '')}>Everything</button>
@@ -94,29 +62,20 @@ export default function Home() {
 
       <div className="shell boards">
         <p className="meta" role="status">
-          {failed ? "The rest of the shelf couldn't be loaded. Check your connection, then reload."
-            : !all ? 'Loading the shelf…'
-              : climbing ? `${count(list.length, 'topic')} with more buzz than a week ago, by how far they climbed.`
-                : plain ? `${count(list.length, 'topic')} of ${(isToday ? meta.ranked : total).toLocaleString('en-GB')}, by buzz.`
-                  : `${count(list.length, 'topic')}${words ? ` for “${words}”` : ''}, by buzz.`}
+          {today.failed ? "Only the first hundred are here. The rest couldn't be loaded: check your connection, then reload."
+            : plain ? `${meta.catalogue.toLocaleString('en-GB')} topics, by how much they matter in AI. The bars are ${meta.months.length} months, and the dark ones are when a topic was in buzz.`
+              : `${count(list.length, 'topic')}${words ? ` for “${words}”` : ''}${month ? `, in buzz in ${monthLong(month)}` : ''}${others ? `, ${count(others.products.total, 'product')}, ${count(others.projects.total, 'project')}, ${count(others.stories.total, 'story', 'stories')}` : words && !search.failed ? ', and still looking…' : ''}.`}
         </p>
-        {all && !list.length && (
-          <div className="empty"><h2>Nothing on the shelf matches</h2><p>Try one word, or look through everything.</p><button type="button" className="btn" onClick={() => setParams({}, { replace: true, preventScrollReset: true })}><X size={14} />Clear the search</button></div>
-        )}
-        {list.length > 0 && (plain
-          ? BOARDS.map(({ to, size }, i) => {
-              const from = i ? BOARDS[i - 1].to : 0, part = list.slice(from, to);
-              return part.length > 0 && (
-                <section key={to} aria-labelledby={`board-${to}`}>
-                  <h2 id={`board-${to}`} className="board">{from + 1} to {from + part.length}</h2>
-                  {cards(part, size, !i)}
-                </section>
-              );
-            })
-          : <section aria-labelledby="found"><h2 id="found" className="sr-only">Topics</h2>{cards(list.slice(0, 60), 'medium')}{list.length > 60 && cards(list.slice(60), 'small')}</section>)}
-        {all && next && !climbing && (all === first || total > show) && (
-          <p className="text-center"><button type="button" className="btn" onClick={() => set('show', `${next}`)}>Show the top {next}</button></p>
-        )}
+        {nothing && <div className="empty"><h2>Nothing here matches</h2><p>Try one word, or look through everything.</p><button type="button" className="btn" onClick={() => setParams({}, { replace: true, preventScrollReset: true })}><X size={14} />Clear the search</button></div>}
+
+        {plain ? BOARDS.map(({ to, size }, i) => {
+          const from = i ? BOARDS[i - 1].to : 0, part = list.slice(from, to);
+          return part.length > 0 && <section key={to} aria-labelledby={`board-${from}`}><h2 id={`board-${from}`} className="board">{from + 1} to {from + part.length}</h2>{cards(part, size, !i)}</section>;
+        }) : list.length > 0 && <section aria-labelledby="found"><h2 id="found" className={words ? 'board' : 'sr-only'}>Topics</h2>{cards(list.slice(0, 60), 'medium')}{list.length > 60 && cards(list.slice(60), 'small')}</section>}
+
+        {others && others.products.total > 0 && <section aria-labelledby="f-products"><h2 id="f-products" className="board">Products</h2><ul className="rows">{others.products.found.map(([name, url, what, topic]) => <li key={url}><a href={url} target="_blank" rel="noopener"><b>{name}</b><span className="sr-only"> (opens in a new tab)</span></a><p>{what}</p>{inTopic(topic)}</li>)}</ul></section>}
+        {others && others.projects.total > 0 && <section aria-labelledby="f-projects"><h2 id="f-projects" className="board">Projects on GitHub</h2><ul className="rows">{others.projects.found.map(([name, text, stars, topic]) => <li key={name}><a href={`https://github.com/${name}`} target="_blank" rel="noopener"><b>{name}</b><span className="sr-only"> (opens in a new tab)</span></a><p>{text}</p><span className="meta">{count(stars, 'star')}</span>{inTopic(topic)}</li>)}</ul></section>}
+        {others && others.stories.total > 0 && <section aria-labelledby="f-stories"><h2 id="f-stories" className="board">Stories</h2><ul className="rows is-stories">{others.stories.found.map(([title, url, day, topic]) => <li key={url}><a href={url} target="_blank" rel="noopener"><b>{title}</b><span className="sr-only"> (opens in a new tab)</span></a><span className="meta">{fmtDay(day, { day: 'numeric', month: 'short', year: 'numeric' })}</span>{inTopic(topic)}</li>)}</ul></section>}
       </div>
     </>
   );

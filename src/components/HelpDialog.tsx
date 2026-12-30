@@ -10,17 +10,24 @@ const SHORTCUTS: [string, string][] = [
 
 interface Topic { q: string; a: string; open?: [string, SectionId] }
 const TOPICS: { title: string; items: Topic[] }[] = [
-  { title: 'The shelf', items: [
+  { title: 'Everything', items: [
+    { q: 'How are topics ordered?', a: 'By how much they matter in AI, whatever the day: the attention each got since January 2025, with recent months counting more, the projects built on it, and how much of it is about AI. About explains every step.' },
+    { q: 'What do the small bars mean?', a: 'One bar is one month. The dark ones are the months a topic was in buzz, compared with its own loudest month.' },
+    { q: 'Searching everything', a: 'The box at the top looks through every topic, product, project and the strongest stories at once.' },
+    { q: 'What was in buzz at some time?', a: 'Choose a month beside the search. For one exact day, choose By day.' },
+  ] },
+  { title: 'By day', items: [
     { q: 'What is buzz?', a: 'How much a topic is being written about and voted for right now, compared with how much it usually is. The number one of the day has 100 points. About explains every step.' },
     { q: 'Seeing more than a hundred', a: 'Choose Top 200, 500 or 1000 above the cards. You can also choose what the shelf starts with.', open: ['Open The shelf', 'shelf'] },
-    { q: 'Finding a topic', a: `Type in Find a topic, or press ${keys('Mod+K')} anywhere. The buttons under the search show one kind of topic.` },
+    { q: 'Finding a topic', a: `On either view type in the search box, or press ${keys('Mod+K')} anywhere. The buttons under the search show one kind of topic.` },
     { q: 'What do the arrows mean?', a: 'How many places a topic went up or down since the day before. New means it was not on the shelf that day.' },
     { q: 'What is Climbing?', a: 'Topics with more buzz than a week ago, with those that gained most at the top.' },
     { q: 'Going back to another day', a: 'Use the date at the top of the shelf, or the arrows beside it.' },
     { q: 'When does it change?', a: 'Every morning, at about six in India. The ranking of a past day stays as it was.' },
   ] },
   { title: 'A topic', items: [
-    { q: 'Which stories are listed?', a: 'Stories from the last three months whose headline names the topic, newest first. A very busy topic keeps its 150 strongest and newest.' },
+    { q: 'Where do the products come from?', a: 'The list was written by AI and every link was opened to check it. The order is counted: most stories in the last three months first. Projects, stars and releases come from GitHub, and models from Hugging Face.' },
+    { q: 'Which stories are listed?', a: 'Stories since January 2025 whose headline names the topic, newest first. A very busy topic keeps its 300 newest and strongest.' },
     { q: 'Following a topic', a: "Press Follow on its page. Following, at the top, lists your topics with what's new since you last opened each." },
     { q: 'What does New beside a story mean?', a: 'It came out after your last visit to that topic.', open: ['Open Features', 'features'] },
     { q: 'A story is in the wrong place', a: 'Topics are found by the words in a headline, so that happens. It does not mean the story is about the topic.' },

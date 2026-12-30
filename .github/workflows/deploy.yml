@@ -34,6 +34,14 @@ jobs:
         run: npm run update
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Refresh the projects
+        # Without it the last ones stay, so a failure here doesn't hold up the day
+        if: env.DAILY == 'true'
+        continue-on-error: true
+        timeout-minutes: 25
+        run: node scripts/projects.mjs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - run: npm run check
       - run: npm run build
       - name: Checks in Chrome

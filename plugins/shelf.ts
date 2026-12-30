@@ -11,79 +11,123 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import type { Plugin } from 'vite';
-import type { DayRow, Story, Topic, TopicFile } from '../src/data/types';
+import type { DayRow, Product, Project, SearchFile, Story, Topic, TopicFile } from '../src/data/types';
 // @ts-expect-error plain ESM, shared with the daily run
-import { config, listDays, loadStories, readDay, topics as catalogue } from '../scripts/shelf.mjs';
+import { config, countPast, FIRST_DAY, listDays, loadProjects, loadStories, loadWikipedia, readDay, topics as catalogue } from '../scripts/shelf.mjs';
 // @ts-expect-error plain ESM
-import { addDays, heatOf, kindOf, publisherOf } from '../scripts/core.mjs';
+import { heatOf, kindOf, monthsBetween, overall, publisherOf } from '../scripts/core.mjs';
 // @ts-expect-error plain ESM
-import { GROUPS } from '../scripts/catalogue.mjs';
+import { GROUPS, loadGuides } from '../scripts/catalogue.mjs';
 
 const SITE = 'https://top.promptuary.in';
 const SITE_NAME = 'Promptuary Top Shelf';
-const SITE_DESC = 'What AI and the technology around it is talking about today: up to a thousand topics in order of buzz, each with its latest stories.';
-const SPARK_DAYS = 14, STORY_DAYS = 90, STORIES_MAX = 150;
+const SITE_DESC = 'Everything buzzing in AI: over a thousand topics ranked by how much they matter, each with its products, projects, releases and latest stories.';
+const SPARK_DAYS = 14, STORIES_MAX = 300, SEARCH_STORIES = 15000;
 
 interface Raw { title: string; url: string; at: string; from: string; points?: number; comments?: number; talk?: string; source?: string; topics: string[] }
 type RawRow = [string, number, number, number, { title: string; url: string; at: string }?];
 interface RawDay { day: string; at: string; stories: number; topics: RawRow[] }
+interface RawProject { name: string; text: string; stars: number; made: string; pushed?: string; lang?: string; home?: string; release?: { tag: string; name?: string; url: string; at: string }; was: [string, number][]; topics: string[] }
+interface Lasting { id: string; place: number; weight: number; close: number; months: number[] }
 interface Entry { id: string; name: string; group: string; blurb: string }
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 export const longDay = (day: string) => new Date(`${day}T12:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 
+const RECENT = 90;
 /** Everything the site shows, worked out once. */
 function make() {
-  const names: string[] = listDays();
-  const days: RawDay[] = names.map((d) => readDay(d));
-  const today = days.at(-1)!;
+  const all: Raw[] = loadStories(), kept: string[] = listDays();
+  const days: RawDay[] = [...countPast(FIRST_DAY, kept[0], all), ...kept.map((d) => readDay(d))];
+  const names = days.map((d) => d.day), today = days.at(-1)!, last = days.length - 1;
   const ranks = days.map((d) => new Map(d.topics.map((r, i) => [r[0], { rank: i + 1, score: r[1] }])));
-  const stories: Raw[] = loadStories(addDays(today.day, -STORY_DAYS));
   const by = new Map<string, Raw[]>();
-  for (const s of stories) for (const id of s.topics) { if (!by.has(id)) by.set(id, []); by.get(id)!.push(s); }
+  for (const s of all) if (s.at >= FIRST_DAY) for (const id of s.topics) { if (!by.has(id)) by.set(id, []); by.get(id)!.push(s); }
+  for (const list of by.values()) list.sort((a, b) => (a.at < b.at ? 1 : -1));
 
-  const last = ranks.length - 1;
+  const projects: RawProject[] = loadProjects(), built = new Map<string, RawProject[]>();
+  for (const p of projects) for (const id of p.topics) { if (!built.has(id)) built.set(id, []); built.get(id)!.push(p); }
+  for (const list of built.values()) list.sort((a, b) => b.stars - a.stars);
+
+  const months: string[] = monthsBetween(FIRST_DAY.slice(0, 7), today.day.slice(0, 7));
+  const AI_GROUPS = ['agents', 'models', 'techniques'];
+  const lasting = new Map((overall(catalogue, all, months, (t: Entry) => AI_GROUPS.includes(t.group), (id: string) => (built.get(id) ?? []).slice(0, 10).reduce((n, p) => n + p.stars, 0)) as Lasting[]).map((r) => [r.id, r]));
+
   const row = new Map(today.topics.map((r) => [r[0], r]));
   const topics: Topic[] = (catalogue as Entry[]).map((t) => {
-    const r = row.get(t.id), now = ranks[last].get(t.id);
+    const r = row.get(t.id), now = ranks[last].get(t.id), all_ = lasting.get(t.id)!;
     return {
       id: t.id, name: t.name, group: t.group, blurb: t.blurb,
+      place: all_.place, weight: all_.weight, months: all_.months.join(''), total: by.get(t.id)?.length ?? 0, made: built.get(t.id)?.length ?? 0,
       rank: now?.rank ?? 0, before: ranks[last - 1]?.get(t.id)?.rank ?? 0, weekAgo: ranks[last - 7]?.get(t.id)?.score ?? 0,
       score: now?.score ?? 0, stories: r?.[2] ?? 0, sites: r?.[3] ?? 0,
       spark: ranks.slice(-SPARK_DAYS).map((d) => d.get(t.id)?.score ?? 0),
       ...(r?.[4] && { top: r[4] }),
     };
-  }).sort((a, b) => (a.rank || 1e9) - (b.rank || 1e9) || a.name.localeCompare(b.name));
+  }).sort((a, b) => a.place - b.place);
+
+  const guides: Map<string, { text: string; products: { id?: string; name?: string; url?: string; what?: string }[] }> = loadGuides(catalogue), wikipedia: Record<string, { title: string; text: string }> = loadWikipedia();
+  const topicOf = new Map(topics.map((t) => [t.id, t])), recent = new Date(Date.parse(today.at) - RECENT * 864e5).toISOString(), lately = all.filter((s) => s.at >= recent);
+  const mentions = (name: string) => { const re = new RegExp(`(^|[^\\p{L}\\p{N}])${name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}($|[^\\p{L}\\p{N}])`, 'u'); return lately.filter((s) => re.test(s.title)).length; };
+  const productsOf = (id: string): Product[] => (guides.get(id)?.products ?? []).map((p): Product => {
+    if (p.id) { const t = topicOf.get(p.id)!; return { id: p.id, name: t.name, what: t.blurb, lately: (by.get(p.id) ?? []).filter((s) => s.at >= recent).length }; }
+    return { name: p.name!, url: p.url!, what: `${p.what}.`, lately: mentions(p.name!) };
+  }).sort((a, b) => b.lately - a.lately);
+  const project = (p: RawProject): Project => ({ name: p.name, text: p.text, stars: p.stars, made: p.made, ...(p.lang && { lang: p.lang }), ...(p.home && { home: p.home }), up: gained(p) });
+  const story = (s: Raw): Story => ({
+    title: s.title, url: s.url, at: s.at, kind: kindOf(s), site: s.source ?? (/arxiv\.org/.test(s.url) ? 'arXiv' : publisherOf(s.url).replace(/^(youtube\.com|reddit\.com)\/.*/, '$1')),
+    ...(s.points && { points: s.points }), ...(s.comments && { comments: s.comments }), ...(s.talk && s.url !== s.talk && { talk: s.talk }), from: s.from as Story['from'],
+  });
 
   const total = new Map([...by].map(([id, list]) => [id, list.length]));
   const files = topics.map(({ id }): TopicFile => {
-    const list = by.get(id) ?? [], with_ = new Map<string, number>();
-    for (const s of list) for (const other of s.topics) if (other !== id) with_.set(other, (with_.get(other) ?? 0) + 1);
+    const list = by.get(id) ?? [], beside = new Map<string, number>();
+    for (const s of list) for (const other of s.topics) if (other !== id) beside.set(other, (beside.get(other) ?? 0) + 1);
     // Topics that share more stories with this one than their size explains
-    const related = [...with_].filter(([, n]) => n >= 2).map(([o, n]) => [o, n / Math.sqrt(total.get(o)!)] as const).sort((a, b) => b[1] - a[1]).slice(0, 6).map(([o]) => o);
-    const newest = [...list].sort((a, b) => (a.at < b.at ? 1 : -1));
-    const shown = newest.length > STORIES_MAX ? [...newest].sort((a, b) => heatOf(b) - heatOf(a)).filter((s, i) => i < STORIES_MAX / 2 || newest.indexOf(s) < STORIES_MAX / 2).sort((a, b) => (a.at < b.at ? 1 : -1)).slice(0, STORIES_MAX) : newest;
+    const related = [...beside].filter(([, n]) => n >= 2).map(([o, n]) => [o, n / Math.sqrt(total.get(o)!)] as const).sort((a, b) => b[1] - a[1]).slice(0, 10).map(([o]) => o);
+    const strong = [...list].sort((a, b) => heatOf(b) - heatOf(a)), keep = new Set([...list.slice(0, STORIES_MAX / 2), ...strong.slice(0, STORIES_MAX / 2)]);
+    const seen = new Set<string>(), moments = strong.filter((s) => { const m = s.at.slice(0, 7); return s.from !== 'model' && s.from !== 'repo' && !seen.has(m) && heatOf(s) >= 3 && seen.add(m); }).slice(0, 10).sort((a, b) => (a.at < b.at ? 1 : -1));
+    const mine = built.get(id) ?? [], half = new Date(Date.parse(today.at) - 200 * 864e5).toISOString().slice(0, 10), top = mine.slice(0, 12);
+    const rising = mine.filter((p) => p.made >= half && !top.slice(0, 6).includes(p)).sort((a, b) => pace(b, today.at) - pace(a, today.at)).slice(0, 12);
+    const guide = guides.get(id), wiki = wikipedia[id];
+    const weeks: [string, number, number][] = [];
+    for (let i = days.length - 1; i >= 0; i -= 7) { const part = ranks.slice(Math.max(0, i - 6), i + 1).map((d) => d.get(id)); weeks.unshift([names[i], Math.min(...part.map((x) => x?.rank ?? 9999)) % 9999, Math.max(...part.map((x) => x?.score ?? 0))]); }
+    let best: [string, number] = ['', 0];
+    ranks.forEach((d, i) => { const r = d.get(id)?.rank; if (r && (!best[1] || r <= best[1])) best = [names[i], r]; });
     return {
-      id, related, total: list.length,
-      days: names.map((d, i) => [d, ranks[i].get(id)?.rank ?? 0, ranks[i].get(id)?.score ?? 0] as [string, number, number]).slice(-60),
-      stories: shown.map((s): Story => {
-        const own = s.url === s.talk;
-        return {
-          title: s.title, url: s.url, at: s.at, kind: kindOf(s), site: s.source ?? (/arxiv\.org/.test(s.url) ? 'arXiv' : publisherOf(s.url).replace(/^(youtube\.com|reddit\.com)\/.*/, '$1')),
-          ...(s.points && { points: s.points }), ...(s.comments && { comments: s.comments }), ...(s.talk && !own && { talk: s.talk }), from: s.from as Story['from'],
-        };
-      }),
+      id, related, total: list.length, first: list.at(-1)?.at.slice(0, 10) ?? '', weeks, best, close: lasting.get(id)!.close,
+      about: guide ? { text: guide.text } : wiki ? { text: wiki.text, from: `https://en.wikipedia.org/wiki/${encodeURIComponent(wiki.title.replace(/ /g, '_'))}` } : null,
+      products: productsOf(id),
+      projects: top.map(project), rising: rising.map(project), projectCount: mine.length,
+      releases: mine.filter((p) => p.release && p.release.at <= today.at).sort((a, b) => (a.release!.at < b.release!.at ? 1 : -1)).slice(0, 15).map((p) => ({ project: p.name, ...p.release! })),
+      models: list.filter((s) => s.from === 'model').sort((a, b) => (b.points ?? 0) - (a.points ?? 0)).slice(0, 12).map(story),
+      papers: list.filter((s) => kindOf(s) === 'paper').sort((a, b) => heatOf(b) - heatOf(a)).slice(0, 12).map(story),
+      moments: moments.length > 2 ? moments.map(story) : [],
+      stories: list.filter((s) => keep.has(s)).map(story),
     };
   });
   const past = days.map((d, i) => ({ day: d.day, at: d.at, topics: d.topics.map((r): DayRow => [r[0], r[1], r[2], r[3], ranks[i - 1]?.get(r[0])?.rank ?? 0, ...(r[4] ? [r[4]] : [])] as DayRow) }));
   const report = JSON.parse(readFileSync(resolve('data/report.json'), 'utf8'));
+
+  // One search for everything: products, projects and the strongest stories, each with a topic to go to
+  const products = new Map<string, SearchFile['products'][number]>();
+  for (const f of files) for (const p of f.products) if (p.url && !products.has(p.url)) products.set(p.url, [p.name, p.url, p.what, f.id]);
+  const leading = (ids: string[]) => ids.reduce((a, b) => (topicOf.get(a)!.total <= topicOf.get(b)!.total ? a : b)); // the narrower topic says more
+  const search: SearchFile = {
+    products: [...products.values()], projects: projects.filter((p) => p.topics.length).map((p) => [p.name, p.text, p.stars, leading(p.topics)]),
+    stories: all.filter((s) => s.topics.length && s.at >= FIRST_DAY && s.from !== 'repo').sort((a, b) => heatOf(b) - heatOf(a)).slice(0, SEARCH_STORIES).map((s) => [s.title, s.url, s.at.slice(0, 10), leading(s.topics)]),
+  };
   const meta = {
-    day: today.day, at: today.at, days: names, ranked: today.topics.length, catalogue: topics.length, stories: today.stories,
+    day: today.day, at: today.at, from: names[0], months, ranked: today.topics.length, catalogue: topics.length, stories: all.filter((s) => s.at >= FIRST_DAY).length, projects: projects.length,
     sources: config.feeds.length + 5, asked: report.sources, failed: report.failed.map((f: { name: string }) => f.name),
     groups: GROUPS.map(({ id, label, facet }: { id: string; label: string; facet: string }) => ({ id, label, facet })),
   };
-  return { meta, topics, files, past, days };
+  return { meta, topics, files, past, days, search };
 }
+/** Stars won in the last weeks, when they were counted before. */
+const gained = (p: RawProject) => (p.was.length > 1 ? Math.max(0, p.stars - p.was[Math.max(0, p.was.length - 3)][1]) : 0);
+/** Stars a day since it started: what makes a young project rising. */
+const pace = (p: RawProject, now: string) => p.stars / Math.max(14, (Date.parse(now) - Date.parse(p.made)) / 864e5);
 
 function shell(html: string, o: { title: string; share?: string; desc: string; path: string; plain?: string; hide?: boolean; ld?: object }) {
   const url = SITE + o.path;
@@ -117,6 +161,7 @@ export default function shelfPlugin(): Plugin {
   const get = () => (made ??= make());
   const filesOf = (m: ReturnType<typeof make>) => new Map<string, () => unknown>([
     ['/data/today.json', () => ({ meta: m.meta, topics: m.topics })],
+    ['/data/search.json', () => m.search],
     ...m.past.map((d) => [`/data/days/${d.day}.json`, () => d] as const),
     ...m.files.map((f) => [`/data/topics/${f.id}.json`, () => f] as const),
   ]);
@@ -149,13 +194,14 @@ export default function shelfPlugin(): Plugin {
       const page = (path: string, o: Omit<Parameters<typeof shell>[1], 'path'>) => put(path === '/' ? 'index.html' : `${path}/index.html`, shell(index, { ...o, path }));
       const name = new Map(topics.map((t) => [t.id, t.name]));
       const link = (id: string) => `<a href="/t/${id}">${esc(name.get(id)!)}</a>`;
-      const ranked = topics.filter((t) => t.rank);
+      const ranked = topics.filter((t) => t.rank).sort((a, b) => a.rank - b.rank);
 
       page('/', {
-        title: 'Top Shelf', share: `${SITE_NAME}: what AI is talking about today`, desc: SITE_DESC,
-        plain: `<h1>What AI is talking about today</h1><p>${longDay(meta.day)}</p><ol>${ranked.map((t) => `<li>${link(t.id)}: ${esc(t.blurb)}</li>`).join('')}</ol>`,
-        ld: { '@context': 'https://schema.org', '@type': 'ItemList', name: `AI topics by buzz, ${longDay(meta.day)}`, itemListElement: ranked.slice(0, 50).map((t) => ({ '@type': 'ListItem', position: t.rank, name: t.name, url: `${SITE}/t/${t.id}` })) },
+        title: 'Top Shelf', share: `${SITE_NAME}: everything buzzing in AI`, desc: SITE_DESC,
+        plain: `<h1>Everything buzzing in AI</h1><ol>${topics.map((t) => `<li>${link(t.id)}: ${esc(t.blurb)}</li>`).join('')}</ol>`,
+        ld: { '@context': 'https://schema.org', '@type': 'ItemList', name: 'Topics that matter in AI', itemListElement: topics.slice(0, 50).map((t) => ({ '@type': 'ListItem', position: t.place, name: t.name, url: `${SITE}/t/${t.id}` })) },
       });
+      page('/today', { title: 'Today · Top Shelf', share: 'What AI is talking about today', desc: `On ${longDay(meta.day)}, AI is talking about ${ranked.slice(0, 5).map((t) => t.name).join(', ')}.`, plain: `<h1>What AI is talking about today</h1><ol>${ranked.slice(0, 100).map((t) => `<li>${link(t.id)}: ${esc(t.blurb)}</li>`).join('')}</ol>` });
       page('/about', { title: 'About · Top Shelf', desc: 'How the ranking is counted, where the stories come from, and what it can get wrong.' });
       page('/following', { title: 'Following · Top Shelf', desc: 'The topics you follow, kept in your browser.', hide: true });
       for (const d of days) page(`/day/${d.day}`, {
@@ -165,8 +211,8 @@ export default function shelfPlugin(): Plugin {
       files.forEach((f, i) => {
         const t = topics[i];
         page(`/t/${t.id}`, {
-          title: `${t.name} · Top Shelf`, share: t.rank ? `${t.name}: number ${t.rank} on the shelf` : t.name, desc: `${t.blurb} The latest stories, sorted by date.`,
-          plain: `<h1>${esc(t.name)}</h1><p>${esc(t.blurb)}</p><ul>${f.stories.slice(0, 20).map((s) => `<li><a href="${esc(s.url)}">${esc(s.title)}</a>, ${s.at.slice(0, 10)}</li>`).join('')}</ul>`,
+          title: `${t.name} · Top Shelf`, share: `${t.name}: number ${t.place} in AI`, desc: `${t.blurb} Products, projects, releases and the latest stories.`,
+          plain: `<h1>${esc(t.name)}</h1><p>${esc(f.about?.text ?? t.blurb)}</p>${f.products.length ? `<ul>${f.products.map((p) => `<li><a href="${esc(p.url ?? `/t/${p.id}`)}">${esc(p.name)}</a>: ${esc(p.what)}</li>`).join('')}</ul>` : ''}<ul>${f.stories.slice(0, 20).map((s) => `<li><a href="${esc(s.url)}">${esc(s.title)}</a>, ${s.at.slice(0, 10)}</li>`).join('')}</ul>`,
           hide: !f.stories.length,
         });
       });
@@ -190,7 +236,7 @@ ${items}
   </channel>
 </rss>
 `);
-      const urls: [string, string][] = [['/', meta.day], ['/about', meta.day], ...days.map((d): [string, string] => [`/day/${d.day}`, d.day]), ...files.filter((f) => f.stories.length).map((f): [string, string] => [`/t/${f.id}`, f.stories[0].at.slice(0, 10)])];
+      const urls: [string, string][] = [['/', meta.day], ['/today', meta.day], ['/about', meta.day], ...days.map((d): [string, string] => [`/day/${d.day}`, d.day]), ...files.filter((f) => f.stories.length).map((f): [string, string] => [`/t/${f.id}`, f.stories[0].at.slice(0, 10)])];
       put('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.map(([u, d]) => `  <url><loc>${SITE}${u}</loc><lastmod>${d}</lastmod></url>`).join('\n')}

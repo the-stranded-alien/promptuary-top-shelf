@@ -1,6 +1,6 @@
 # Promptuary Top Shelf
 
-[top.promptuary.in](https://top.promptuary.in): what AI and the technology around it is talking about today. Up to a thousand topics in order of buzz, each with its latest stories by date.
+[top.promptuary.in](https://top.promptuary.in): everything buzzing in AI. Over a thousand topics in order of how much they matter, or day by day since January 2025, each with its products, projects, releases and latest stories.
 
 ```bash
 npm ci

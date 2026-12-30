@@ -17,9 +17,17 @@ const server = createServer((req, res) => {
 await new Promise((r) => server.on('listening', r))
 const BASE = `http://localhost:${server.address().port}`
 const AXE = readFileSync('node_modules/axe-core/axe.min.js', 'utf8')
+// Small cards are all alike. While axe looks, the first thirty of each board stand for the rest
+const ALIKE = () => {
+  const { axe } = window, run = axe.run, style = document.head.appendChild(document.createElement('style'))
+  style.textContent = '.cards.is-small > :nth-child(n+31) { display: none }'; style.disabled = true
+  axe.run = async (...a) => { style.disabled = false; try { return await run(...a) } finally { style.disabled = true } }
+}
 const { meta, topics } = JSON.parse(readFileSync('dist/data/today.json', 'utf8'))
 const [first, second] = topics, far = topics[Math.min(400, meta.ranked - 1)]
 const fileOf = (id) => JSON.parse(readFileSync(`dist/data/topics/${id}.json`, 'utf8'))
+const ranked = topics.filter((t) => t.rank).sort((a, b) => a.rank - b.rank)
+const dayBefore = new Date(Date.parse(`${meta.day}T12:00:00Z`) - 864e5).toISOString().slice(0, 10)
 const mixed = topics.find((t) => t.rank && new Set(fileOf(t.id).stories.map((s) => s.kind)).size > 1)
 const version = JSON.parse(readFileSync('package.json', 'utf8')).version
 const K = 'promptuary-top-shelf:'
@@ -58,7 +66,7 @@ async function looks(width, height, theme, contrast) {
   const page = await open('/', { width, height, storage: { ...settings({ theme, highContrast: contrast ? 'on' : 'off' }), ...LIB, ...(width === 390 ? {} : SEEN) } })
   const audit = async (state) => {
     await page.waitForTimeout(60)
-    if (!(await page.evaluate(() => !!window.axe))) await page.addScriptTag({ content: AXE })
+    if (!(await page.evaluate(() => !!window.axe))) { await page.addScriptTag({ content: AXE }); await page.evaluate(ALIKE) }
     const found = await page.evaluate(async () => (await window.axe.run(document.querySelector('dialog[open]') ?? document)).violations.map((v) => `${v.id} ${v.nodes.map((n) => n.target.join(' ')).slice(0, 3)}`))
     for (const v of found) problems.push(`${tag} ${state}: axe ${v}`)
     const other = await page.evaluate(() => {
@@ -82,11 +90,12 @@ async function looks(width, height, theme, contrast) {
   await page.getByRole('button', { name: 'Delete the topics you opened' }).click(); await audit('toast')
   await page.getByRole('button', { name: 'Undo', exact: true }).last().click(); await page.keyboard.press('Escape')
   if (width < 1024) { await page.getByRole('button', { name: 'Open menu' }).click(); await audit('menu') }
-  for (const path of [`/t/${second.id}`, `/?show=1000`, '/?sort=climbing', `/day/${meta.days[0]}`, '/following', '/about']) {
+  for (const path of [`/t/${second.id}`, '/t/agent-browsers', '/today?show=1000', '/?q=browser', '/today?sort=climbing', `/day/${meta.from}`, '/following', '/about']) {
     await page.goto(BASE + path)
     if (path.startsWith('/t/')) await page.locator('.story').first().waitFor()
     else if (path === '/following') await page.locator('.follow ul a').first().waitFor()
     else if (path !== '/about') await page.locator('.spine').first().waitFor().then(() => page.locator('.topic-card').nth(20).waitFor())
+    if (path.includes('q=')) await page.locator('#f-stories').waitFor()
     await audit(path.replace(/\W+/g, '-').slice(1))
   }
   await page.context().close()
@@ -95,13 +104,26 @@ async function looks(width, height, theme, contrast) {
 async function shelf() {
   const page = await open('/', { storage: SEEN })
   const cards = page.locator('.topic-card')
-  ok(await page.title() === 'Top Shelf' && await h1(page, 'What AI is talking about today').count() === 1, 'the tab says Top Shelf')
-  ok(await cards.count() === 100 && (await cards.first().innerText()).includes(first.name), 'a hundred cards, with the number one first')
+  ok(await page.title() === 'Top Shelf' && await h1(page, 'Everything buzzing in AI').count() === 1, 'the tab says Top Shelf')
+  await page.waitForFunction((n) => document.querySelectorAll('.topic-card').length === n, topics.length)
+  ok(topics.length > 1000 && (await cards.first().innerText()).includes(first.name) && await page.locator('.tc-when').count() === topics.length, 'the first page has every topic, and says when each was in buzz')
+  const all = page.getByRole('searchbox', { name: 'Search everything' })
+  await all.fill('browser'); await page.locator('#f-stories').waitFor()
+  ok(await page.locator('#f-products').count() === 1 && await page.locator('#f-projects').count() === 1 && await cards.count() > 5, 'one search finds topics, products, projects and stories')
+  await all.fill(''); await page.getByRole('combobox', { name: 'In buzz' }).selectOption('2025-01')
+  await page.waitForFunction((n) => document.querySelectorAll('.topic-card').length === n, topics.filter((t) => Number(t.months[0]) >= 6).length)
+  ok(true, 'a month shows what was in buzz then')
+  await page.goto(`${BASE}/?sort=climbing`); await page.waitForURL('**/today?sort=climbing')
+  await page.goto(`${BASE}/t/agent-browsers`); await page.locator('#products').waitFor()
+  ok(await page.locator('.products li').count() > 8 && await page.locator('.projects li').count() > 5 && await page.locator('#releases li').count() > 2, 'a topic has its products, projects and releases')
+
+  await page.goto(`${BASE}/today`); await cards.first().waitFor()
+  ok(await cards.count() === 100 && (await cards.first().innerText()).includes(ranked[0].name), "today's shelf has a hundred cards, with the day's number one first")
   await page.getByRole('radio', { name: 'Top 1000' }).click()
   await page.waitForFunction(() => document.querySelectorAll('.topic-card').length > 900)
   ok(await cards.count() === Math.min(1000, meta.ranked), 'and up to a thousand when asked')
-  await page.getByRole('searchbox', { name: 'Find a topic' }).fill(far.name)
-  await page.waitForFunction((name) => document.querySelector('.topic-card h3')?.textContent === name && document.querySelectorAll('.topic-card').length < 50, far.name)
+  await page.getByRole('searchbox', { name: 'Find a topic' }).fill(ranked[400].name)
+  await page.waitForFunction((name) => document.querySelector('.topic-card h3')?.textContent === name && document.querySelectorAll('.topic-card').length < 50, ranked[400].name)
   ok(true, 'a topic far down can be found by name')
   await page.getByRole('searchbox', { name: 'Find a topic' }).fill('zzzz')
   await page.getByRole('button', { name: 'Clear the search' }).click()
@@ -110,13 +132,13 @@ async function shelf() {
   await page.getByRole('button', { name: group.label, exact: true }).click()
   await page.waitForFunction((n) => { const all = [...document.querySelectorAll('.tc-group')]; return all.length && all.every((g) => g.textContent === n) }, group.label)
   ok(true, 'one kind of topic can be shown')
-  await page.goto(BASE); await page.getByRole('button', { name: 'The day before' }).click()
-  await page.waitForURL(`**/day/${meta.days.at(-2)}`)
-  const past = JSON.parse(readFileSync(`dist/data/days/${meta.days.at(-2)}.json`, 'utf8'))
+  await page.goto(`${BASE}/today`); await page.getByRole('button', { name: 'The day before' }).click()
+  await page.waitForURL(`**/day/${dayBefore}`)
+  const past = JSON.parse(readFileSync(`dist/data/days/${dayBefore}.json`, 'utf8'))
   await page.waitForFunction((name) => document.querySelector('.topic-card h3')?.textContent === name, topics.find((t) => t.id === past.topics[0][0]).name)
   ok(true, "another day shows that day's shelf")
   await page.goto(`${BASE}/day/2020-01-01`); await h1(page, "There's no shelf for this day").waitFor()
-  await page.goto(`${BASE}/?sort=climbing`); await cards.first().waitFor()
+  await page.goto(`${BASE}/today?sort=climbing`); await cards.first().waitFor()
   const top = topics.filter((t) => t.rank && t.rank <= 500).sort((a, b) => b.score - b.weekAgo - (a.score - a.weekAgo))[0]
   await page.waitForFunction((name) => document.querySelector('.topic-card h3')?.textContent === name, top.name)
   ok(true, 'Climbing puts the biggest gain first')
@@ -133,7 +155,7 @@ async function shelf() {
   ok(dates.length > 1 && dates.every((u, i) => !i || at.get(dates[i - 1]) >= at.get(u)), "a topic's stories are sorted by date, newest first")
   const kind = file.stories.some((s) => s.kind === 'paper') ? ['Papers', 'paper'] : ['Projects', 'project']
   await page.getByRole('radio', { name: kind[0] }).click()
-  ok(await page.locator('.story').count() === Math.min(40, file.stories.filter((s) => s.kind === kind[1]).length), 'and can be narrowed to one kind')
+  ok(await page.locator('.story').count() === Math.min(15, file.stories.filter((s) => s.kind === kind[1]).length), 'and can be narrowed to one kind')
   await page.getByRole('button', { name: 'Follow', exact: true }).click()
   ok((await follows(page))[0] === mixed.id, 'Follow keeps a topic')
   await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Following' }).click()
@@ -156,14 +178,14 @@ async function shelf() {
   ok(await page.getByRole('dialog').count() === 0 && await focused(page) === 'Settings', 'Escape closes Settings and focus returns')
   for (const path of ['/nowhere/at-all', '/t/not-a-topic']) { await page.goto(BASE + path); await h1(page, "This page isn't here").waitFor() }
   ok(true, 'an unknown address says so')
-  await settingsAt(page, 'The shelf'); await page.getByRole('radio', { name: '200' }).click(); await page.keyboard.press('Escape'); await page.goto(BASE)
+  await settingsAt(page, 'The shelf'); await page.getByRole('radio', { name: '200' }).click(); await page.keyboard.press('Escape'); await page.goto(`${BASE}/today`)
   await page.waitForFunction(() => document.querySelectorAll('.topic-card').length === 200)
-  ok(true, 'the shelf starts with as many as Settings says')
+  ok(true, 'a day starts with as many as Settings says')
   await page.context().close()
 }
 
 async function data() {
-  const page = await open('/', { storage: { ...settings({ theme: 'sepia', show: 200 }), ...LIB, [`${K}last-version`]: '0.0.1' } })
+  const page = await open('/today', { storage: { ...settings({ theme: 'sepia', show: 200 }), ...LIB, [`${K}last-version`]: '0.0.1' } })
   ok(await page.evaluate(() => document.documentElement.dataset.theme) === 'sepia', 'the theme is kept')
   await page.waitForFunction(() => document.querySelectorAll('.topic-card').length === 200)
   ok(true, 'and so is how much is shown')
@@ -222,7 +244,7 @@ async function offline() {
   await page.evaluate(() => navigator.serviceWorker.ready); await page.waitForFunction(() => navigator.serviceWorker.controller)
   await page.goto(`${BASE}/t/${far.id}`); await page.locator('.story').first().waitFor()
   await page.context().setOffline(true)
-  await page.goto(`${BASE}/?show=500`); await page.waitForFunction(() => document.querySelectorAll('.topic-card').length === 500)
+  await page.goto(BASE); await page.waitForFunction((n) => document.querySelectorAll('.topic-card').length === n, topics.length)
   await page.getByText(/You're offline/).waitFor()
   ok(true, 'the whole shelf opens without a connection, and the page says it is offline')
   await page.goto(`${BASE}/t/${far.id}`); await page.locator('.story').first().waitFor()
@@ -236,7 +258,7 @@ async function offline() {
 // Every theme, with and without high contrast, on the page that `path` names
 async function colours(path) {
   const page = await open(path, { storage: { ...settings(), ...LIB, ...SEEN } })
-  await page.addScriptTag({ content: AXE })
+  await page.addScriptTag({ content: AXE }); await page.evaluate(ALIKE)
   await page.getByRole('button', { name: 'Settings', exact: true }).click()
   await dialog(page)
   const themes = await page.getByRole('radiogroup', { name: 'Theme' }).getByRole('radio').allInnerTexts()
@@ -260,14 +282,21 @@ async function colours(path) {
   await page.context().close()
 }
 
-const jobs = [['shelf', shelf], ['data', data], ['offline', offline], ...['/', `/t/${second.id}`, '/following', '/about'].map((p) => [`colours ${p}`, () => colours(p)])]
+const jobs = [['shelf', shelf], ['data', data], ['offline', offline], ...['/', '/today', '/?q=browser', '/t/agent-browsers', '/following', '/about'].map((p) => [`colours ${p}`, () => colours(p)])]
 const add = (w, h, theme, hc = false) => jobs.push([`${w}-${theme}`, () => looks(w, h, theme, hc)])
 for (const theme of ['light', 'dark', 'sepia']) add(1280, 820, theme)
 add(1280, 820, 'light', true); add(1280, 820, 'dark', true)
 add(390, 844, 'light'); add(390, 844, 'dark'); add(320, 640, 'light'); add(768, 900, 'sepia'); add(1100, 760, 'light'); add(1024, 760, 'dark'); add(1440, 900, 'light')
+// PART=1/3 runs the first third, so that three can run beside each other
+const [part, parts] = (process.env.PART ?? '1/1').split('/').map(Number)
+jobs.splice(0, jobs.length, ...jobs.filter((_, i) => i % parts === part - 1))
 // Five at a time: more than that starves the pages and waits time out
 await Promise.all(Array.from({ length: 5 }, async () => {
-  for (let job; (job = jobs.shift());) await job[1]().catch((e) => problems.push(`${job[0]}: ${e.stack.slice(0, 600)}`))
+  for (let job; (job = jobs.shift());) {
+    const t = Date.now()
+    await job[1]().catch((e) => problems.push(`${job[0]}: ${e.stack.slice(0, 600)}`))
+    if (process.env.TIMES) console.log(`  ${job[0]}: ${Math.round((Date.now() - t) / 1000)} s`)
+  }
 }))
 await browser.close(); server.close()
 console.log(problems.length ? `\n${[...new Set(problems)].join('\n')}\n\n${problems.length} problem(s)` : '\nALL CHECKS PASSED')

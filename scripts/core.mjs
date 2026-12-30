@@ -126,6 +126,55 @@ export function rank(stories, now, weightOf = () => 1, R = RULES) {
   return out.map((t, i) => ({ ...t, rank: i + 1, score: Math.max(1, Math.round(100 * Math.sqrt(t.buzz / top))) }));
 }
 
+/* ── Overall ───────────────────────────────────────────────── */
+/** Words that make a headline one about AI, whatever its topic is. */
+export const AI_WORDS = /\b(A\.?I\.?|AGI|LLMs?|GPT\S*|ChatGPT|OpenAI|Anthropic|Claude|Gemini|DeepSeek|Qwen\S*|Mistral|Llama|Grok|Copilot|Codex|DeepMind|xAI|Hugging ?Face|agents?|agentic|chatbots?|neural|transformers?|diffusion|language models?|machine learning|deep learning|inference|vibe[- ]cod\w*|MCP|RAG|GenAI|foundation models?|world models?|reinforcement learning|robots?|humanoids?|embeddings?|open weights?)\b/i;
+/** What every month was collected with the same care: older months only have what many people voted for. */
+export const comparable = (s) => (s.from === 'hn' && s.points >= 10) || (s.from === 'hf' && s.points >= 5) || (s.from === 'dev' && s.points >= 40) || (s.from === 'model' && s.points >= 500);
+export const monthOf = (at) => at.slice(0, 7);
+export function monthsBetween(from, to) {
+  const out = [];
+  for (let [y, m] = from.split('-').map(Number); ; m === 12 ? (y++, m = 1) : m++) { const k = `${y}-${String(m).padStart(2, '0')}`; out.push(k); if (k >= to) return out; }
+}
+export const OVERALL = { halfLife: 9, damp: 0.75, floor: 0.06, cushion: 6, paper: 0.5 };
+/**
+ * Every topic, whatever the day: how much it matters in AI.
+ * attention: each month's heat, damped so one loud month can't beat a steady topic, halved every nine months.
+ * closeness: 1 for a topic that is AI itself (`isAi`). For any other, the share of its headlines that are about AI.
+ * projects: a topic people build on counts for more: up to about half as much again for the busiest.
+ * Also says how loud each month was, from 0 to 9, against the topic's own loudest.
+ */
+export function overall(topics, stories, months, isAi, starsOf = () => 0, R = OVERALL) {
+  const at = new Map(months.map((m, i) => [m, i])), by = new Map(topics.map((t) => [t.id, { heat: months.map(() => 0), seen: new Map(), n: 0, ai: 0, first: '' }]));
+  for (const s of [...stories].sort((a, b) => heatOf(b) - heatOf(a))) {
+    if (!comparable(s)) continue;
+    const i = at.get(monthOf(s.at)), heat = heatOf(s) * (s.from === 'hf' ? R.paper : 1), who = publisherOf(s.url), ai = AI_WORDS.test(s.title);
+    if (i === undefined) continue;
+    for (const id of s.topics) {
+      const t = by.get(id); if (!t) continue;
+      const k = `${i} ${who}`, n = (t.seen.get(k) ?? 0) + 1; t.seen.set(k, n);
+      t.heat[i] += heat / n; t.n++; if (ai) t.ai++;
+    }
+  }
+  const last = months.length - 1;
+  const rows = topics.map((t) => {
+    const { heat, n, ai } = by.get(t.id), top = Math.max(...heat);
+    const close = isAi(t) || AI_WORDS.test(t.name) ? 1 : R.floor + (1 - R.floor) * (ai / (n + R.cushion));
+    const value = heat.reduce((sum, h, i) => sum + h ** R.damp * 0.5 ** ((last - i) / R.halfLife), 0) * close * (1 + 0.2 * Math.log10(1 + starsOf(t.id) / 1000));
+    return { id: t.id, value, close, n, months: heat.map((h) => (top ? (h ? Math.max(1, Math.round((h / top) * 9)) : 0) : 0)) };
+  }).sort((a, b) => b.value - a.value || a.id.localeCompare(b.id));
+  return rows.map((r, i) => ({ ...r, place: i + 1, weight: rows[0].value ? Math.max(1, Math.round(100 * Math.sqrt(r.value / rows[0].value))) : 1 }));
+}
+/** The months a topic was in buzz: its loudest, joined with the loud ones beside it. */
+export function buzzed(levels) {
+  const top = levels.indexOf(Math.max(...levels));
+  if (!levels[top]) return null;
+  let a = top, b = top;
+  while (a > 0 && levels[a - 1] >= 6) a--;
+  while (b < levels.length - 1 && levels[b + 1] >= 6) b++;
+  return [a, b];
+}
+
 /** The story that says most about why a topic is where it is: strong, recent and not our own. */
 export const topStory = (stories, now, R = RULES) => stories.reduce((best, s) => {
   const age = (now - Date.parse(s.at)) / DAY, value = age < 0 || age > 14 ? 0 : heatOf(s) * 0.5 ** (age / R.halfLife);

@@ -7,8 +7,9 @@ import { Search, X, Sun, Moon, Menu, Rss, Settings as Gear, Help } from '../icon
 import { Logo } from './ui';
 
 const NAV_LINKS = [
-  { to: '/', label: 'Today' },
-  { to: '/?sort=climbing', label: 'Climbing' },
+  { to: '/', label: 'Everything' },
+  { to: '/today', label: 'Today' },
+  { to: '/today?sort=climbing', label: 'Climbing' },
   { to: '/following', label: 'Following' },
   { to: '/about', label: 'About' },
 ];
@@ -25,8 +26,8 @@ export default function Navbar() {
   const flip = () => set('theme', isDark ? 'light' : 'dark');
   const [menuOpen, setMenuOpen] = useState(false);
   const { pathname, search } = useLocation();
-  const climbing = pathname === '/' && new URLSearchParams(search).get('sort') === 'climbing';
-  const isHere = (to: string) => (to === '/' ? pathname === '/' && !climbing : to.startsWith('/?') ? climbing : pathname === to);
+  const climbing = pathname === '/today' && new URLSearchParams(search).get('sort') === 'climbing';
+  const isHere = (to: string) => (to.includes('?') ? climbing : to === '/today' ? (pathname === to || pathname.startsWith('/day/')) && !climbing : pathname === to);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {

@@ -2,6 +2,7 @@ import { createBrowserRouter, RouterProvider } from 'react-router-dom';
 import { ThemeProvider } from './context/ThemeContext';
 import Layout from './components/Layout';
 import Home from './pages/Home';
+import Day from './pages/Day';
 import Topic from './pages/Topic';
 import Following from './pages/Following';
 import About from './pages/About';
@@ -25,7 +26,8 @@ const router = createBrowserRouter([
     errorElement: <PageError />,
     children: [
       { index: true, element: <Home /> },
-      { path: 'day/:day', element: <Home /> },
+      { path: 'today', element: <Day /> },
+      { path: 'day/:day', element: <Day /> },
       { path: 't/:id', element: <Topic /> },
       { path: 'following', element: <Following /> },
       { path: 'about', element: <About /> },

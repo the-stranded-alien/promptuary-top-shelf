@@ -1,5 +1,5 @@
 /** Reads config/topics/*.txt: one topic a line, "Name | alias; alias | What it is." A "!" means the name alone is not a match. */
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { tokens } from './core.mjs';
 
 /** `weight`: this is a shelf for AI first, so the technology around it counts a little less. */
@@ -42,4 +42,27 @@ export function loadTopics(dir = 'config/topics') {
     if (tokens(t.name).length > 1 && / and /.test(t.name)) t.nameIsAlias = false;
   }
   return topics;
+}
+
+/**
+ * What is known about a topic beside its stories: config/guides/*.txt, "id | A few sentences. | product; product".
+ * A product is the id of another topic, or "Name = https://address = What it is".
+ */
+export function loadGuides(topics, dir = 'config/guides') {
+  const known = new Set(topics.map((t) => t.id)), out = new Map(), wrong = [];
+  for (const f of readdirSync(dir).filter((x) => x.endsWith('.txt'))) for (const line of readFileSync(`${dir}/${f}`, 'utf8').split('\n')) {
+    if (!line.trim() || line.startsWith('#')) continue;
+    const [id, text, list = ''] = line.split(' | ').map((p) => p.trim());
+    if (!known.has(id)) { wrong.push(`${f}: there is no topic “${id}”`); continue; }
+    if (out.has(id)) wrong.push(`${f}: “${id}” is there twice`);
+    const products = list.split(';').map((p) => p.trim()).filter(Boolean).flatMap((p) => {
+      if (!p.includes(' = ')) { if (!known.has(p)) { wrong.push(`${f}, ${id}: there is no topic “${p}”`); return []; } return [{ id: p }]; }
+      const [name, url, what] = p.split(' = ');
+      if (!what || !/^https:\/\//.test(url)) { wrong.push(`${f}, ${id}: “${p}” should read "Name = https://address = What it is"`); return []; }
+      return [{ name, url, what }];
+    });
+    out.set(id, { text, products });
+  }
+  if (wrong.length) throw new Error(wrong.join('\n'));
+  return out;
 }

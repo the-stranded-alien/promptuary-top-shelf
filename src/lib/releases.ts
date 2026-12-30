@@ -3,6 +3,17 @@ export interface Release { version: string; date: string; title: string; notes: 
 
 export const RELEASES: Release[] = [
   {
+    version: '0.2.0',
+    date: '2026-12-30',
+    title: 'Everything on one shelf',
+    notes: [
+      'A new first page: every topic in order of how much it matters in AI, whatever the day, and when each was in buzz.',
+      'One search finds topics, products, projects and stories.',
+      'A topic now has everything on it: what it is, products, GitHub projects, new releases, models, papers and key moments.',
+      'Two years of history: go back to any day since 1 January 2025.',
+    ],
+  },
+  {
     version: '0.1.0',
     date: '2026-12-30',
     title: 'The first version',

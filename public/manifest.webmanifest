@@ -1,7 +1,7 @@
 {
   "name": "Promptuary Top Shelf",
   "short_name": "Top Shelf",
-  "description": "What AI is talking about today, in order of buzz, with the latest stories on every topic.",
+  "description": "Everything buzzing in AI, in order of how much it matters, with products, projects and the latest stories.",
   "id": "/",
   "start_url": "/",
   "scope": "/",
@@ -15,7 +15,7 @@
     { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
   ],
   "shortcuts": [
-    { "name": "Today", "url": "/" },
+    { "name": "Today", "url": "/today" },
     { "name": "Topics you follow", "url": "/following" }
   ]
 }

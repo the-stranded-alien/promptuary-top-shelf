@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { candidates, cleanUrl, dayIn, heatOf, kindOf, makeMatcher, mergeStories, publisherOf, rank, robotsAllow, runTime, topStory } from './core.mjs';
-import { loadTopics, parseTopics, slug } from './catalogue.mjs';
+import { candidates, cleanUrl, dayIn, heatOf, kindOf, makeMatcher, mergeStories, monthsBetween, overall, publisherOf, rank, robotsAllow, runTime, topStory } from './core.mjs';
+import { loadGuides, loadTopics, parseTopics, slug } from './catalogue.mjs';
 import { LURES, parseFeed } from './sources.mjs';
 
 const topic = (id, aliases, nameIsAlias = false) => ({ id, name: id, aliases, nameIsAlias });
@@ -95,3 +95,24 @@ it('suggests names no topic covers', () => {
   const s = ['a', 'b', 'c', 'd'].map((x) => ({ title: `Trying Zorblat with ${x}`, url: `https://${x}.com` }));
   expect(candidates(s, () => [], 4).map((c) => c.phrase)).toContain('Zorblat');
 });
+
+describe('the whole shelf', () => {
+  const months = monthsBetween('2025-01', '2026-12');
+  const topics = ['steady', 'flash', 'far', 'old', 'quiet'].map((id) => ({ id }));
+  const story = (month, topic, i, title = 'An LLM story') => ({ title, url: `https://site${i}.com/${month}/${topic}`, at: `${month}-10T00:00:00.000Z`, from: 'hn', points: 100, topics: [topic] });
+  const stories = [
+    ...months.flatMap((m) => [story(m, 'steady', 1), story(m, 'steady', 2), story(m, 'far', 1, 'A quiet garden'), story(m, 'far', 2, 'A quiet garden')]),
+    ...Array.from({ length: 12 }, (_, i) => story('2026-10', 'flash', i)), ...Array.from({ length: 12 }, (_, i) => story('2025-02', 'old', i)),
+  ];
+  const rows = overall(topics, stories, months, () => false), row = (id) => rows.find((r) => r.id === id);
+  it('counts months', () => { expect(months.length).toBe(24); expect(months.at(-1)).toBe('2026-12'); });
+  it('puts what keeps coming back above one loud month, recent above old, and has a place for everything', () => {
+    expect(row('steady').place).toBeLessThan(row('flash').place);
+    expect(row('flash').place).toBeLessThan(row('old').place);
+    expect(rows.map((r) => r.place).sort((a, b) => a - b)).toEqual([1, 2, 3, 4, 5]);
+  });
+  it('puts what is close to AI first', () => { expect(row('steady').place).toBeLessThan(row('far').place); expect(row('far').close).toBeLessThan(0.5); });
+  it('says when a topic was loud', () => { expect(row('old').months[1]).toBe(9); expect(row('old').months[20]).toBe(0); });
+  it('counts the projects built on it', () => { expect(overall(topics, stories, months, () => true, (id) => (id === 'flash' ? 1e6 : 0)).find((r) => r.id === 'flash').value).toBeGreaterThan(overall(topics, stories, months, () => true).find((r) => r.id === 'flash').value); });
+});
+it('has guides whose products exist', () => { expect(loadGuides(loadTopics()).size).toBeGreaterThan(150); });

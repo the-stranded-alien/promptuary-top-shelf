@@ -19,7 +19,7 @@ export default function Following() {
         <p className="text-[17px] text-ink-2 max-w-[60ch] mt-2">The topics you follow, with what's new since you last opened each. The list stays in this browser.</p>
       </div></header>
       <div className="shell py-10 grid gap-12">
-        {!following.length && <div className="empty"><h2>You don't follow anything yet</h2><p>Open a topic and press Follow. It appears here with its newest stories.</p><Link to="/" className="btn btn-primary">See today's shelf</Link></div>}
+        {!following.length && <div className="empty"><h2>You don't follow anything yet</h2><p>Open a topic and press Follow. It appears here with its newest stories.</p><Link to="/" className="btn btn-primary">See everything</Link></div>}
         {today.failed && following.length > 0 && <p className="text-ink-2" role="status">Your topics couldn't be loaded. They're safe: reload when you're online.</p>}
         {following.length > 0 && today.data && (
           <ul className="follow-list">{following.flatMap((id) => { const t = known.get(id); return t ? [<Followed key={id} topic={t} since={opened.find((o) => o.id === id)?.at ?? 0} />] : []; })}</ul>
@@ -41,7 +41,7 @@ function Followed({ topic: t, since }: { topic: Topic; since: number }) {
   return (
     <li className={`follow f-${groupOf(t).facet}`}>
       <div className="follow-head">
-        <span className="tc-rank">{t.rank || '·'}</span>
+        <span className="tc-rank">{t.place}</span>
         <h2><Link to={`/t/${t.id}`}>{t.name}</Link></h2>
         {t.rank > 0 && <Move topic={t} />}
         {fresh > 0 && <span className="fresh">{count(fresh, 'new story', 'new stories')}</span>}

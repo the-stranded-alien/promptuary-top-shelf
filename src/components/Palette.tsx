@@ -7,7 +7,7 @@ import { useLibrary } from '../lib/library';
 import { fold, wordsOf } from '../lib/platform';
 import { toast } from '../lib/toast';
 import { THEMES } from '../settings';
-import { ArrowUp, Bookmark, Calendar, Help, Info, Palette as PaletteIcon, Refresh, Rss, Search, Settings, Tag, type Icon } from '../icons';
+import { ArrowUp, Bookmark, List, Calendar, Help, Info, Palette as PaletteIcon, Refresh, Rss, Search, Settings, Tag, type Icon } from '../icons';
 import { SECTIONS } from './sections';
 import { useModal } from './Dialog';
 
@@ -36,8 +36,9 @@ export default function Palette() {
     const settingsAt = (s: SectionId) => () => open('settings', s);
     const group = 'Actions';
     return [
-      { id: 'today', group, label: "Today's shelf", words: 'home first top ranking', icon: Calendar, run: go('/') },
-      { id: 'climbing', group, label: 'Climbing', words: 'rising trending up gain', icon: ArrowUp, run: go('/?sort=climbing') },
+      { id: 'everything', group, label: 'Everything', words: 'home all topics overall main top', icon: List, run: go('/') },
+      { id: 'today', group, label: "Today's shelf", words: 'day date first ranking', icon: Calendar, run: go('/today') },
+      { id: 'climbing', group, label: 'Climbing', words: 'rising trending up gain', icon: ArrowUp, run: go('/today?sort=climbing') },
       { id: 'following', group, label: 'Following', words: 'my topics saved list history', icon: Bookmark, run: go('/following') },
       ...GROUPS.map((g) => ({ id: `group-${g.id}`, group, label: `Kind: ${g.label}`, words: 'category topics', icon: Tag, run: go(`/?group=${g.id}`) })),
       { id: 'help', group, label: 'Help and shortcuts', keys: '?', icon: Help, run: () => open('help') },
@@ -56,10 +57,11 @@ export default function Palette() {
     const recent = lib.opened.slice(0, 3).flatMap((o) => topics.find((t) => t.id === o.id) ?? []);
     const found = searching ? searchTopics(topics, query).slice(0, 12) : [...recent, ...first.filter((t) => !recent.some((r) => r.id === t.id)).slice(0, 5)];
     const asItem = (t: Topic): Item => ({
-      id: t.id, group: searching ? 'Topics' : recent.includes(t) ? 'Opened recently' : 'At the top today',
-      label: t.name, note: `${t.rank ? `Number ${t.rank}` : 'Quiet'} · ${groupOf(t).label}`, facet: groupOf(t).facet, run: () => { close(); navigate(`/t/${t.id}`); },
+      id: t.id, group: searching ? 'Topics' : recent.includes(t) ? 'Opened recently' : 'At the top',
+      label: t.name, note: `Number ${t.place} · ${groupOf(t).label}`, facet: groupOf(t).facet, run: () => { close(); navigate(`/t/${t.id}`); },
     });
-    return [...found.map(asItem), ...(searching ? rank(actions, query).slice(0, 8) : actions.filter((a) => ['climbing', 'following', 'help', 'settings'].includes(a.id)))];
+    const everywhere: Item[] = searching ? [{ id: 'everywhere', group: 'Topics', label: `Search products, projects and stories for “${query.trim()}”`, icon: Search, run: () => { close(); navigate(`/?q=${encodeURIComponent(query.trim())}`); } }] : [];
+    return [...found.map(asItem), ...everywhere, ...(searching ? rank(actions, query).slice(0, 8) : actions.filter((a) => ['climbing', 'following', 'help', 'settings'].includes(a.id)))];
   }, [query, topics, lib.opened, actions, close, navigate]);
 
   const move = (to: number) => {

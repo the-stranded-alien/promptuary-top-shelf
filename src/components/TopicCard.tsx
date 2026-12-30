@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { count, groupOf } from '../data/shelf';
+import { count, groupOf, LOUD, whenBuzzing } from '../data/shelf';
 import type { Topic } from '../data/types';
 
 /** Up, down, the same or new, since the day before. */
@@ -34,6 +34,28 @@ export default function TopicCard({ topic: t, size, headline, climb }: { topic: 
         <span className="tc-blurb">{t.blurb}</span>
         {headline && t.top && size !== 'small' && <span className="tc-news">{t.top.title}</span>}
         <span className="tc-foot"><span className="tc-group">{group.label}</span><span>{t.stories ? `${count(t.stories, 'story', 'stories')} this week` : 'Quiet this week'}</span></span>
+      </Link>
+    </li>
+  );
+}
+
+/** Two years, a bar for each month. Dark bars are the months it was in buzz. Two shapes, not 24: the page has a thousand of these. */
+export function Months({ levels }: { levels: string }) {
+  const bars = (loud: boolean) => [...levels].map((l, i) => (Number(l) >= LOUD) === loud ? `M${i * 4} 27v-${Math.max(1, Number(l) * 3)}h3v${Math.max(1, Number(l) * 3)}z` : '').join('');
+  return <svg className="months" viewBox={`0 0 ${levels.length * 4 - 1} 27`} preserveAspectRatio="none" aria-hidden="true"><path d={bars(false)} /><path className="is-loud" d={bars(true)} /></svg>;
+}
+
+/** A card on the whole shelf: its place in AI, and when it was in buzz. */
+export function PlaceCard({ topic: t, size }: { topic: Topic; size: Size }) {
+  const group = groupOf(t), when = whenBuzzing(t.months);
+  return (
+    <li className={`topic-card is-${size} f-${group.facet}`}>
+      <Link to={`/t/${t.id}`} className="group">
+        <span className="tc-top"><span className="tc-rank"><span className="sr-only">Number </span>{t.place}</span>{t.rank > 0 && t.rank <= 50 && <span className="move is-hot">{t.rank} today</span>}<Months levels={t.months} /></span>
+        <h3><span className="title-link">{t.name}</span></h3>
+        <span className="tc-blurb">{t.blurb}</span>
+        <span className="tc-when">{when.now && <span className="dot" aria-hidden="true" />}{when.text}</span>
+        <span className="tc-foot"><span className="tc-group">{group.label}</span><span>{count(t.total, 'story', 'stories')}{t.made > 2 && size !== 'small' ? `, ${count(t.made, 'project')}` : ''}</span></span>
       </Link>
     </li>
   );
