@@ -137,8 +137,9 @@ async function shelf() {
   await page.goto(`${BASE}/t/agent-browsers`); await page.locator('#products').waitFor()
   ok(await page.locator('.products li').count() > 8 && await page.locator('.projects li').count() > 5 && await page.locator('#releases li').count() > 2, 'a topic has its products, projects and releases')
 
-  await page.goto(`${BASE}/today`); await cards.first().waitFor()
-  ok(await cards.count() === 100 && (await cards.first().innerText()).includes(ranked[0].name), "today's shelf has a hundred cards, with the day's number one first")
+  await page.goto(`${BASE}/today`)
+  await page.waitForFunction((name) => document.querySelectorAll('.topic-card').length === 100 && document.querySelector('.topic-card').innerText.includes(name), ranked[0].name).catch(() => {})
+  ok(await cards.count() === 100 && (await cards.first().innerText()).includes(ranked[0].name), `today's shelf has a hundred cards, with the day's number one first (${await cards.count()}, ${(await cards.first().innerText()).slice(0, 60).replace(/\n/g, ' ')})`)
   await page.getByRole('radio', { name: 'All', exact: true }).click()
   await page.waitForFunction(() => document.querySelectorAll('.topic-card').length > 500)
   ok(await cards.count() === meta.ranked, 'and all of them when asked')
