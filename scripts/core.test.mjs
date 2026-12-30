@@ -86,7 +86,7 @@ describe('stories', () => {
   it('weighs votes', () => { expect(heatOf({ from: 'hn', points: 500 })).toBeGreaterThan(heatOf({ from: 'hn', points: 5 })); });
 });
 
-it('starts a day at six in India', () => { expect(dayIn(runTime('2026-12-30'), 'Asia/Kolkata')).toBe('2026-12-30'); expect(new Date(runTime('2026-12-30')).toISOString()).toBe('2026-12-30T00:30:00.000Z'); });
+it('starts a day at eight in India', () => { expect(dayIn(runTime('2026-12-30'), 'Asia/Kolkata')).toBe('2026-12-30'); expect(new Date(runTime('2026-12-30')).toISOString()).toBe('2026-12-30T02:30:00.000Z'); });
 it('obeys robots.txt', () => {
   const r = 'User-agent: *\nDisallow: /private\nAllow: /private/feed$\n';
   expect([robotsAllow(r, '/private/x'), robotsAllow(r, '/private/feed'), robotsAllow(r, '/a')]).toEqual([false, true, true]);

@@ -3,6 +3,16 @@ export interface Release { version: string; date: string; title: string; notes: 
 
 export const RELEASES: Release[] = [
   {
+    version: '0.3.0',
+    date: '2026-12-30',
+    title: 'Pickers that belong here',
+    notes: [
+      'The month list and the calendar now look like the rest of Top Shelf in every theme, and work with the keyboard.',
+      'The calendar jumps straight to any month since January 2025.',
+      'The shelf is counted at eight every morning in India.',
+    ],
+  },
+  {
     version: '0.2.0',
     date: '2026-12-30',
     title: 'Everything on one shelf',

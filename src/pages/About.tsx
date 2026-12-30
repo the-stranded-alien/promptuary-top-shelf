@@ -4,7 +4,7 @@ import { useTitle } from '../lib/title';
 import { Rss } from '../icons';
 
 const STEPS: [string, string][] = [
-  ['Collect', `Every morning a script asks ${meta.sources} sources what was posted: Hacker News, GitHub, Hugging Face, DEV, and the blogs and news sites of labs, engineers and reporters. The past, back to January 2025, came from Hacker News, Hugging Face and DEV.`],
+  ['Collect', `Every morning at eight in India a script asks ${meta.sources} sources what was posted: Hacker News, GitHub, Hugging Face, DEV, and the blogs and news sites of labs, engineers and reporters. The past, back to January 2025, came from Hacker News, Hugging Face and DEV.`],
   ['Sort', `It looks for ${meta.catalogue.toLocaleString('en-GB')} topics in the headlines, and in the descriptions of ${meta.projects.toLocaleString('en-GB')} GitHub projects, by the names people use for them. One story can belong to several.`],
 ];
 const OVERALL: [string, string][] = [

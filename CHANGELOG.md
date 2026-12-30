@@ -2,6 +2,11 @@
 
 Readers see the short version of this in Settings → Versions (`src/lib/releases.ts`). New days and topics are not a release.
 
+## 0.3.0 (2026-12-30)
+
+- Our own dropdown and date picker (`Select`, `DayPicker`, from `brand/templates/pickers`) in place of the browser's.
+- The daily run moved to 08:00 in India, with a second at 10:00 that works only when the first didn't.
+
 ## 0.2.0 (2026-12-30)
 
 - A new first page: all topics (now about 1,270) by how much they matter in AI, with the months each was in buzz. The view by day moved to `/today`.

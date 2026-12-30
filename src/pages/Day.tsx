@@ -2,6 +2,7 @@ import { useDeferredValue, useMemo } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { count, fmtDay, GROUPS, loadDay, loadToday, meta, searchTopics, topicsOn, useLoaded } from '../data/shelf';
 import type { Topic } from '../data/types';
+import DayPicker from '../components/DayPicker';
 import SearchBox from '../components/SearchBox';
 import ViewSwitch from '../components/ViewSwitch';
 import Segmented from '../components/Segmented';
@@ -72,7 +73,7 @@ export default function Day() {
             <ViewSwitch day />
             <div className="days" role="group" aria-label="Day">
               <button type="button" className="icon-btn" aria-label="The day before" disabled={day <= meta.from} onClick={() => go(beside(-1))}><ArrowLeft size={18} /></button>
-              <input type="date" aria-label="Choose a day" value={day} min={meta.from} max={meta.day} onChange={(e) => { const d = e.target.value; if (d >= meta.from && d <= meta.day) go(d); }} />
+              <DayPicker label="Choose a day" value={day} min={meta.from} max={meta.day} onChange={go} />
               <button type="button" className="icon-btn" aria-label="The day after" disabled={isToday} onClick={() => go(beside(1))}><ArrowRight size={18} /></button>
             </div>
           </div>

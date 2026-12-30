@@ -97,6 +97,8 @@ async function looks(width, height, theme, contrast) {
     else if (path !== '/about') await page.locator('.spine').first().waitFor().then(() => page.locator('.topic-card').nth(20).waitFor())
     if (path.includes('q=')) await page.locator('#f-stories').waitFor()
     await audit(path.replace(/\W+/g, '-').slice(1))
+    if (path.startsWith('/?q')) { await page.getByRole('combobox', { name: 'In buzz' }).click(); await audit('dropdown'); await page.keyboard.press('Escape') }
+    if (path.startsWith('/day')) { await page.getByRole('button', { name: /^Choose a day/ }).click(); await audit('calendar'); await page.getByRole('combobox', { name: 'Month' }).click(); await audit('calendar-month') }
   }
   await page.context().close()
 }
@@ -112,9 +114,20 @@ async function shelf() {
   ok(await all.inputValue() === 'browser', 'fast typing loses no letter')
   await page.locator('#f-stories').waitFor()
   ok(await page.locator('#f-products').count() === 1 && await page.locator('#f-projects').count() === 1 && await cards.count() > 5, 'one search finds topics, products, projects and stories')
-  await all.fill(''); await page.getByRole('combobox', { name: 'In buzz' }).selectOption('2025-01')
+  await all.fill(''); await page.getByRole('combobox', { name: 'In buzz' }).click()
+  await page.getByRole('option', { name: 'January 2025', exact: true }).click()
   await page.waitForFunction((n) => document.querySelectorAll('.topic-card').length === n, topics.filter((t) => Number(t.months[0]) >= 6).length)
   ok(true, 'a month shows what was in buzz then')
+  const box = page.getByRole('combobox', { name: 'In buzz' })
+  const active = () => page.evaluate(() => document.querySelector('.picker-option.is-active span')?.textContent)
+  await box.press('Enter'); await page.keyboard.press('Home'); await page.keyboard.press('ArrowDown'); await page.keyboard.press('ArrowDown')
+  const second = await active(); await page.keyboard.type('mar'); const typed = await active()
+  ok(/ 202\d$/.test(second) && typed.startsWith('March'), 'the dropdown follows the arrow keys and typing')
+  await page.keyboard.press('Escape')
+  ok(await page.getByRole('listbox').count() === 0 && await box.innerText() === 'January 2025', 'Escape closes it and changes nothing')
+  await box.press('Enter'); await page.keyboard.press('Home'); await page.keyboard.press('Enter')
+  await page.waitForFunction((n) => document.querySelectorAll('.topic-card').length === n, topics.length)
+  ok(await page.locator('select, input[type=date]').count() === 0, "and nothing is the browser's own")
   await page.goto(`${BASE}/?sort=climbing`); await page.waitForURL('**/today?sort=climbing')
   await page.goto(`${BASE}/t/agent-browsers`); await page.locator('#products').waitFor()
   ok(await page.locator('.products li').count() > 8 && await page.locator('.projects li').count() > 5 && await page.locator('#releases li').count() > 2, 'a topic has its products, projects and releases')
@@ -139,6 +152,12 @@ async function shelf() {
   const past = JSON.parse(readFileSync(`dist/data/days/${dayBefore}.json`, 'utf8'))
   await page.waitForFunction((name) => document.querySelector('.topic-card h3')?.textContent === name, topics.find((t) => t.id === past.topics[0][0]).name)
   ok(true, "another day shows that day's shelf")
+  await page.getByRole('button', { name: /^Choose a day/ }).click()
+  await page.getByRole('combobox', { name: 'Month' }).click(); await page.getByRole('option', { name: 'January 2025', exact: true }).click()
+  await page.getByRole('button', { name: /^Tuesday,? 28 January 2025$/ }).click(); await page.waitForURL('**/day/2025-01-28')
+  await page.getByRole('button', { name: /^Choose a day/ }).click()
+  await page.keyboard.press('ArrowRight'); await page.keyboard.press('PageDown'); await page.keyboard.press('PageUp'); await page.keyboard.press('ArrowDown'); await page.keyboard.press('Escape')
+  ok(/^Choose a day/.test(await focused(page)) && await page.getByRole('dialog').count() === 0, 'the calendar jumps to a month, opens a day, and Escape gives the focus back')
   await page.goto(`${BASE}/day/2020-01-01`); await h1(page, "There's no shelf for this day").waitFor()
   await page.goto(`${BASE}/today?sort=climbing`); await cards.first().waitFor()
   const top = topics.filter((t) => t.rank && t.rank <= 500).sort((a, b) => b.score - b.weekAgo - (a.score - a.weekAgo))[0]

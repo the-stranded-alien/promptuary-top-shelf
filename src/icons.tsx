@@ -24,6 +24,7 @@ import {
   Earth as ParkGlobe,
   Copy as ParkCopy,
   Check as ParkCheck,
+  Down as ParkDown,
   Attention as ParkWarning,
   FontSize as ParkFontSize,
   Star as ParkStar,
@@ -118,6 +119,7 @@ export const Linkedin = make(ParkLinkedin, 'Linkedin');
 export const Globe = make(ParkGlobe, 'Globe');
 export const Copy = make(ParkCopy, 'Copy');
 export const Check = make(ParkCheck, 'Check');
+export const ChevronDown = make(ParkDown, 'ChevronDown');
 export const Warning = make(ParkWarning, 'Warning');
 export const FontSize = make(ParkFontSize, 'FontSize');
 export const Star = make(ParkStar, 'Star');

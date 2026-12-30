@@ -2,6 +2,7 @@ import { useDeferredValue, useMemo } from 'react';
 import { Link, Navigate } from 'react-router-dom';
 import { count, find, first, fmtDay, GROUPS, groupOf, loadSearch, loadToday, LOUD, meta, monthLong, searchTopics, useLoaded } from '../data/shelf';
 import type { Topic } from '../data/types';
+import Select from '../components/Select';
 import Spines from '../components/Spines';
 import SearchBox from '../components/SearchBox';
 import ViewSwitch from '../components/ViewSwitch';
@@ -12,6 +13,8 @@ import { X } from '../icons';
 
 /** Boards of the shelf: the further down, the smaller the cards. */
 const BOARDS: { to: number; size: Size }[] = [{ to: 10, size: 'large' }, { to: 50, size: 'medium' }, { to: 100, size: 'medium' }, { to: 250, size: 'small' }, { to: 500, size: 'small' }, { to: 1000, size: 'small' }, { to: Infinity, size: 'small' }];
+
+const MONTHS = [{ value: '', label: 'Any time' }, ...[...meta.months].reverse().map((m) => ({ value: m, label: monthLong(m), group: m.slice(0, 4) }))];
 
 /** Everything there is, whatever the day: by how much it matters in AI. One search for topics, products, projects and stories. */
 export default function Home() {
@@ -52,7 +55,7 @@ export default function Home() {
         <div className="shell">
           <div className="controls-row">
             <SearchBox wide value={query} onChange={(v) => set('q', v)} label="Search everything" placeholder="Search every topic, product, project and story" />
-            <label className="pick"><span>In buzz</span><select value={month} onChange={(e) => set('month', e.target.value)}><option value="">any time</option>{[...meta.months].reverse().map((m) => <option key={m} value={m}>{monthLong(m)}</option>)}</select></label>
+            <Select label="In buzz" value={month} options={MONTHS} onChange={(m) => set('month', m)} />
           </div>
           <div className="groups scroll-x" role="group" aria-label="Kind of topic">
             <button type="button" className="group-chip" aria-pressed={!group} onClick={() => set('group', '')}>Everything</button>

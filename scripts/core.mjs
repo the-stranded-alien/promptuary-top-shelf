@@ -188,8 +188,8 @@ export const kindOf = ({ url, from }) => (/^https:\/\/(www\.)?arxiv\.org\//.test
 /** The day somewhere, as YYYY-MM-DD. */
 export const dayIn = (time, timeZone) => new Intl.DateTimeFormat('en-CA', { timeZone, year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(time));
 export const addDays = (day, n) => new Date(Date.parse(`${day}T12:00:00Z`) + n * DAY).toISOString().slice(0, 10);
-/** Six in the morning in India on that day: when the daily run starts. */
-export const runTime = (day) => Date.parse(`${day}T06:00:00+05:30`);
+/** Eight in the morning in India on that day: when the daily run starts. */
+export const runTime = (day) => Date.parse(`${day}T08:00:00+05:30`);
 
 /** Whether robots.txt lets a visitor with this name open a path. */
 export function robotsAllow(robots, path, agent = 'claude-user') {

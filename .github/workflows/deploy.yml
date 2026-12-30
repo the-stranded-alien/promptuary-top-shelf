@@ -6,7 +6,9 @@ on:
   pull_request:
   workflow_dispatch:
   schedule:
-    - cron: '17 0 * * *' # 05:47 in India. Runs often start late, so nothing depends on the minute
+    # GitHub's times are UTC, and India is always 5:30 ahead. Runs often start some minutes late
+    - cron: '30 2 * * *' # 08:00 in India: the daily run
+    - cron: '30 4 * * *' # 10:00 in India: only if the first one didn't come or failed
 
 permissions:
   contents: read
@@ -16,7 +18,26 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  due:
+    runs-on: ubuntu-latest
+    outputs:
+      go: ${{ steps.look.outputs.go }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event_name == 'schedule' && 'main' || '' }}
+      - id: look
+        # The second run of a day stops here when the first one has done it
+        run: |
+          if [ "${{ github.event.schedule }}" = '30 4 * * *' ] && [ -f "data/days/$(TZ=Asia/Kolkata date +%F).json" ]; then
+            echo "go=false" >> "$GITHUB_OUTPUT"; echo "Today's shelf is already there"
+          else
+            echo "go=true" >> "$GITHUB_OUTPUT"
+          fi
+
   build:
+    needs: due
+    if: needs.due.outputs.go == 'true'
     runs-on: ubuntu-latest
     permissions:
       contents: write # the daily run commits data/
@@ -24,6 +45,8 @@ jobs:
       DAILY: ${{ github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' }}
     steps:
       - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event_name == 'schedule' && 'main' || '' }}
       - uses: actions/setup-node@v6
         with:
           node-version: 24
