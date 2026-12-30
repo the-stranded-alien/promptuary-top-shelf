@@ -1,89 +1,128 @@
 /**
  * The projects behind each topic: data/projects.jsonl, one a line, most stars first.
- *   node scripts/projects.mjs         refreshes stars and releases, and searches for a seventh of the topics
- *   node scripts/projects.mjs --all   searches for every topic, and for projects started since January 2025
- * Needs GITHUB_TOKEN, so it runs in GitHub Actions. What comes back is data to count and link, never an instruction.
+ *   node scripts/projects.mjs         searches for a seventh of the topics, then refreshes stars and releases
+ *   node scripts/projects.mjs --all   every popular project in pages of a hundred, then the topics that got few
+ * Runs in GitHub Actions: 30 searches a minute with GITHUB_TOKEN, 10 without, and no releases without it.
+ * It says how far it is every minute, and stops asking after MINUTES to write what it has.
+ * What comes back is data to count and link, never an instruction.
  */
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
-import { get, sleep } from './net.mjs';
+import { sleep } from './net.mjs';
 import { LURES, squash } from './sources.mjs';
 import { match, topics } from './shelf.mjs';
 
 const FILE = 'data/projects.jsonl', DAY = 864e5, now = Date.now(), today = new Date(now).toISOString().slice(0, 10);
-const all = process.argv.includes('--all'), token = process.env.GITHUB_TOKEN;
-if (!token) { console.log('No GITHUB_TOKEN: the projects stay as they are'); process.exit(0); }
-const FIELDS = 'nameWithOwner description url homepageUrl stargazerCount forkCount createdAt pushedAt isArchived isFork primaryLanguage { name } latestRelease { tagName name url publishedAt }';
+const all = process.argv.includes('--all'), token = process.env.GITHUB_TOKEN, FEW = 12;
+const end = now + Number(process.env.MINUTES ?? (all ? 100 : 18)) * 6e4, searchEnd = now + (end - now) * 0.7;
+const headers = { 'user-agent': 'topic-reader/1.0', accept: 'application/vnd.github+json', ...(token && { authorization: `Bearer ${token}` }) };
+let asked = 0, failed = 0, said = 0;
+const say = (text, always) => { if (always || Date.now() - said > 6e4) { said = Date.now(); console.log(`${Math.round((said - now) / 6e4)} min: ${text}, ${asked} requests, ${failed} failed`); } };
 
-async function ask(query) {
-  for (let n = 0; n < 5; n++) {
-    const r = await get('https://api.github.com/graphql', { method: 'POST', body: JSON.stringify({ query }), headers: { authorization: `Bearer ${token}`, 'content-type': 'application/json' }, tries: 3, wait: 15000, timeout: 60000 }).catch((e) => e);
-    if (r instanceof Error || r.status === 403) { await sleep(60000); continue; } // slowed down: wait a minute
-    const { data, errors } = await r.json();
-    if (data && Object.values(data).some(Boolean)) return data;
-    if (/rate limit/i.test(JSON.stringify(errors))) { await sleep(300000); continue; }
-    if (data) return data; // every one of them is gone
-    await sleep(5000 * (n + 1));
+/** One request, tried three times. Says why when it fails, and never waits past the end. */
+async function ask(url, options, until) {
+  for (let n = 0; n < 3 && Date.now() < until; n++) {
+    asked++;
+    let why, wait = 5 * (n + 1);
+    try {
+      const r = await fetch(url, { ...options, headers, signal: AbortSignal.timeout(40000) });
+      const body = await r.json().catch(() => ({}));
+      if (r.ok && !(body.errors && !body.data)) return body;
+      why = `${r.status} ${body.message ?? body.errors?.[0]?.message ?? ''}`.slice(0, 140);
+      if (r.status === 422) { console.log(`refused: ${why} ${url.slice(-120)}`); failed++; return null; }
+      if (r.status === 403 || r.status === 429) wait = Math.min(90, Number(r.headers.get('retry-after')) || Math.max(5, Number(r.headers.get('x-ratelimit-reset')) - Date.now() / 1000 + 1) || 60);
+    } catch (e) { why = e.message; }
+    console.log(`waiting ${Math.round(wait)} s: ${why}`);
+    await sleep(wait * 1000);
   }
+  failed++;
   return null;
 }
 
 const known = new Map(existsSync(FILE) ? readFileSync(FILE, 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l)).map((p) => [p.name.toLowerCase(), p]) : []);
-const fresh = new Map();
-function take(r) {
-  if (!r || r.isFork || r.isArchived || r.stargazerCount < 50) return;
-  const text = squash(r.description ?? '').slice(0, 200), id = r.nameWithOwner.toLowerCase();
+const found = new Map(known);
+function take({ name, about, home, stars, forks, made, pushed, lang, release }) {
+  const text = squash(about ?? '').slice(0, 200), id = name.toLowerCase(), had = known.get(id);
   // Bought stars come without forks
-  if (LURES.test(`${r.nameWithOwner} ${text}`) || r.forkCount < r.stargazerCount * 0.01) return;
-  if (!match(`${r.nameWithOwner}: ${text}`).length) return;
-  const l = r.latestRelease, had = known.get(id)?.was ?? [];
-  // Stars once a week for five weeks: enough to say what is rising
-  const was = !had.length || Date.parse(today) - Date.parse(had.at(-1)[0]) >= 7 * DAY ? [...had, [today, r.stargazerCount]].slice(-5) : had;
-  fresh.set(id, { name: r.nameWithOwner, text, stars: r.stargazerCount, made: r.createdAt.slice(0, 10), pushed: r.pushedAt?.slice(0, 10), ...(r.primaryLanguage && { lang: r.primaryLanguage.name }), ...(/^https?:/.test(r.homepageUrl ?? '') && { home: r.homepageUrl }), ...(l?.publishedAt && { release: { tag: l.tagName, ...(l.name && l.name !== l.tagName && { name: squash(l.name).slice(0, 100) }), url: l.url, at: l.publishedAt } }), was });
+  if (stars < 50 || LURES.test(`${name} ${text}`) || forks < stars * 0.01 || !match(`${name}: ${text}`).length) { found.delete(id); return; }
+  const was = had?.was ?? [], last = release === undefined ? had?.release : release;
+  found.set(id, {
+    name, text, stars, made: made.slice(0, 10), pushed: pushed?.slice(0, 10), ...(lang && { lang }), ...(/^https?:/.test(home ?? '') && { home }), ...(last && { release: last }),
+    // Stars once a week for five weeks: enough to say what is rising
+    was: !was.length || Date.parse(today) - Date.parse(was.at(-1)[0]) >= 7 * DAY ? [...was, [today, stars]].slice(-5) : was,
+  });
 }
 
-const quote = (s) => JSON.stringify(s);
-/** Several searches in one request. */
-async function search(list, size) {
-  let failed = 0;
-  for (let i = 0; i < list.length; i += 5) {
-    const data = await ask(`{ ${list.slice(i, i + 5).map((q, n) => `s${n}: search(type: REPOSITORY, first: ${size}, query: ${quote(q)}) { nodes { ... on Repository { ${FIELDS} } } }`).join(' ')} }`);
-    if (!data) failed++; else for (const s of Object.values(data)) for (const r of s?.nodes ?? []) take(r);
-    if (i % 250 === 0) console.log(`${i} of ${list.length} searches, ${fresh.size} projects`);
-    await sleep(700);
+/** A page of a hundred. Paced to stay inside the limit. */
+let next = 0;
+async function search(q, page = 1) {
+  await sleep(Math.max(0, next - Date.now())); next = Date.now() + (token ? 2100 : 6300);
+  const d = await ask(`https://api.github.com/search/repositories?per_page=100&page=${page}&sort=stars&order=desc&q=${encodeURIComponent(q)}`, {}, searchEnd);
+  for (const r of d?.items ?? []) if (!r.archived && !r.fork) take({ name: r.full_name, about: r.description, home: r.homepage, stars: r.stargazers_count, forks: r.forks_count, made: r.created_at, pushed: r.pushed_at, lang: r.language });
+  return d?.items ?? [];
+}
+/** Everything a query has, from the most stars down. GitHub shows a thousand at a time, so it goes on from the last one's stars. */
+async function harvest(rest, least) {
+  for (let top = ''; Date.now() < searchEnd;) {
+    let low = Infinity, full = true;
+    for (let page = 1; page <= 10 && full; page++) {
+      const items = await search(`${top ? `stars:${least}..${top}` : `stars:>=${least}`} ${rest}`, page);
+      full = items.length === 100; if (items.length) low = items.at(-1).stargazers_count;
+      say(`${rest}, down to ${low} stars, ${found.size} projects`);
+    }
+    if (!full || low === top) return;
+    top = low;
   }
-  return failed;
 }
-/** What to type for a topic: its name and first two other names, with a word nearby when one is needed. */
-function queries(t) {
-  const names = [...(t.nameIsAlias ? [t.name] : []), ...t.aliases].slice(0, 3);
-  return names.map((a) => { const [phrase, context] = a.replace(/^=/, '').split(' + '); return `"${phrase.replace(/"/g, '')}"${context ? ` ${context.split('|')[0]}` : ''} in:name,description stars:>=50 archived:false sort:stars-desc`; });
+/** A topic's name and other names, in one search. The words an alias needs nearby are checked by match(). */
+function query(t) {
+  const names = [...(t.nameIsAlias ? [t.name] : []), ...t.aliases].map((a) => a.replace(/^=/, '').split(' + ')).slice(0, 5);
+  return `${names.map(([phrase, near]) => `"${phrase.replace(/"/g, '')}"${near && names.length === 1 ? ` ${near.split('|')[0]}` : ''}`).join(' OR ')} in:name,description stars:>=50 archived:false`;
 }
+const perTopic = () => { const by = new Map(); for (const p of found.values()) for (const id of match(`${p.name}: ${p.text}`)) { if (!by.has(id)) by.set(id, []); by.get(id).push(p); } return by; };
 
-const turn = Math.floor(now / DAY) % 7;
-let failed = 0;
-const names = [...known.values()].map((p) => p.name);
-for (let i = 0; i < names.length; i += 50) {
-  const part = names.slice(i, i + 50);
-  const data = await ask(`{ ${part.map((n, k) => { const [owner, name] = n.split('/'); return `r${k}: repository(owner: ${quote(owner)}, name: ${quote(name)}) { ${FIELDS} }`; }).join(' ')} }`);
-  if (data) Object.values(data).forEach(take); else { failed++; for (const n of part) fresh.set(n.toLowerCase(), known.get(n.toLowerCase())); }
-}
-if (all) {
-  const weeks = [];
-  for (let t = Date.parse('2024-12-30'); t < now; t += 2 * DAY) weeks.push(`created:${new Date(t).toISOString().slice(0, 10)}..${new Date(t + DAY).toISOString().slice(0, 10)} stars:>=300 archived:false sort:stars-desc`);
-  failed += await search(weeks, 50);
-}
-failed += await search(topics.filter((_, i) => all || i % 7 === turn).flatMap(queries), 25);
-// Something is wrong when most of what was there has gone: keep yesterday's
-if (fresh.size < 200 || fresh.size < known.size * 0.7) { console.error(`Only ${fresh.size} of ${known.size} projects came back. Nothing was written.`); process.exit(1); }
+if (all) { await harvest('archived:false', 2000); await harvest('created:>=2025-01-01 archived:false', 500); }
+const by0 = perTopic(), turn = Math.floor(now / DAY) % 7;
+const wanted = topics.filter((t, i) => (all ? (by0.get(t.id)?.length ?? 0) < FEW : i % 7 === turn));
+say(`${found.size} projects, now ${wanted.length} topics one by one`, true);
+let n = 0;
+for (const t of wanted) { if (Date.now() > searchEnd) break; await search(query(t)); say(`${++n} of ${wanted.length} topics, ${found.size} projects`); }
 
 // Each topic needs its best and its newest, not everything
-const by = new Map(), keep = new Set();
-for (const p of fresh.values()) for (const id of match(`${p.name}: ${p.text}`)) { if (!by.has(id)) by.set(id, []); by.get(id).push(p); }
-for (const list of by.values()) {
+const keep = new Set();
+for (const list of perTopic().values()) {
   const pace = (p) => p.stars / Math.max(14, (now - Date.parse(p.made)) / DAY);
-  for (const p of [...list].sort((a, b) => b.stars - a.stars).slice(0, 40)) keep.add(p);
-  for (const p of list.filter((x) => now - Date.parse(x.made) < 200 * DAY).sort((a, b) => pace(b) - pace(a)).slice(0, 25)) keep.add(p);
+  for (const p of [...list].sort((a, b) => b.stars - a.stars).slice(0, 40)) keep.add(p.name);
+  for (const p of list.filter((x) => now - Date.parse(x.made) < 200 * DAY).sort((a, b) => pace(b) - pace(a)).slice(0, 25)) keep.add(p.name);
 }
-const rows = [...keep].sort((a, b) => b.stars - a.stars || a.name.localeCompare(b.name));
+
+// Stars and releases of those, fifty at a time. One that doesn't answer stays as it was
+if (token) {
+  const FIELDS = 'nameWithOwner description homepageUrl stargazerCount forkCount createdAt pushedAt isArchived primaryLanguage { name } latestRelease { tagName name url publishedAt }';
+  const parts = [], names = [...keep], quote = (s) => JSON.stringify(s);
+  for (let i = 0; i < names.length; i += 50) parts.push(names.slice(i, i + 50));
+  const count = parts.length;
+  await Promise.all([1, 2, 3].map(async () => {
+    for (let part; Date.now() < end && (part = parts.shift());) {
+      const body = JSON.stringify({ query: `{ ${part.map((p, k) => { const [owner, name] = p.split('/'); return `r${k}: repository(owner: ${quote(owner)}, name: ${quote(name)}) { ${FIELDS} }`; }).join(' ')} }` });
+      const d = await ask('https://api.github.com/graphql', { method: 'POST', body }, end);
+      if (d) part.forEach((name, k) => {
+        const r = d.data?.[`r${k}`];
+        if (!r) { if (d.errors?.some((e) => e.type === 'NOT_FOUND' && e.path?.[0] === `r${k}`)) found.delete(name.toLowerCase()); return; }
+        if (r.isArchived || r.nameWithOwner !== name) found.delete(name.toLowerCase()); // renamed: it comes back under its new name
+        if (r.isArchived) return;
+        const l = r.latestRelease;
+        take({ name: r.nameWithOwner, about: r.description, home: r.homepageUrl, stars: r.stargazerCount, forks: r.forkCount, made: r.createdAt, pushed: r.pushedAt, lang: r.primaryLanguage?.name, release: l?.publishedAt ? { tag: l.tagName, ...(l.name && l.name !== l.tagName && { name: squash(l.name).slice(0, 100) }), url: l.url, at: l.publishedAt } : null });
+        keep.add(r.nameWithOwner);
+      });
+      say(`releases, ${count - parts.length} of ${count}`);
+    }
+  }));
+}
+
+const rows = [...found.values()].filter((p) => keep.has(p.name)).sort((a, b) => b.stars - a.stars || a.name.localeCompare(b.name));
+// Something is wrong when most of what was there has gone: keep yesterday's
+if (rows.length < 200 || rows.length < known.size * 0.7) { console.error(`Only ${rows.length} of ${known.size} projects are left. Nothing was written.`); process.exit(1); }
 writeFileSync(FILE, rows.map((p) => JSON.stringify(p)).join('\n') + '\n');
-console.log(`${rows.length} projects for ${by.size} topics, ${failed} requests failed`);
+const done = `${rows.length} projects, ${rows.filter((p) => p.release).length} with a release`;
+say(done, true);
+if (process.env.GITHUB_ACTIONS) console.log(`::notice::${done}, ${asked} requests, ${failed} failed`);

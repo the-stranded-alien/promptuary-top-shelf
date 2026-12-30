@@ -2,6 +2,9 @@ name: Collect every project once
 on:
   push:
     branches: [backfill]
+concurrency:
+  group: backfill
+  cancel-in-progress: true
 permissions:
   contents: write
 jobs:
