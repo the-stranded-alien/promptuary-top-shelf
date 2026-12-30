@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en" data-facet="amber">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="description" content="What AI and the technology around it is talking about today: up to a thousand topics in order of buzz, each with its latest stories." />
+    <!--head-meta-->
+    <link rel="alternate" type="application/rss+xml" title="Promptuary Top Shelf" href="/rss.xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="application-name" content="Top Shelf" />
+    <meta name="apple-mobile-web-app-title" content="Top Shelf" />
+    <meta name="theme-color" content="#F4F3FA" />
+    <title>Top Shelf</title>
+    <script>
+      // Apply saved theme and accessibility settings before first paint (no flash).
+      // Keep in sync with src/settings.ts.
+      (function () {
+        var root = document.documentElement, s = {}
+        try { s = JSON.parse(localStorage.getItem('promptuary-top-shelf:settings') || '{}') || {} } catch (e) {}
+        var theme = s.theme || 'system'
+        if (theme === 'system') theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+        var tri = function (v, q) { return v === 'on' || (v !== 'off' && matchMedia(q).matches) }
+        root.dataset.theme = theme
+        if (theme === 'dark') root.classList.add('dark')
+        root.style.colorScheme = theme === 'dark' ? 'dark' : 'light'
+        if (tri(s.highContrast, '(prefers-contrast: more)')) root.classList.add('high-contrast')
+        if (tri(s.reduceMotion, '(prefers-reduced-motion: reduce)')) root.classList.add('reduce-motion')
+        if (tri(s.reduceTransparency, '(prefers-reduced-transparency: reduce)')) root.classList.add('reduce-transparency')
+      })()
+      // GitHub Pages SPA redirect handler
+      var redirect = sessionStorage.getItem('redirect')
+      if (redirect) {
+        sessionStorage.removeItem('redirect')
+        window.history.replaceState(null, '', redirect)
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <!--plain-->
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

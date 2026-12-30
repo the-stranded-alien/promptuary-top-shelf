@@ -1,0 +1,107 @@
+Reinforcement learning | =RL; deep reinforcement learning; =RLHF; =GRPO; =RLVR; rl environment; reward model | Teaching a model by rewarding good results.
+On-policy distillation | on policy distillation; policy self distillation; =OPD; on policy self distillation; multi teacher | A student model learning from a teacher as it writes.
+Distillation | distilled; knowledge distillation; model distillation; self distillation; distillation attack | Making a small model copy a large one.
+Post-training | post training; instruction tuning; =SFT; preference optimization; =DPO | What turns a raw model into a helpful one.
+Pretraining | pre training; pretrain; training run | The long, expensive first stage of training.
+Mid-training | mid training; continued pretraining; domain adaptation | Extra training between raw text and good manners.
+Fine-tuning | fine tuning; fine tune; finetune; finetuning; fine tuned | Teaching an existing model your own task.
+LoRA | =LoRA; =QLoRA; low rank adaptation; low rank adapter | Fine-tuning by changing only a small add-on.
+Quantization | quantisation; quantized; =GSQ; 4 bit; 1 bit; 2 bit; ternary; =NVFP4; bitnet; =FP8 | Shrinking a model by storing its numbers with less detail.
+GGUF | | The file format for running models at home.
+Speculative decoding | speculative; draft model; multi token prediction; =MTP; dflash; speculators | Guessing several words ahead to go faster.
+KV cache | kv caching; kv compression; prefix cache; prompt caching; prompt cache | Remembering earlier work so a model needn't redo it.
+LLM inference | inference engine; llm serving; inference server; inference optimization; fast inference; ai inference | Running models quickly and cheaply.
+Sparse attention | linear transformer; attention mechanism; efficient attention; flash attention; hybrid linear; attention + transformer|sparse|llm|residual | Making a model look only where it matters.
+Transformers | transformer + attention|model|architecture|vision|ai|neural|layer | The design under nearly every modern model.
+Long context | long context; million token; 1m context; infinite context | Models that read whole books or codebases.
+RAG | =RAG; retrieval augmented; graphrag; agentic rag | Looking things up before answering.
+Knowledge graphs | knowledge graph; ontology + ai|data|llm|knowledge; graph database | Facts stored as connections.
+Reranking | reranker; late interaction; colbert; hybrid search | Sorting search results by meaning.
+Synthetic data | synthetic dataset; data generation + llm|model|training; generated data | Training on data that a model made.
+Training data | dataset; data curation; common crawl; data quality + ai|llm|training; web scale data | What models learn from, and where it comes from.
+Continual learning | continual; lifelong learning; catastrophic forgetting; test time training; learning at test time | Models that keep learning after release.
+In-context learning | in context learning; few shot | Learning a task from examples in the prompt.
+Test-time compute | test time; best of n; inference time scaling; test time scaling | Spending more thinking on harder questions.
+Latent reasoning | latent reasoning; latent thinking; latent chain; latent + reasoning|thought|planning | Thinking in numbers instead of words.
+Scaling laws | scaling law; bitter lesson; scaling hypothesis | How models improve with size, and when that stops.
+Interpretability | mechanistic interpretability; interpretable; sparse autoencoder; circuit tracing; activation steering; steering vector; model internals; introspection + llm|model|ai | Looking inside a model to see how it works.
+Weight space programming | weight space; model weights as code | Editing what a model does by writing to its weights.
+Model merging | merge models; model merge; weight averaging; task arithmetic | Mixing two models into one.
+Model collapse | trained on ai output; data contamination | What happens when AI learns from AI.
+AI alignment | misalignment; misaligned; reward hacking; scheming + ai|model|agent; deceptive ai; alignment + ai|llm|safety|scheming|risk | Making sure a model wants what we want.
+Hallucinations | hallucination; hallucinate; hallucinated; made up citations; factuality; confabulation | When a model states something untrue.
+Sycophancy | sycophantic; ai flattery | Models that agree too much.
+Structured output | structured generation; json schema + llm|ai|model; constrained decoding; json mode; grammar constrained | Getting answers a program can read.
+LLM as a judge | llm judge; ai judge; llm evaluator; judge model; judge + llm|agent | Letting a model mark another model's work.
+Evals | llm eval; ai eval; eval + llm|ai|agent|model; evaluation harness; llm evaluation | Your own tests for a model, on your own task.
+Diffusion models | diffusion model; diffusion transformer; =DiT; latent diffusion; diffusion policy | Making pictures and more by removing noise.
+Flow matching | rectified flow; flow map; consistency model; few step diffusion; one step diffusion; mean flow | A quicker way to train image and video makers.
+Autoregressive video | autoregressive diffusion; streaming video; causal video; self forcing; autoregressive + video|image|diffusion | Making video as you watch it.
+Visual tokenizers | tokenizer; tokenization; byte level model; tokenizer free; representation autoencoder; =VAE | Cutting text and pictures into pieces a model can read.
+Neural network basics | neural network; neural net; backpropagation; deep learning; from scratch + llm|gpt|neural|transformer | How the maths works, step by step.
+Machine learning | =ML + model|engineer|system|research|pipeline|learning; machine learning; mlops | The wider field of learning from data.
+PyTorch | torch.compile; pytorch 2; torchtitan | The library most AI research uses.
+JAX | =JAX; flax nnx | Google's library for fast numerical work.
+TensorFlow | keras | An older, still common machine learning library.
+Hugging Face Transformers | transformers library; transformers v5; hf transformers; trl; =TRL; peft | The library that loads almost any open model.
+Unsloth | | Fine-tuning and quantised models for small machines.
+MLX | =MLX; mlx lm; mlx vlm | Apple's library for running models on a Mac.
+Optimizers | muon + optimizer|training|adam; adamw; shampoo; optimizer + training|muon|adam|llm | The rule that decides how a model learns.
+Distributed training | distributed training; decentralized training; training cluster; pipeline parallel; =FSDP; multi datacenter training | Training one model across many machines.
+RL environments | rl environment; environment for agents; gymnasium; training environment | Practice worlds where agents learn.
+World simulation | simulator + agent|robot|driving|world|ai; physics simulation; digital twin; sim to real; sim2real | Practising in a copy of the real world.
+Nanochat and tiny GPTs | nanochat; nanogpt; microgpt; tiny gpt; train your own llm; build an llm; llm from scratch | Training a small language model by yourself.
+AI research papers | ai paper; arxiv; neurips; iclr; icml; peer review + ai|llm; ai research | How AI research is written, reviewed and flooded.
+AI for mathematics | ai mathematician; math + ai|llm|gpt|claude|lean|proof; mathematics + ai|llm|lean|claude; imo gold; erdos problem; erdős | Models that solve and prove.
+Automated theorem proving | theorem prover; theorem proving; autoformalization; formal proof; proof assistant | Proofs that a computer can check.
+Neurosymbolic AI | neuro symbolic; neurosymbolic; symbolic ai; symbolic reasoning | Mixing neural networks with logic.
+Evolutionary search | alphaevolve; evolutionary + llm|ai|search|algorithm|code; genetic algorithm; openevolve | Improving code or ideas by keeping the best of many.
+Recommendation systems | recommender; recommendation system; recommendation algorithm; generative recommendation | How apps choose what you see next.
+Graph neural networks | graph neural; =GNN; graph learning; graph transformer | Learning from networks of things.
+Federated learning | federated; privacy preserving machine learning; private training | Learning from data that never leaves its owner.
+Document understanding | document ai; pdf parsing; document parsing; pdf extraction; pdf to markdown; docling; markitdown | Reading PDFs and scans properly.
+OCR | =OCR; handwriting recognition; optical character | Reading text in a picture.
+Computer vision | object detection; image segmentation; segment anything; =SAM3; yolo; image recognition; depth estimation; visual recognition | Teaching computers to see.
+Video understanding | video understanding; video llm; video qa; long video; video question answering | Models that watch and explain a video.
+Spatial intelligence | spatial reasoning; spatial intelligence; world labs; 3d understanding; spatial understanding | Understanding where things are.
+Visual reasoning | visual reasoning; chart understanding; visual agent; thinking with images; visual grounding | Working things out from a picture.
+Personalization | personalisation; personalized ai; user modeling; personalized llm | Models that adapt to one person.
+Role-play and characters | role play + llm|ai|model; roleplay; character ai; persona + llm|ai|model; sillytavern | Models that stay in character.
+Machine translation | ai translation; llm translation; translation model; translate + ai|llm|model|language | Moving text between languages.
+Low-resource languages | low resource language; indic; african language; multilingual llm; multilingual model; endangered language | AI for languages with little data.
+AI-written text | ai writing; ai generated text; ai written; written by ai; ai text; writes like ai | How to spot it, and whether that matters.
+Pangram and AI detection | pangram; ai detector; ai detection; ai text detection; gptzero | Tools that say whether AI wrote something.
+Watermarking | watermark; synthid; c2pa; content credentials; content provenance | Marking what a machine made.
+Compute efficiency | energy efficient ai; efficient training; efficient inference; green ai; perf per watt; tokens per watt | Doing more AI with less power.
+Embodied reasoning | embodied reasoning; vision language navigation; embodied navigation; navigation + robot|agent|vision|language | Finding the way with eyes and words.
+Counterfactual reasoning | counterfactual; causal reasoning; causal inference; causality | What would have happened if.
+Muon | =Muon | A newer training rule that beats Adam on many models.
+Normalisation and residuals | residual connection; hyper connection; layer norm; normalization + layer|training|model|transformer; residual stream | The small parts that keep big networks stable.
+Prefill and decode splitting | prefill; disaggregated inference; disaggregated; decode + prefill|gpu|inference | Using different machines for reading and writing.
+Token compression | token compression; token pruning; visual token; token reduction; token merging | Giving a model less to read.
+Multi-turn conversations | multi turn; conversational ai; dialogue + model|llm|agent|system; long conversation | Models that keep the thread.
+Curriculum learning | curriculum learning; curriculum + learning|training|rl; self play; asymmetric self play | Starting easy, then getting harder.
+Preference learning | preference learning; human preference; human feedback; pairwise preference; reward + human|preference|model | Learning what people like.
+Verifiers | verifier + llm|reward|model|agent|ai|training; process reward; self verification; self correction; critic model | Models that check the work.
+Uncertainty | uncertainty + llm|model|quantification|estimation|ai; calibration + model|llm|confidence; calibrated; confidence + llm|model|ai | Does a model know when it's guessing?
+LLM reasoning failures | llms can t; llms still; llm reasoning; models fail; can llms; do llms | What language models still get wrong.
+Adversarial robustness | adversarial; robustness + model|vision|ai|llm; adversarial example | Fooling a model, and stopping that.
+Unlearning | unlearning; machine unlearning; forget + model|llm|training | Making a model forget.
+Privacy in training | differential privacy; differentially private; membership inference; private data + training|model|llm | Learning without leaking.
+Sparse models | sparsity; pruning + model|network|llm|token; model compression; sparse model | Taking away the parts that don't matter.
+Low-precision training | fp8; fp4; bf16; low precision; mixed precision; int8; int4 | Fewer bits, faster sums.
+GPU kernels | gpu kernel; kernel + cuda|gpu|metal|trainium; triton + kernel|gpu; gpu programming; gpu compiler | The hand-tuned code at the bottom of AI.
+Embeddings | text embeddings; embeddings; embedding space; matryoshka | Meaning, as a list of numbers.
+Semantic search | semantic search; dense retrieval; bm25; information retrieval; retrieval + dense|model|embedding|search | Finding things by what they mean.
+Medical imaging models | medical image; medical vision; ultrasound; mri; ct scan; pathology + ai|model|foundation | Models that read scans.
+Remote sensing models | remote sensing; aerial + image|images|view|views; satellite imagery + model|ai | Models that read the ground from above.
+Multi-view models | multi view; multiview; camera pose; camera control; camera + trajectory|pose|control | Seeing one place from many sides.
+4D scenes | 4d reconstruction; 4d + scene|generation|gaussian|reconstruction|world; dynamic scene | Places that move over time.
+Pixel-space generation | pixel space; pixel diffusion; latent free; without vae | Making pictures without the usual shortcut.
+Visual autoregression | visual autoregressive; autoregressive image; next scale; unified multimodal; unified model + generation|understanding | One model that reads and draws.
+Open-vocabulary vision | open vocabulary; zero shot + segmentation|detection|vision; referring segmentation; visual grounding | Finding whatever you name.
+Gesture and pose | hand pose; pose estimation; human pose; human motion; human mesh; body motion | Reading how people move.
+GUI grounding | gui grounding; screen understanding; ui understanding; gui + agent|agents|model|grounding | Finding the right button on a screen.
+Benchmarks for coding agents | swe bench pro; coding benchmark; benchmarking coding; terminal bench; benchmark + coding|code|repository | Tests that look more like real work.
+Game-playing AI | plays + ai|llm|claude|gpt|gemini|astra|model; game playing; chess + ai|llm|engine|stockfish; stockfish; alphago; pokemon + ai|claude|gemini|gpt | Machines that play.
+Minecraft agents | minecraft + ai|agent|agents|llm|model|bots; voyager + minecraft | Agents loose in a world of blocks.

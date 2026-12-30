@@ -1,0 +1,46 @@
+/* ==========================================================================
+   Promptuary Top Shelf: Sepia on top of the brand's Light and Dark, and the
+   shape of cards, buttons and the header.
+   <html data-theme="light | dark | sepia">, with .dark and .high-contrast
+   ========================================================================== */
+
+/* ---------- Light family ---------- */
+[data-theme="sepia"] {
+  --bg-app: #F3ECDC; --surface: #FBF7EE; --surface-2: #F6EFE0; --surface-3: #ECE2CB;
+  --bg-header: rgba(251, 247, 238, .82);
+  --border: #DDD0B4; --border-light: #E8DEC8; --border-strong: #BCA987;
+  --text-1: #2B1E0E; --text-2: #47361F; --text-3: #5E4A33; --text-4: #66523B;
+  --accent-ink: #7A4A00;
+  --code-bg: #F1E9D6; --code-border: #DDD0B4; --code-fg: #2B1E0E;
+  --ip-stroke: #2B1E0E; --ip-mc-stroke: #2B1E0E;
+  --shadow-sm: 0 1px 2px rgba(60, 40, 10, .07), 0 0 0 1px rgba(60, 40, 10, .03);
+  --shadow-md: 0 8px 22px -8px rgba(60, 40, 10, .16), 0 2px 4px rgba(60, 40, 10, .05);
+  --shadow-lg: 0 18px 44px -12px rgba(60, 40, 10, .22);
+}
+[data-theme="sepia"] .f-amber { --c-ink: #7A4A00; }
+
+/* ==========================================================================
+   Shape and depth
+   ========================================================================== */
+:root {
+  --card-bg: var(--surface);
+  --card-line: var(--border);
+  --card-bw: 1px;
+  --card-radius: 14px;
+  --card-shadow: var(--shadow-sm);
+  --card-shadow-hover: var(--shadow-lg);
+  --card-blur: none;
+  --lift: translateY(-2px);
+  --btn-radius: var(--radius-pill);
+  --chip-radius: var(--radius-pill);
+  --nav-bg: var(--bg-header);
+  --nav-blur: saturate(1.6) blur(16px);
+  --nav-line: var(--border);
+  --nav-bw: 1px;
+  --label-font: var(--font-sans);
+  --label-tracking: var(--tracking-caps);
+  --h-weight: 800;
+  
+  --panel-bg: var(--surface);
+}
+

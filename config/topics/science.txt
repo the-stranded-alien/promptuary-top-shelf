@@ -1,0 +1,63 @@
+Humanoid robots | humanoid; humanoid robot; tesla optimus; optimus + tesla|robot; figure 03; figure ai; unitree; 1x neo; boston dynamics; atlas + robot|humanoid|boston; agility robotics | Robots with our shape.
+Robotics | robotic; robot + learning|arm|policy|control|home|ai|dog|hand; robotics | Machines that move by themselves.
+Physical AI | physical ai; physical intelligence; embodied ai; embodied intelligence; embodied agent; embodied + agent|ai|model|intelligence|robot | AI that touches the world.
+Robot manipulation | robot manipulation; dexterous; dexterous hand; bimanual; grasping; robot hand; manipulation + robot|policy|dexterous|mobile | Teaching hands.
+Robot foundation models | robot foundation model; robot policy; generalist robot; gr00t; openvla; robot learning; lerobot; robot use agent; gemini robotics | One brain for many robots.
+Robot data collection | teleoperation; egocentric; robot data; human demonstration; robot dataset; imitation learning; ego video | How robots get their practice.
+Humanoid control | whole body control; humanoid locomotion; legged locomotion; quadruped; locomotion; loco manipulation | Walking, and not falling over.
+Robot simulators | isaac sim; isaac lab; mujoco; genesis + physics|simulator; newton physics; robot simulation | Practice worlds for robots.
+Home robots | home robot; household robot; robot vacuum; roomba; irobot; roborock; robot + home|kitchen|laundry|lawn; robot lawn | Robots for chores.
+Warehouse robots | warehouse robot; factory robot; industrial robot; amazon robot; manufacturing + ai|robot|automation; cobot | Robots at work.
+!ROS | =ROS + robot|robots|2|node; =ROS2; robot operating system | The common software for robots.
+Self-driving cars | self driving; autonomous vehicle; autonomous driving; driverless; robotaxi; end to end driving; =FSD | Cars without drivers.
+Waymo | waymo + car|robotaxi|city|crash | Google's sister company and its robotaxis.
+Tesla | tesla + fsd|robotaxi|cybercab|musk|car|autopilot|sales; cybertruck; cybercab; autopilot + tesla|crash | Cars, robotaxis and promises.
+Electric cars | electric vehicle; =EV + charging|battery|sales|market; byd; rivian; ev charger; electric car | Cars with batteries.
+Autonomous trucks | autonomous truck; self driving truck; aurora innovation; driverless truck; electric truck; tesla semi | Freight without a driver.
+Protein design | protein design; alphafold; protein folding; protein language model; protein structure; esm3; isomorphic labs; de novo protein; protein model | Designing the parts of life.
+AI drug discovery | drug discovery; ai drug; drug design; molecule generation; clinical trial + ai|drug; ai designed drug | Finding medicines faster.
+Biology models | genome + model|ai|sequencing|language; evo 2; alphagenome; dna model; biological foundation; single cell; virtual cell; bioinformatics | Models that read DNA and cells.
+Gene editing | crispr; gene therapy; gene editing; base editing; prime editing; mrna | Rewriting genes.
+Brain-computer interfaces | brain computer interface; neuralink; =BCI; brain implant; neural interface; synchron; brain decoding; brain machine; eeg | Computers that listen to the brain.
+Brain research | connectome; neuroscience; neuroscientist; brain + neuron|scan|map|cortex|study; mouse brain; fruit fly brain; brain emulation | How the brain works.
+AI for science | ai for science; scientific discovery; ai scientist; ai co scientist; science + ai|agent|llm; ai discovery; mistral discovery | Machines that help find things out.
+Materials discovery | materials science; new material; superconductor; metal organic; materials + discovery|ai|design; room temperature superconductor; battery material | Finding new stuff to build with.
+Self-driving labs | autonomous lab; self driving lab; lab automation; periodic labs; cloud lab; robot scientist; wet lab | Laboratories that run experiments alone.
+Weather models | weather forecasting; weather model; weathernext; graphcast; ai weather; climate model; hurricane + model|forecast|ai; aurora + weather|microsoft | Forecasts from a neural network.
+Earth observation | earth observation; satellite image; remote sensing; alphaearth; satellite data; sentinel + satellite|2|copernicus; geospatial foundation | Watching the Earth from above.
+The Riemann hypothesis claim | riemann hypothesis; riemann; generalized riemann | A claimed proof, checked by computer and argued over.
+Alpöge and Claude's proofs | alpöge; alpoge; alpöge + claude|anthropic|proof|lean | A mathematician's claimed proofs made with Claude.
+Navier–Stokes | navier stokes; fluid dynamics; turbulence; computational fluid | How water and air move, and a million-dollar question.
+!Mathematics | mathematician; number theory; conjecture; prime number; mathematics; combinatorics; langlands; fermat | New results, and beautiful old ones.
+P versus NP | p vs np; p versus np; np hard; np complete; complexity theory; computational complexity; =P=NP; =NP + problem|hard|complete|proof | What computers can't do quickly.
+Algorithms | algorithm + sorting|graph|search|new|faster|matrix; matrix multiplication; shortest path; sorting algorithm; data structure; sorting + fast|algorithm | Cleverer ways to do the same thing.
+SpaceX | falcon 9; =SpaceX; starship + spacex|launch|flight|booster | The rocket company, and the AI firm inside it.
+Starship | starship flight; starship launch; super heavy; starbase | The largest rocket ever flown.
+Starlink | satellite internet; starshield; direct to cell; amazon leo; project kuiper; low earth orbit | Internet from the sky.
+NASA | nasa + mission|budget|moon|mars|voyager|artemis; =JPL; nasa science | America's space agency.
+Satellites and orbits | satellite + launch|orbit|debris|constellation|collision; space debris; kessler; cubesat; rocket lab; esa + satellite|mission|space | A crowded sky.
+Space telescopes | space telescope; hubble; roman space telescope; vera rubin observatory; rubin observatory; telescope + space|webb|giant|array | Our eyes on the sky.
+Aviation software | air traffic control; =FAA; ground stop; avionics; flight tracking | Computers that keep planes apart.
+Supersonic and electric flight | supersonic; evtol; boom supersonic; electric aircraft; joby; flying car; air taxi | New ways to fly.
+Health data | medical record; =EHR; health record; apple health; health data; medical imaging; radiology; fhir; patient data | Computers in medicine.
+Fake science | paper mill; retraction; retracted; reproducibility; research fraud; fake paper; citation + fake|ai|hallucinated; scientific fraud | Papers that shouldn't be believed.
+Biosecurity | biosecurity; bioweapon; biological weapon; pathogen + ai|synthetic|engineered; mirror life; bio risk; biorisk | Keeping dangerous biology contained.
+Langlands and BSD proofs | langlands; birch and swinnerton; bsd conjecture; =BSD + conjecture|proof | More famous problems with claimed machine-made proofs.
+Proofs under review | proof + ai|claude|openai|anthropic|gpt|astra|lean|verified|claimed; leanslop | When is a proof really checked?
+Fourier and signals | fourier; signal processing; =FFT; wavelet | Breaking a wave into pieces.
+Gödel and logic | gödel; godel; busy beaver; zfc; incompleteness; halting problem; turing machine | The limits of proof and computing.
+Probability and statistics | bayesian; bayes; monte carlo; markov chain; probability + theory|puzzle|distribution | Thinking about chance.
+Neuromorphic and brain cells | brain cell; organoid; biological computer; neurons on; cortical labs | Computers grown from cells.
+Robotaxis | robotaxi; zoox; pony.ai; baidu apollo; wayve; driverless taxi | Taxis with nobody at the wheel.
+Delivery robots | delivery robot; delivery drone; starship technologies; zipline; sidewalk robot | Parcels without people.
+Robot soldiers | robot soldier; military robot; unmanned ground; robot army | Machines sent to the front.
+Uber, DoorDash and gig apps | uber; doordash; lyft; gig worker; instacart; deliveroo | Work handed out by an algorithm.
+Trains and transport | high speed rail; train + tracking|departure|signalling|software|autonomous; gtfs; public transport; transit app | Getting around, with data.
+Bicycles and small machines | e bike; ebike; bicycle + electric|smart|power|computer; scooter + electric|share; cargo bike | Small wheels, big batteries.
+Smart farming | farm + robot|ai|data|solar|tech; tractor + autonomous|repair; precision agriculture | Fields with software.
+Underwater technology | submarine + robot|drone|ai|cable; underwater drone; ocean + robot|ai|data|mapping | Machines below the waves.
+Archaeology with AI | archaeology + ai|scan|lidar; ancient + ai|dna|scroll|text; vesuvius challenge; shipwreck; decipher | Reading what was lost.
+Animals and AI | animal + ai|language|communication; whale + ai|language; dolphin + ai; bird + ai|app|sound | Listening to other species.
+Blue Origin | blue origin; new glenn; blue moon | Jeff Bezos's rocket company.
+NASA's Moon programme | artemis; lunar + base|lander|surface|rover; moon + base|landing|nasa|lander | Going back, slowly.
+Voyager | voyager 1; voyager 2 | The farthest thing we've made, now about a light day away.

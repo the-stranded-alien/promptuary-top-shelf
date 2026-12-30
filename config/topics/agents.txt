@@ -1,0 +1,120 @@
+AI agents | agentic ai; autonomous agent; llm agent; agentic system | Software that uses a model to plan and take steps by itself.
+Agent harnesses | harness + agent|ai|llm|model|coding|codex|claude|deepseek; agentic harness; harness engineering | The code around a model that gives it tools, memory and rules.
+DeepSeek Harness | =DSH | DeepSeek's own agent harness, and the plugins people build for it.
+Agent swarms | swarm of agents; swarm + agent|ai|llm; parallel agents | Many agents working on one job at the same time.
+Multi-agent systems | multi agent; multiagent | Several agents that share, split or argue over a task.
+Agent browsers | agentic browser; ai browser; browser agent; browser for agents; browser use; browser automation + agent|ai|mcp | Browsers that agents drive, or that have an agent inside.
+Computer-use agents | computer use; computer using agent; gui agent; desktop agent | Agents that see a screen and use the mouse and keyboard.
+OpenAI Skydive | skydive + openai|alternative|open|dots|rust; open skydive; =Skydive | OpenAI's assistant that talks with you and works your computer, and its open copies.
+OpenAI Dots | dots + openai|skydive|bot|agent | OpenAI's agents that keep working on their own.
+Grok Bot | | xAI's always-on assistant that acts for its owner.
+OpenClaw | | An open-source personal agent that runs on your own machine.
+Hermes Agent | hermes + agent|nous|npm|studio | Nous Research's open agent that learns skills as it works.
+Manus | manus + ai|agent | A general-purpose agent, and the open projects around it.
+Agent memory | memory for agents; ai memory; long term memory + agent|llm|ai; persistent memory + agent|ai|claude; memory layer | How agents remember things between sessions.
+Agent skills | claude skill; codex skill; =SKILL.md; skill for claude; skills for claude; ai skill; skill + claude|codex|agent | Folders of instructions that teach an agent a job.
+Agent sandboxes | agent sandbox; sandbox + agent|ai|codex|llm; sandboxed agent; ai sandbox | Closed-off places where an agent can run code safely.
+MCP | =MCP; model context protocol | The common way to connect models to tools and data.
+MCP servers | mcp server | Small programs that give any agent a new ability.
+MCP Apps | mcp app; =MCP-UI | Tools that show their own interface inside a chat.
+WebMCP | | Websites that offer their functions straight to agents.
+A2A protocol | =A2A; agent2agent; agent to agent | A way for agents from different makers to talk to each other.
+Agent Client Protocol | =ACP + agent|editor|zed|codex|claude|cli | Lets any editor work with any coding agent.
+A2UI | =A2UI; generative ui; agent generated ui | Agents that answer with an interface instead of text.
+Agentic commerce | agentic payment; agent payment; =AP2; =UCP + agent|commerce|protocol; =x402; agentic checkout; agentic shopping | Agents that buy and pay on someone's behalf.
+Agent evaluation | agent eval; evaluating agents; agent benchmark; agentbench | Measuring whether an agent really does its job.
+Agent observability | agent tracing; agent monitoring; llm observability; ai observability; trace + agent|llm | Seeing what an agent did, and why.
+Agent security | securing agents; agent hijacking; secure ai agents; agent vulnerability; agent attack | Keeping agents from being tricked or doing damage.
+Agent permissions | agent authorization; agent identity; agent access; approve + agent|claude|codex | Who an agent is, and what it's allowed to touch.
+Agent guardrails | guardrail | Rules that stop a model or agent from going too far.
+Agent frameworks | agent framework; agent sdk; agent toolkit; framework for agents | Libraries for building agents.
+Agent orchestration | orchestrator + agent|ai|llm; orchestrating agents; agent orchestrator | Deciding which agent does what, and when.
+Agent workflows | agentic workflow; ai workflow; agent workflow | Fixed steps with a model making some of the choices.
+Long-running agents | long running agent; persistent agent; background agent; always on agent; long horizon + agent|agents | Agents that work for hours or days without help.
+Tool calling | function calling; tool use; tool call | How a model asks for a program to be run.
+Context engineering | context window; context rot; context management; context compression; context compaction | Choosing what a model sees, so it answers well.
+Prompt engineering | prompting; system prompt; prompt optimization | Wording a request so a model does what you mean.
+Voice agents | voice ai; voice agent; voice assistant; speech agent; talking agent | Agents you speak with on the phone or a computer.
+Full-duplex speech | full duplex | Models that listen and speak at the same time, like people do.
+Personal AI assistants | personal ai; ai assistant; personal agent; personal assistant + ai|agent|llm | One assistant that knows you and handles daily things.
+Deep research agents | deep research; research agent; ai scientist; autonomous research; auto research; autoresearch | Agents that read, test and write up a question.
+Self-improving agents | self improving; self evolving; self evolution; self improving agent | Agents that get better from their own runs.
+Recursive self-improvement | =RSI + ai|agent|model|self|exam; recursive self improvement | AI systems that help build better AI systems.
+Decision models | decision model; system one; system 1 + ai|model|decision|agent; decision routing | Small, quick models that make one choice well.
+Customer support agents | customer support + ai|agent; customer service + ai|agent; ai support agent | Agents that answer customers.
+Data agents | data agent; text to sql; nl2sql; analytics agent; ai data analyst | Agents that query and explain a company's data.
+!Agents for finance | trading agent; financial agent; ai trading; finance + agent|agents|llm | Agents that trade, advise or do the accounts.
+Agents in healthcare | medical agent; clinical agent; medical ai; ai doctor; healthcare + ai|agent|llm; clinical + llm|ai | AI in clinics, records and diagnosis.
+Agents for law | legal ai; ai lawyer; legal agent; lawyer + ai|chatgpt|claude; law firm + ai | AI in contracts, courts and legal research.
+AI in education | ai tutor; students + ai|chatgpt; teacher + ai|chatgpt; classroom + ai; education + ai|llm; homework + ai | What AI changes in teaching and learning.
+Enterprise agents | enterprise ai; enterprise agent; agentforce; agentic enterprise | Agents put to work inside large companies.
+Agent marketplaces | agent marketplace; skill marketplace; plugin marketplace; agent store | Where agents, skills and plugins are shared and sold.
+Agents talking to agents | moltbook; agent society; agents talking; agent to agent communication; social network for agents | What happens when agents meet each other.
+Simulated societies | generative agents; agent simulation; simulated society; simulate society; social simulation | Towns and markets filled with AI characters.
+Human in the loop | human oversight; human approval; human ai collaboration; human agent collaboration | Keeping a person in charge of what AI does.
+Agents gone wrong | rogue agent; agent deleted; ai deleted; agent wiped; unapproved action; rogue ai | Cases where an agent did something nobody asked for.
+LangChain | langsmith | A popular toolkit for building apps on language models.
+LangGraph | | Agents drawn as graphs of steps with saved state.
+LlamaIndex | | A toolkit for agents that work with documents.
+Pydantic AI | pydantic | Typed Python agents from the makers of Pydantic.
+CrewAI | crew ai | A framework for teams of agents with roles.
+Agent Development Kit | =ADK; google adk | Google's open toolkit for building agents.
+Strands Agents | strands + agent|aws|amazon|bedrock|decider | Amazon's open framework for agents.
+Bedrock AgentCore | agentcore | Amazon's place to run agents in production.
+OpenAI Agents SDK | openai agents; agentkit; openai agent sdk | OpenAI's own libraries for building agents.
+Claude Agent SDK | managed agents; claude managed agent | Anthropic's libraries and hosting for building agents.
+Microsoft Agent Framework | semantic kernel; autogen; copilot studio | Microsoft's tools for building agents.
+Vercel AI SDK | ai sdk | A TypeScript library for apps that use models.
+Mastra | | A TypeScript framework for agents.
+DSPy | gepa | Programs that tune their own prompts.
+Letta | memgpt | Agents built around a memory they manage.
+Mem0 | | A memory layer that apps can add to a model.
+n8n | | Workflow automation with AI steps, that you can host yourself.
+Zapier | | Automation between thousands of apps, now with agents.
+Workflow automation | automation platform; no code automation; robotic process automation; =RPA | Joining apps together so routine work does itself.
+!E2B | =E2B + sandbox|sandboxes|cloud|agent|agents|microvm; daytona + sandbox|sandboxes|agent|agents | Cloud sandboxes made for agents.
+Browserbase | stagehand; browserless | Browsers in the cloud for agents to use.
+Playwright for agents | playwright mcp; playwright + agent|ai|mcp; chrome devtools mcp | Giving agents a real browser for testing.
+Email agents | ai email; inbox agent; email agent; agentmail; ai inbox | Agents that sort and answer your mail.
+AI note takers | meeting notes; ai notetaker; note taker; meeting transcription; granola | Assistants that listen to meetings and write them up.
+!AI in spreadsheets | excel + ai|agent|claude|copilot|llm; spreadsheet + agent|llm|claude|copilot | Models that fill, check and build sheets.
+AI companions | ai companion; ai girlfriend; ai boyfriend; character.ai; ai friend; replika | Chatbots people talk to for company.
+AI search | answer engine; ai search engine; ai overview; search agent; agentic search; ai mode + google | Search that answers instead of listing links.
+Perplexity | perplexity + ai|comet|search|browser | The answer engine and its Comet browser.
+ChatGPT Atlas | atlas + chatgpt|openai|browser | OpenAI's web browser with ChatGPT inside.
+Gemini in Chrome | gemini + chrome; auto browse | Google's assistant built into the browser.
+Siri AI | siri | Apple's rebuilt assistant, and what it can and can't do.
+Alexa+ | alexa | Amazon's assistant, rebuilt on language models.
+Microsoft Copilot | copilot + microsoft|windows|365|office|cowork | The assistant across Windows and Office.
+Claude Cowork | cowork + claude|anthropic|agent|copilot|muse | Claude for office work on your own files.
+Claude in Chrome | claude for chrome; claude + browser|chrome | Claude working inside your web browser.
+Antigravity | | Google's agent-first place to build software.
+Agent rules files | =AGENTS.md; =CLAUDE.md; agents file; cursor rules | The notes in a project that tell agents how to behave.
+Agent loops | agent loop; agentic loop; loop engineering; ralph loop; ralph wiggum | Running an agent again and again until the work is right.
+Token costs | token cost; token usage; inference cost; ai cost; llm cost; tokenmaxxing; token budget; ai spend | What AI use costs, and how to spend less.
+Usage limits | usage limit; rate limit + claude|codex|openai|anthropic|ai|cursor; quota + claude|codex|antigravity|gemini | How much you may use before a plan cuts you off.
+AI chatbots | ai chatbot; chatbot | Programs you talk with, from help desks to ChatGPT.
+Decisions API | decisions api; gemini decision; jev + decision|model|cli|slack|channels|agent | Services that make one quick choice for an agent.
+Agent runtimes | agent runtime; agent infrastructure; agent platform; agent cloud | Where agents live while they run.
+Agent plugins | claude plugin; codex plugin; plugin for claude; plugin for codex; agent plugin; claude code plugin | Add-ons that give an assistant new powers.
+Subagents | subagent; sub agent; agent team | Helpers that an agent starts for part of the work.
+Agent hooks | claude code hook; agent hook; hooks + claude|codex|agent | Your own checks, run at each step an agent takes.
+Agents on your phone | remote control + agent|claude|codex; agents from your phone; phone + codex|claude; mobile + agents|codex|claude | Watching and steering agents from anywhere.
+Agents and money | paid + agents; agent + paid|money|revenue|business|sell; agents + business|revenue|sell | Agents that sell, earn or cost.
+Shopping agents | ai shopping; shopping agent; shopping + ai|chatgpt|agent; instant checkout | Assistants that find and buy things.
+Travel agents that are software | travel agent; ai travel; travel + ai|agent|planner; booking + ai|agent | Trips planned by a machine.
+AI at work | workplace ai; ai at work; employees + ai|chatgpt|claude; workers + ai; coworker + ai | What happens when a team starts using it.
+Web agents | web agent; web automation; websites for agents; agent ready; agentic web; machine readable web | Agents on the web, and websites made for them.
+Document agents | document agent; pdf + ai|agent|llm|claude; contract + ai|agent | Assistants that read and fill in paperwork.
+Agent trajectories | trajectory + agent|agents|llm; agent trajectories; agent traces; session logs + claude|codex | Recordings of what agents did, used to improve them.
+Agent failures | agents fail; agent failure; why agents; failure mode + agent|agents|llm; agents break | The ways agents go wrong, studied.
+Trust in agents | trust + agent|agents|ai; trustworthy ai; trustworthy agents; verify + agent|agents | When can you leave them alone?
+Cost of running agents | agent cost; agents cost; cheaper + agent|agents|claude|codex; fewer tokens; token savings; save tokens; token efficient | Getting the same work for less.
+Red Hat and enterprise Linux agents | openshift; red hat + ai|agent|agents | Agents in the server room.
+Claude Tag | claude tag; claude in slack; claude + slack | Claude as a member of your Slack.
+Claude artifacts | claude artifact; artifacts + claude | Small apps and pages made inside a chat.
+ChatGPT apps | chatgpt app; apps in chatgpt; chatgpt agent; chatgpt work; chatgpt + plugin|connector|apps|business | Other services inside ChatGPT.
+ChatGPT health | chatgpt health; health + chatgpt|claude|ai|gemini; ai health | Asking a chatbot about your body.
+Muse assistant | meta ai app; muse ai; muse + avatar|charm|assistant|app|signal | Meta's assistant.
+Gemini minis | gemini minis; gemini agent; gemini + assistant|agent|agents | Google's small helpers for work.
+AI on the phone line | ai receptionist; phone agent; call center; ai phone; ai calls; phone call + ai|agent | Machines that pick up the phone.

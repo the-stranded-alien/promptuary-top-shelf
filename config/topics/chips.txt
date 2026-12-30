@@ -1,0 +1,86 @@
+NVIDIA | nvidia + gpu|chip|ai|huang|ceo|earnings|stock | The company whose chips run most AI.
+Jensen Huang | nvidia ceo; huang + nvidia|jensen | NVIDIA's chief left in November 2026 and was back within two weeks.
+Megaspeed and chip smuggling | megaspeed; chip smuggling; smuggled chip; smuggling + chip|nvidia|gpu | How banned chips are said to have reached China.
+Chip export controls | export control; chip ban; export ban; chip rule; bis + export|chip; h20 + nvidia|china|chip; h200 + china|export|nvidia; commerce department + chip|nvidia | Which chips may be sold to whom.
+Vera Rubin | rubin + nvidia|gpu|nvl72|vera|platform; nvl72; nvl144 | NVIDIA's current generation for data centres.
+NVIDIA Blackwell | blackwell; =GB200; =GB300; =B200; =H100; =H200 | The NVIDIA chips most data centres still use.
+CUDA | =CUDA; cuda + nvidia|gpu|rocm|alternative; ptx + nvidia | The software that keeps people on NVIDIA.
+DGX Spark | rtx spark; dgx station; digits + nvidia | NVIDIA's small AI computer for a desk.
+RTX graphics cards | =RTX; geforce; rtx 5090; rtx 4090; rtx 3090; rtx 6090; dlss; graphics card | The cards in PCs, for games and models.
+AMD | radeon; ryzen; epyc; strix halo; =AMD; instinct + amd|mi400|mi350; mi400 | The other big maker of processors and GPUs.
+ROCm | =ROCm; zluda; amd gpu; tinygrad | Running AI on AMD cards.
+Intel | intel + cpu|chip|foundry|arc|fab|18a|core|xeon; panther lake; nova lake; xeon | The old giant and its attempt to return.
+Apple silicon | apple silicon; =M5 + mac|apple|chip|max|pro|macbook; =M6 + mac|apple|chip|max|pro|macbook; =M4 + mac|apple|chip|max; asahi; neural engine | Apple's own chips.
+Google TPUs | =TPU; tensor processing; ironwood | Google's own AI chips.
+Amazon Trainium | trainium; inferentia; graviton | Amazon's own chips.
+OpenAI Jalapeño | jalapeño; jalapeno + openai|chip; openai chip; openai + broadcom | OpenAI's own chip for running models.
+Custom AI chips | ai chip; ai accelerator; =ASIC; etched; tenstorrent; ai asic; taalas; custom silicon | New designs made only for AI.
+Chinese AI chips | huawei ascend; ascend + huawei|chip|npu; cambricon; chinese chip; cxmt; smic; moore threads | China building its own.
+Huawei | harmonyos; huawei + phone|chip|china|harmony | Phones, networks and chips from China's largest maker.
+TSMC | tsmc + arizona|taiwan|fab|2nm; semiconductor fab; chip fab; 2nm; 1.4nm | It makes nearly all the advanced chips.
+ASML and chipmaking | asml; =EUV; lithography; photolithography; wafer; chipmaking; substrate + chip|euv | The machines that make the chips.
+Samsung | samsung + galaxy|chip|memory|phone|tv|foundry | Phones, screens and memory.
+Memory prices | ram price; dram; memory price; ram shortage; ram crisis; memory shortage; sk hynix; =HBM; micron + memory|dram|hbm|chip; =DDR5; hbm4; ssd price | Why memory got so expensive.
+Storage drives | =SSD; =NVMe; hard drive; seagate; western digital; =HDD; tape storage; dna storage | Where the data sits.
+Chip stocks and the AI trade | chip stock; semiconductor stock; nasdaq + ai|chip|tech; ai stock; ai trade | How markets feel about AI hardware.
+AI data centers | data center; data centre; datacenter; hyperscaler; stargate + openai|data|oracle; gigawatt | The huge buildings behind the answers.
+Data centers in space | space data center; orbital data center; space computing; data center in space; orbital compute | Putting servers in orbit.
+Data center backlash | data center + opposition|moratorium|noise|water|residents|ban|protest|town|electricity|bill; data center moratorium | Neighbours who don't want one.
+AI energy use | power grid; electricity demand; energy + ai|data; ai energy; ai water; electricity price; grid + ai|data|power | What AI does to the power supply.
+Nuclear power | nuclear reactor; small modular reactor; =SMR; nuclear plant; nuclear + power|energy|reactor|fission | Reactors, some of them for data centres.
+!Fusion | fusion energy; fusion reactor; fusion plasma; tokamak + reactor|plasma|fusion; stellarator; nuclear fusion; helion; iter + fusion; fusion power | Power like the sun's, still on its way.
+Batteries | solid state battery; sodium ion; lithium; battery + storage|cell|grid|technology|ev|ion | Storing electricity better.
+Solar power | solar panel; solar + power|energy|farm|cell; perovskite; photovoltaic | The cheapest electricity, growing quickly.
+Optical computing | photonic; silicon photonics; co packaged optics; optical interconnect; optical computing; lumentum | Using light in place of wires.
+RISC-V | =RISC-V; risc v | The free design for processors.
+!Arm | arm64; aarch64; =Arm + chip|cpu|architecture|cortex|holdings|neoverse|nvidia|softbank|soc; =ARM + linux|windows|cpu|chip|laptop|server|macos; snapdragon; qualcomm | The design in nearly every phone.
+FPGAs | =FPGA; verilog; vhdl; systemverilog; =RTL + design|hardware|chip|verilog; tiny tapeout; open source silicon; chip design; =EDA | Designing your own hardware.
+CPU design | branch prediction; cpu cache; cpu + microarchitecture|pipeline|core|instruction; out of order execution; instruction set; microcode; numa | Inside a processor.
+Quantum computing | quantum computer; qubit; quantum + error|algorithm|processor|supremacy|advantage|chip; quantum error correction | Computers that follow different rules.
+Quantum companies | ionq; rigetti; quantinuum; psiquantum; pasqal; d wave; ibm quantum; google quantum; willow + quantum|google | Who's building them.
+Neuromorphic computing | neuromorphic; spiking neural; analog computing; in memory computing; thermodynamic computing; extropic; reversible computing | Chips that work more like brains.
+Raspberry Pi | raspberry pi 5; pico 2; rp2350 | The small computer in a thousand projects.
+Arduino and ESP32 | arduino; esp32; esp32 s3; microcontroller; stm32; embedded + system|rust|firmware|linux; zephyr + rtos; =RTOS | Tiny computers inside things.
+Making PCBs | =PCB; kicad; circuit board; soldering; oscilloscope; electronics + project|repair|open|diy; circuit + design|board|electronic | Building your own electronics.
+Home Assistant | smart home; zigbee; matter + thread|smart|home; esphome; home automation; z wave | A home that answers to you.
+Right to repair | right to repair; repairable; ifixit; framework laptop; framework + laptop|desktop|16|13; repairability | Fixing what you own.
+Laptops | macbook; thinkpad; macbook pro; macbook neo; laptop + linux|new|arm|review; steam machine | The computers people carry.
+Handheld PCs | steam deck; steam machine; valve + steam|hardware|frame|deck; steam frame; handheld gaming; steamos | PC games without a desk.
+iPhone | iphone 18; iphone 17; iphone + apple|camera|air|app; ios 27; ios 27.3 | Apple's phone and its software.
+iPhone Duo | folding iphone; foldable iphone; foldable | Apple's folding phone.
+Android phones | google pixel; =Pixel + google|phone|11|10|android; galaxy s; android phone; nothing phone; fairphone; oneplus | The rest of the world's phones.
+Smart glasses | smart glass; ar glasses; ray ban meta; meta ray ban; ai glasses; android xr; xr glasses | Cameras and screens on your face.
+VR headsets | vision pro; meta quest; =VR + headset|game|meta|glasses; virtual reality; mixed reality; steam frame | Putting on another world.
+AI gadgets | ai pin; ai device; ai wearable; openai device; openai hardware; jony ive; ai pendant; rabbit r1; ai hardware | New objects made for talking to AI.
+Smartwatches and health trackers | apple watch; smartwatch; oura; whoop + band|strap|tracker; garmin; pebble + watch|smartwatch; wearable + health|tracker|sleep | Computers that count your heartbeats.
+E-ink devices | e ink; epaper; kindle; e reader; remarkable + tablet|paper; kobo | Screens that look like paper.
+Keyboards | mechanical keyboard; split keyboard; keyboard layout; keyboard + mechanical|custom|ergonomic|firmware; qmk; zmk | The part you touch most.
+Displays | oled; microled; monitor + 4k|5k|6k|oled|refresh; hdmi; displayport; hdr; =HDR | Better screens.
+USB and cables | usb c; usb4; thunderbolt + cable|5|apple|intel; usb + cable|device|port|protocol | One plug to rule them all, nearly.
+Wi-Fi and Bluetooth | wi fi; wifi; wifi 8; bluetooth; openwrt; home router; mesh network + wifi|lora|radio | Losing the wires.
+LoRa and Meshtastic | meshtastic; meshcore; =LoRa + radio|mesh|meshtastic|sensor; lorawan; reticulum; ham radio; amateur radio; software defined radio; =SDR | Messages without the internet.
+3D printing | 3d printer; 3d printed; bambu; additive manufacturing; prusa; klipper; openscad | Making objects at home.
+CAD | =CAD; freecad; autocad; solidworks; build123d; text to cad; parametric + cad|design|model; fusion 360 | Drawing things so they can be made.
+Vintage computers | retrocomputing; retro computer; amiga; commodore; =C64; vintage computer; macintosh; atari; pdp 11; apple ii; zx spectrum; =CRT; floppy; windows 95; windows xp; ms dos | Old machines, still loved.
+Game consoles | playstation; =PS5; =PS6; nintendo; switch 2; xbox; game console; dreamcast; =N64 | What people play on.
+Drones | drone + autonomous|military|delivery|fpv|swarm|faa|ukraine|attack; quadcopter; =UAV; fpv | Small aircraft without pilots.
+Colette Kress | kress | The interim chief during NVIDIA's change of leader in November 2026.
+Marvell and Broadcom | marvell; broadcom + chip|ai|openai|earnings; mediatek; nxp | The companies behind other people's chips.
+GPU prices | gpu price; gpu rental; gpu shortage; gpu hour; gpu per hour; gpu cost; h100 price | What an hour of computing costs.
+!GPUs | gpu cluster; =GPUs; gpu + nvidia|amd|rent|cloud|memory|utilization | The chips behind games and AI.
+GPU drivers | gpu driver; graphics driver; =Mesa + driver|vulkan|linux; nouveau; egpu | The code between Linux and a graphics card.
+Unified memory machines | mac studio; unified memory; 128gb + mac|ryzen|ai|memory; 256gb + mac|studio|ram; ryzen ai max | Desktops with enough memory for large models.
+Lenovo, HP and Dell | lenovo; =HP + laptop|printer|elitebook|pc; dell + laptop|xps|server|ai; asus; acer | The makers of most PCs.
+Sensors and lidar | lidar; radar + chip|sensor|car|mmwave; depth sensor; image sensor; time of flight; mmwave | How machines feel the world.
+Cameras you can hack | security camera; ip camera; webcam; doorbell camera; ring + camera|doorbell|amazon; dashcam; baby monitor | Eyes on the network.
+Televisions | smart tv; roku; android tv; apple tv; tv + ads|smart|lg|samsung|tracking | Screens that watch back.
+Headphones | airpods; headphone; earbud; noise cancelling; hearing aid | Sound, up close.
+Cassettes, discs and tape | cassette; blu ray; dvd; vinyl; minidisc; vhs; optical disc; microfilm | Media you can hold.
+Teardowns | teardown; inside the; repair + iphone|laptop|console|battery|amiga; die shot | Opening things to see.
+Firmware | firmware; bios; =UEFI; coreboot; bootloader | The first code that runs.
+Embedded Rust | embedded rust; embassy + rust; no std | Small devices, safely.
+Robots you can buy or build | robot kit; diy robot; robot arm; robot dog; servo + motor|robot | A robot on the kitchen table.
+Heat and cooling | liquid cooling; data center cooling; heat pump; thermal paste; heatsink; immersion cooling | Keeping it all from melting.
+Geothermal and wind | geothermal; offshore wind; wind farm; wind turbine; hydrogen + fuel|green|energy; tidal power | Other ways to make power.
+Gas turbines for AI | gas turbine; natural gas + data|ai|power; jet engine + data|xai; generator + ai|data|anthropic | Data centres that bring their own power plant.
+Space hardware | rocket engine; rocket + engine|launch|motor|reusable; satellite bus; spacecraft; reusable rocket | Machines that leave.

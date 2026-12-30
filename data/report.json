@@ -1,0 +1,727 @@
+{
+ "at": "2026-12-30T09:31:10.588Z",
+ "sources": 170,
+ "failed": [],
+ "uncovered": [
+  {
+   "phrase": "AI",
+   "publishers": 283,
+   "titles": [
+    "Cancelled Nvidia orders spark glut in secondhand AI chip market",
+    "With AI anyone can build the next Amazon and better",
+    "Ask HN: AI \"agents\" (not chatbots) for regular office work (not coding)"
+   ]
+  },
+  {
+   "phrase": "Windows",
+   "publishers": 59,
+   "titles": [
+    "Show HN: Setti – native Windows settings launcher, window in 47 ms",
+    "Hack Week 2026: a Windows 98 client, jars for bugs, and Slack “RSS”",
+    "Aryan-Techie/phonebox-dekko: Your old phone has a new job: Dekko turns an iPhone, iPad or Android phone into a touch panel for your Mac, Windows or Linux PC. Free, no account. An a"
+   ]
+  },
+  {
+   "phrase": "open source",
+   "publishers": 58,
+   "titles": [
+    "Unsloth Desktop: open-source app for running and training AI models",
+    "UrosNikolic/bloodql: The fastest open source database GUI. PostgreSQL, MySQL, SQL Server, SQLite, ClickHouse, Convex, Trino and Cloudflare D1 on macOS and Linux",
+    "Show HN: InfiniteGPU – Open-source AI compute network running HuggingFace models"
+   ]
+  },
+  {
+   "phrase": "Code",
+   "publishers": 48,
+   "titles": [
+    "Code comments that are wrong about the number next to them",
+    "A Claude Code plugin for people who miss coding",
+    "Why Study Computer Science When AI Can Write Code?"
+   ]
+  },
+  {
+   "phrase": "Open",
+   "publishers": 37,
+   "titles": [
+    "Open USD (OUSD) Stablecoin",
+    "Spontaneous Misalignment in Open-Weight Models",
+    "Show HN: InfiniteGPU – Open-source AI compute network running HuggingFace models"
+   ]
+  },
+  {
+   "phrase": "Agents",
+   "publishers": 35,
+   "titles": [
+    "Phil, AI Agents for Android Phones",
+    "Anthropic, Humans Struggle to Keep Up with AI Agents",
+    "Santa’s Second List: Which AI Agents Are Naughty or Nice?"
+   ]
+  },
+  {
+   "phrase": "Agent",
+   "publishers": 35,
+   "titles": [
+    "I Asked My C# Agent How Many Customers Live in Dubai. It Tried to Send 67,000 Tokens.",
+    "HarnessMinusMinus: A Technical Report on Efficient Agent Harnesses",
+    "atharvamhaske/viral-hook-launch: Agent skill: one website link in, a 7-second launch video out. Reads your logo, colour, fonts and screenshots. See films made with it at viralhookl"
+   ]
+  },
+  {
+   "phrase": "Models",
+   "publishers": 31,
+   "titles": [
+    "Spontaneous Misalignment in Open-Weight Models",
+    "You Should Try Open Models",
+    "JevBot: Embodied Decision Models as Efficient Robot-Use Agents"
+   ]
+  },
+  {
+   "phrase": "LLM",
+   "publishers": 30,
+   "titles": [
+    "Show HN: Inferrax – Rust and Metal 4.1 LLM engine running 95B MoE in 23 GiB",
+    "hashgrid-labs/kvbits: Up to 128x smaller LLM KV caches (2 KB/token). Faster than bf16, 99-100% lossless; 169 simultaneous 32k contexts on 24GB (1,064 on 96GB).",
+    "A lightweight LLM distilled from a local teacher model for constrained hardware"
+   ]
+  },
+  {
+   "phrase": "US",
+   "publishers": 27,
+   "titles": [
+    "rpinho/coital-bench: COITAL-BENCH v3.0: Strictly blind clinical biomechanics arena across 29 frontier AI models from 8 US and Chinese labs",
+    "China weighs broader rare earth export curbs in showdown over US chip bill",
+    "China Warns of 'Silicon Curtain' as US Moves on Export Controls"
+   ]
+  },
+  {
+   "phrase": "World",
+   "publishers": 25,
+   "titles": [
+    "China's Scrappy AI Industry Rewires for a World Without Nvidia Chips",
+    "Cyberattacks Around the World",
+    "Roll-JEPA: Compressing the World Without Losing Control"
+   ]
+  },
+  {
+   "phrase": "Android",
+   "publishers": 25,
+   "titles": [
+    "Phil, AI Agents for Android Phones",
+    "Aryan-Techie/phonebox-dekko: Your old phone has a new job: Dekko turns an iPhone, iPad or Android phone into a touch panel for your Mac, Windows or Linux PC. Free, no account. An a",
+    "ken-0819/GVoice-Air: GVoice Air｜全品牌 Android（Android 8–17）免 Root / Root 多 AI 语音快捷唤起、官方助手拦截与无障碍保活工具"
+   ]
+  },
+  {
+   "phrase": "Model",
+   "publishers": 24,
+   "titles": [
+    "Rust Saves You Memory. Speed Is Driven by the Underlying Model",
+    "Autopilot Tesla Model 3 Tracked Crossing Truck and Never Braked, Killing Doctor",
+    "OpenAI Daughter Model Poetry Sampler"
+   ]
+  },
+  {
+   "phrase": "GPU",
+   "publishers": 24,
+   "titles": [
+    "Show HN: Fine-tune a 397B MoE on an 8 GB laptop GPU at 121 tok/s with Ruskin",
+    "Built a GPU from scratch to understand memory latency",
+    "justianbuilds/OpenPersonGS: Open-source single-photo to 3D Gaussian Splatting (3DGS) human avatar & portrait pipeline for 1x GPU (RTX 3090/4090/5090). 1.63M-splat 60fps 3D human wi"
+   ]
+  },
+  {
+   "phrase": "Self",
+   "publishers": 21,
+   "titles": [
+    "divergentlabsxyz/alderson: Self-hosted Rust + ONNX streaming security sidecar for Envoy, CloudTrail, Host, and AI-agent telemetry",
+    "Self-Hosting Open Infrastructure",
+    "LocalWriteAgent-MCP Part 2: Anti-Tool-Poisoning, Docker Self-Hosting, and Isolated OpenCode Tasks"
+   ]
+  },
+  {
+   "phrase": "AI agent",
+   "publishers": 21,
+   "titles": [
+    "divergentlabsxyz/alderson: Self-hosted Rust + ONNX streaming security sidecar for Envoy, CloudTrail, Host, and AI-agent telemetry",
+    "yetone/alma: AI agent harness and the GUI client for herdr on macOS, Windows, Linux, iPhone and Android",
+    "MXINGXXX/aftereffects-tutorial-skills: AE九转还魂丹skills｜从老胡（AE胡老师，已获原作者授权）的教程中提炼面向 AI Agent 的丹药，后续将加入更多创作者。教 AI 操作 After Effects 插件、制作与核验动效。v0.7.0：151 份 Skills · 1,219 张图 · 79 个 JSX ·"
+   ]
+  },
+  {
+   "phrase": "Meta",
+   "publishers": 21,
+   "titles": [
+    "Meta employees knew AI answers might 'drive traffic away from publishers'",
+    "Dutch judge bans sale of Meta glasses for violating privacy laws (Dutch)",
+    "Meta Has Created a Circular Dead Internet of AI Advertising Hell"
+   ]
+  },
+  {
+   "phrase": "Blood",
+   "publishers": 20,
+   "titles": [
+    "hashgraph-online/awesome-blood: The best Blood packages, libraries, tools, apps, and examples. A curated awesome list for Anomaly's Blood programming language (blood-lang), with li",
+    "hashgraph-online/awesome-blood: The best Blood packages, libraries, tools, apps, and examples. A curated awesome list for Anomaly's Blood programming language (blood-lang), with li",
+    "orhun/batatui: A Blood library for cooking up terminal user interfaces (rewrite of Ratatui)"
+   ]
+  },
+  {
+   "phrase": "Apple",
+   "publishers": 20,
+   "titles": [
+    "Ask HN: Skydive and Apple",
+    "Apple's First Touchscreen MacBook Pro Reportedly Off to a Slow Start",
+    "Apple Health's $119 Lab Test: What It Gets Right and Wrong"
+   ]
+  },
+  {
+   "phrase": "Video",
+   "publishers": 19,
+   "titles": [
+    "Japan Video-Sharing Site Niconico Hit by Cyberattack",
+    "Hardening Video PII Redaction with Gemma 4, Google ADK, and LiteRT-LM",
+    "mizunoreisuke/AI-Video-Workflow: A portable prompt-driven video production workflow that generates personalized project packages for AI assistants like ChatGPT and Claude."
+   ]
+  },
+  {
+   "phrase": "China",
+   "publishers": 19,
+   "titles": [
+    "China weighs broader rare earth export curbs in showdown over US chip bill",
+    "China's Scrappy AI Industry Rewires for a World Without Nvidia Chips",
+    "What is SoftBank's ABB Robotics deal worth without China?"
+   ]
+  },
+  {
+   "phrase": "Free",
+   "publishers": 19,
+   "titles": [
+    "nytsjared/resonance-toolkit: Free Blender 5.3 add-on for Wuthering Waves: imports characters from your own game copy, with game-like EEVEE shaders, rigs, animations and effects. Fa",
+    "Show HN: Free API service that let's you identify AI and scrapers",
+    "Aryan-Techie/phonebox-dekko: Your old phone has a new job: Dekko turns an iPhone, iPad or Android phone into a touch panel for your Mac, Windows or Linux PC. Free, no account. An a"
+   ]
+  },
+  {
+   "phrase": "Christmas",
+   "publishers": 19,
+   "titles": [
+    "The Neuron That Stole Christmas: Detecting the Grinch Neuron in Glimmer 1.5",
+    "NASA shares image of 'Christmas Tree' star cluster on holiday eve",
+    "Tell HN: Merry Christmas"
+   ]
+  },
+  {
+   "phrase": "Coding",
+   "publishers": 18,
+   "titles": [
+    "AI Coding",
+    "When Are Parallel Subagents Effective for Coding? An Empirical Study",
+    "Against Agentic Coding"
+   ]
+  },
+  {
+   "phrase": "Software",
+   "publishers": 18,
+   "titles": [
+    "Software Considered Harmful (By Anthropic)",
+    "Notes from the Thoughtworks Future of Software Development Retreat",
+    "Perfloop – Self-Improving Software"
+   ]
+  },
+  {
+   "phrase": "Opus",
+   "publishers": 17,
+   "titles": [
+    "Does Opus 5.6 Feel like a bad model to you too?",
+    "Opus 5.6 passes Opus 5.5 as most condescending model",
+    "Opus 5.6 passes Opus 5.5 as most condescending model"
+   ]
+  },
+  {
+   "phrase": "Real",
+   "publishers": 16,
+   "titles": [
+    "emresurucu/ELV1: Real-time 24 FPS 800x448 video on an ESP32-S3. No video hardware, better compression than H.264.",
+    "WEDex: Can Frontier Models Control Two Dexterous Hands in the Real World?",
+    "REFLEX: Verifying Real-World Distributed Systems in Rust through Refinement"
+   ]
+  },
+  {
+   "phrase": "text generation",
+   "publishers": 15,
+   "titles": [
+    "aimlapi/GLM-5.4-Uncensored-Abliterated-GGUF (text generation)",
+    "AtomicChat/GLM-5.4-Uncensored-GSQ-RCO-GGUF (text generation)",
+    "OpenUncensored/GLM-5.4-Uncensored (text generation)"
+   ]
+  },
+  {
+   "phrase": "Learning",
+   "publishers": 15,
+   "titles": [
+    "Trinkle23897/beating-neural-nets: Heuristic Learning Blog Post",
+    "Concentrated Gradients Amplify Forgetting: Dominant-direction Projection for Continual Multimodal Learning",
+    "Aligning Agent Policies with Preferences: Human-Centered Interpretable Reinforcement Learning"
+   ]
+  },
+  {
+   "phrase": "Robot",
+   "publishers": 14,
+   "titles": [
+    "Humanoid Robot Trained in 3 hours on a single GPU",
+    "China's Robot Takeover",
+    "Understanding Active Perception in MLLM-Based Robot Policies"
+   ]
+  },
+  {
+   "phrase": "CLI",
+   "publishers": 14,
+   "titles": [
+    "No Docker CLI, No Curl: I Talked to dockerd Over a Unix Socket",
+    "yyexee/fanzhongli-pojia: 反重力破甲：反重力破甲提示词 + 规则技能、IDE 等长补丁 + 模型后端改道、CLI 面板与一键回滚，v4.2.0，自测 100% 通过。 相关：反重力破甲, Antigravity 破甲, antigravity破甲。",
+    "davynaut/mcp-compat: Test MCP bundles on Windows, macOS and Linux. A CLI and GitHub Action for packaging checks, stdio negotiation and tool discovery."
+   ]
+  },
+  {
+   "phrase": "Training",
+   "publishers": 14,
+   "titles": [
+    "Imagining: Text-Only Training for Streaming Omni-Modal Interaction",
+    "Did Your LLM Really Forget? Measuring Factual Recall During LLM Post-Training",
+    "LARL-1.0: A Copyright License Requiring Reciprocity for AI Training"
+   ]
+  },
+  {
+   "phrase": "API",
+   "publishers": 13,
+   "titles": [
+    "DeepfakeShield-Online/deepfake-image-detector: Deepfake image detection API for spotting possible face swaps in JPEG, PNG and WebP photos. Python and cURL examples for DeepFakeShie",
+    "DeepfakeShield-Online/face-liveness-detector: Face liveness detection API for selfie anti-spoofing and remote onboarding. Check for print and screen replay attacks with Python and ",
+    "Show HN: Free API service that let's you identify AI and scrapers"
+   ]
+  },
+  {
+   "phrase": "Human",
+   "publishers": 13,
+   "titles": [
+    "Turtle demo: Human-written TLA spec of a log, AI-generated RISC-V impl and proof",
+    "Three Years of Trust in an Imperfect Human–AI Working Relationship",
+    "Aligning Agent Policies with Preferences: Human-Centered Interpretable Reinforcement Learning"
+   ]
+  },
+  {
+   "phrase": "Silicon",
+   "publishers": 13,
+   "titles": [
+    "China Warns of 'Silicon Curtain' as US Moves on Export Controls",
+    "Why Silicon Valley heavyweights are revolting against Anthropic",
+    "Disaggregated Inference on Apple Silicon: NPU Prefill and GPU Decode (2025)"
+   ]
+  },
+  {
+   "phrase": "Amazon",
+   "publishers": 12,
+   "titles": [
+    "With AI anyone can build the next Amazon and better",
+    "Judge blocks NYC delivery driver protection law in win for Amazon, Uber",
+    "Bring third-party guardrails to your AI agents in Amazon Bedrock AgentCore"
+   ]
+  },
+  {
+   "phrase": "Chinese",
+   "publishers": 12,
+   "titles": [
+    "rpinho/coital-bench: COITAL-BENCH v3.0: Strictly blind clinical biomechanics arena across 29 frontier AI models from 8 US and Chinese labs",
+    "Chinese pen giant uses AI to oversee workers' tasks",
+    "Opus 5.6 detects Chinese nuclear test blast in 58-year-old Apollo 8 imagery"
+   ]
+  },
+  {
+   "phrase": "AI models",
+   "publishers": 12,
+   "titles": [
+    "rpinho/coital-bench: COITAL-BENCH v3.0: Strictly blind clinical biomechanics arena across 29 frontier AI models from 8 US and Chinese labs",
+    "Unsloth Desktop: open-source app for running and training AI models",
+    "BgGPT 4: Free, powerful and cost-efficient AI models for Bulgaria"
+   ]
+  },
+  {
+   "phrase": "Data",
+   "publishers": 12,
+   "titles": [
+    "This Is Where Elon Musk Wants To Put the Next SpaceX Data Center",
+    "AWS Data Services I'd Stop Paying For in 2027",
+    "Fidelity Data Breach"
+   ]
+  },
+  {
+   "phrase": "Time",
+   "publishers": 12,
+   "titles": [
+    "Visualizing Mathematical Bounds over Time",
+    "Faster Point-in-Time Recovery for Physical Restores in Percona Backup for MongoDB",
+    "The Contract Is the DRM, Or, That One Time I Was an Expert Witness"
+   ]
+  },
+  {
+   "phrase": "Memory",
+   "publishers": 11,
+   "titles": [
+    "Rust Saves You Memory. Speed Is Driven by the Underlying Model",
+    "Learning What to Remember: Dedicated Memory Writers for Long-Term AI Agents",
+    "Memor: Scaling Flexible Memory Decoding for Spatial Intelligence"
+   ]
+  },
+  {
+   "phrase": "Research",
+   "publishers": 11,
+   "titles": [
+    "Redwood Research CEO's Take on METR's Anthropic Assessment",
+    "Anthropic's New AI Research Data Looks Remarkably to OpenAI and Google's",
+    "Blackfrost-Research/GLM-5.4-DERISKED (text generation)"
+   ]
+  },
+  {
+   "phrase": "Desktop",
+   "publishers": 11,
+   "titles": [
+    "Unsloth Desktop: open-source app for running and training AI models",
+    "Show HN: Console RDP – Your Linux Desktop. Anywhere",
+    "Claude Desktop has a built-in device inspection module"
+   ]
+  },
+  {
+   "phrase": "Skill",
+   "publishers": 11,
+   "titles": [
+    "Muurrphy/digitize-home: 《电子化自己的家》配套 Codex Skill。手机扫描、尺寸复核、家具试摆与 Blender 建模。源码公开，许可范围外的商用需另行授权。",
+    "Ajian-Motion/ajian-motion: Procedural human animation with editable gestures, pose reconstruction, an offline viewer and a Codex Skill.",
+    "hungphamwp/bo-anh-dien-anh-ai: Skill Claude Code: từ 1 tấm ảnh làm 5 bộ ảnh chân dung điện ảnh giữ nguyên khuôn mặt (40 cảnh, chạy qua Muse hoặc lấy prompt)"
+   ]
+  },
+  {
+   "phrase": "CPU",
+   "publishers": 11,
+   "titles": [
+    "MiniGAT-Rerank – 1.1MB ONNX (<3ms CPU)",
+    "Show HN: CPU core vs. Nvidia Blackwell on 1M AI memories (0.42 ms)",
+    "SH4ZAM Fast math library for the Sega Dreamcast's SH4 CPU, and everywhere else"
+   ]
+  },
+  {
+   "phrase": "Inside",
+   "publishers": 11,
+   "titles": [
+    "Inside the UK's last dedicated cassette shop",
+    "Show HN: Light Inside – An Interactive Christmas Card (WebGPU, WebXR)",
+    "Nvidia Chips Found Inside Iranian Drones, Officials Say"
+   ]
+  },
+  {
+   "phrase": "real time",
+   "publishers": 11,
+   "titles": [
+    "A real-time chat in Django, without Channels – Andros Fenollosa",
+    "emresurucu/ELV1: Real-time 24 FPS 800x448 video on an ESP32-S3. No video hardware, better compression than H.264.",
+    "skydivelight/SkydiveLight: A fully open-source computer use agent framework with real-time, full-duplex audio and video. It reasons continuously, responds quickly, and runs indefin"
+   ]
+  },
+  {
+   "phrase": "MB",
+   "publishers": 11,
+   "titles": [
+    "Show HN: A 1.15 MB prompt injection model in TypeScript that runs in 0.15ms",
+    "Goin – a 35B model on two 16 GB GPUs, in one Go 13.4 MB binary",
+    "lusor-ai/blood-phone: Pure-Blood mobile phone CLI and stdio MCP server (1.5 MB single binary, ~1 ms cold start, zero deps). For zero-Xcode iOS 27+ see lusor-ai/phone-cli."
+   ]
+  },
+  {
+   "phrase": "Cuba",
+   "publishers": 11,
+   "titles": [
+    "Cuba on edge as rumors of potential U.S. military action rattle island",
+    "US warship spotted off Cuba as fears of military strike mount",
+    "Dozens of new Polymarket accounts won well-timed bets on us attacking Cuba"
+   ]
+  },
+  {
+   "phrase": "Gemini",
+   "publishers": 11,
+   "titles": [
+    "Offpunk, an offline-first command-line browser for web, Gemini, gopher, and RSS",
+    "Show HN: APrompt – 500 free AI photo prompts for Gemini and ChatGPT",
+    "Santa is in town with gifts, resetting Gemini quota on Antigravity"
+   ]
+  },
+  {
+   "phrase": "Generation",
+   "publishers": 11,
+   "titles": [
+    "Sound Generation in Codex",
+    "Parallelizing Flows for One-Pass Action Generation",
+    "Knowledge Distillation as Conditional Generation"
+   ]
+  },
+  {
+   "phrase": "Source",
+   "publishers": 11,
+   "titles": [
+    "CISOKit/cisokit: CISOKit — Source-available, self-hosted compliance & GRC workspace (PolyForm Shield 1.0.0)",
+    "OpenWALDO – The First Open-Source AI Project and Community",
+    "Windows 3.1 Source Code Leaks – Including Comments from the 1990s"
+   ]
+  },
+  {
+   "phrase": "image text",
+   "publishers": 10,
+   "titles": [
+    "magnitudedev/Qwen4-35B-A3B-Magnitude (image text to text)",
+    "Eas00000n/RepressedMouse (image text to text)",
+    "huihui-ai/Huihui-Muse-Glimmer-1.5-30B-abliterated-GGUF (image text to text)"
+   ]
+  },
+  {
+   "phrase": "doesn t",
+   "publishers": 10,
+   "titles": [
+    "Tell HN: Anthropic doesn't need you forever",
+    "The hard problem of consciousness doesn't correlate with anything",
+    "My coding agent doesn't decide when it's done. A 9-line script does, and it has two holes"
+   ]
+  },
+  {
+   "phrase": "Without",
+   "publishers": 10,
+   "titles": [
+    "China's Scrappy AI Industry Rewires for a World Without Nvidia Chips",
+    "Add 2TB to Your MacBook Without Opening It or Leaving Anything Sticking Out",
+    "Roll-JEPA: Compressing the World Without Losing Control"
+   ]
+  },
+  {
+   "phrase": "China s",
+   "publishers": 10,
+   "titles": [
+    "China's Scrappy AI Industry Rewires for a World Without Nvidia Chips",
+    "China's Robot Takeover",
+    "What's left for us after AI? China's thinkers have different answers"
+   ]
+  },
+  {
+   "phrase": "PC",
+   "publishers": 10,
+   "titles": [
+    "Aryan-Techie/phonebox-dekko: Your old phone has a new job: Dekko turns an iPhone, iPad or Android phone into a touch panel for your Mac, Windows or Linux PC. Free, no account. An a",
+    "afterlight-engineering/open-maker: If you can describe it, you can make it. Open Maker is free, open source AI text-to-CAD for 3D printing, on your own Mac or Windows PC, with Clau",
+    "ZeroTheGOAT/zero-dive: Control a Windows PC by voice, with any AI model"
+   ]
+  },
+  {
+   "phrase": "Ultra",
+   "publishers": 10,
+   "titles": [
+    "Ask HN: Is leasing Apple Studio M5 Ultra 256GB RAM the best AI subscription?",
+    "Show HN: \"Full Weights\" DeepSeek v4.1 Flash, 2x M5 Ultra 256GB, Tensor Parallel",
+    "AliSharjeell/BUADive: Ultra Fast Computer Use Agent Built in Rust. Speak while it works. Change your mind mid task"
+   ]
+  },
+  {
+   "phrase": "Internet",
+   "publishers": 10,
+   "titles": [
+    "The Dead Internet Is Worse Than We Could Have Ever Imagined",
+    "Meta Has Created a Circular Dead Internet of AI Advertising Hell",
+    "Congress Hasn’t Bothered To Enact An Internet Privacy Law So SCOTUS… Just Did?"
+   ]
+  },
+  {
+   "phrase": "Trump",
+   "publishers": 10,
+   "titles": [
+    "Chip crunch expected to worsen in 2027 as Trump warns of \"large-scale trade war\"",
+    "SEC pressed Anthropic to comply with Trump's order renaming AI to SI",
+    "Trump signs memo seeking ways to prevent offshoring of white-collar jobs"
+   ]
+  },
+  {
+   "phrase": "Control",
+   "publishers": 10,
+   "titles": [
+    "Roll-JEPA: Compressing the World Without Losing Control",
+    "ZeroTheGOAT/zero-dive: Control a Windows PC by voice, with any AI model",
+    "METR at Anthropic: The Control Report"
+   ]
+  },
+  {
+   "phrase": "Language",
+   "publishers": 10,
+   "titles": [
+    "Polyphase Looped Language Models",
+    "SpaceNeXt: Spatial Understanding Is All About Language-Geometry Consistency",
+    "Human-Venus: A Vision-Language Model for Human-Centric Image and Video Understanding"
+   ]
+  },
+  {
+   "phrase": "Full",
+   "publishers": 10,
+   "titles": [
+    "Show HN: \"Full Weights\" DeepSeek v4.1 Flash, 2x M5 Ultra 256GB, Tensor Parallel",
+    "SSS-Sunshine/QwenDive: Full-duplex edge-speech + vision + Windows UIA desktop co-pilot powered by Qwen4-35B-A3B-FP8",
+    "Full Birch and Swinnerton-Dyer Conjecture"
+   ]
+  },
+  {
+   "phrase": "text to text",
+   "publishers": 9,
+   "titles": [
+    "magnitudedev/Qwen4-35B-A3B-Magnitude (image text to text)",
+    "Eas00000n/RepressedMouse (image text to text)",
+    "huihui-ai/Huihui-Muse-Glimmer-1.5-30B-abliterated-GGUF (image text to text)"
+   ]
+  },
+  {
+   "phrase": "UI",
+   "publishers": 9,
+   "titles": [
+    "Show HN: Bureau – Write your C++ game UI with React",
+    "taisuii/cve-2026-114015-capture: GUI tool for reproducing CVE-2026-114015 HTTPS MITM capture — Go, embedded web UI, malformed-leaf proxy, pcap/keylog export, self-test, affected Ap",
+    "Kaiser-DMr/Tesla-USB-Root: Tesla USB Root — 基于 Tesla-CMD 的跨平台一键 U 盘 Root 工具（带本地 Web UI）"
+   ]
+  },
+  {
+   "phrase": "GB",
+   "publishers": 9,
+   "titles": [
+    "Show HN: Fine-tune a 397B MoE on an 8 GB laptop GPU at 121 tok/s with Ruskin",
+    "Marlin-4B, 2.6 GB model beating Mistral 24B and Gemma 12B at 115T/s",
+    "Neutrino-2: Frontier 26B Reasoning in 4.8 GB"
+   ]
+  },
+  {
+   "phrase": "OS",
+   "publishers": 9,
+   "titles": [
+    "Show HN: Pinnacle OS – An OS for phones, written from scratch in Rust",
+    "Show HN: Pinnacle OS – An OS for phones, written from scratch in Rust",
+    "I can't code, so I built my executive search firm's OS with Grok Bot"
+   ]
+  },
+  {
+   "phrase": "year old",
+   "publishers": 9,
+   "titles": [
+    "An 8-year-old Linux kernel flaw gives attackers root access",
+    "My Most Ambitious Christmas Present Runs on a 13-Year-Old Kindle",
+    "Voyager 1 comes back to life thanks to a 45-year-old fix"
+   ]
+  },
+  {
+   "phrase": "Flash",
+   "publishers": 9,
+   "titles": [
+    "Hy4.1 Flash",
+    "peasantsmith/Hy4.1-Flash-Maya-GGUF (image text to text)",
+    "DeepSeek V4.1 Flash on Senior SWE-Bench"
+   ]
+  },
+  {
+   "phrase": "Agentic",
+   "publishers": 9,
+   "titles": [
+    "Against Agentic Coding",
+    "Agent-Venus: Advancing the Capability-Safety Frontier in Efficient Agentic Intelligence",
+    "Ask HN: How are you staying sane with Agentic coding?"
+   ]
+  },
+  {
+   "phrase": "LLMs",
+   "publishers": 9,
+   "titles": [
+    "Beyond prefill-decode: scaling open-weight multimodal LLMs with TEPD disaggregation",
+    "Abandonment of safe medical advice by LLMs under patient resistance",
+    "Evil Attractor States in LLMs"
+   ]
+  },
+  {
+   "phrase": "Game",
+   "publishers": 9,
+   "titles": [
+    "6 Malicious Chrome Extensions Pose as Rust Game Companions to Steal Steam Sessions",
+    "PandhuWibowo/asia-3d-assets: Free 3D assets of everyday Indonesia: ojol riders, motorbikes, market stalls, and more. Game-ready GLB for Godot, Unity, Unreal, and Blender.",
+    "3DGameAgentBench: Evaluating Coding Agents under Changing Game Requirements"
+   ]
+  },
+  {
+   "phrase": "Work",
+   "publishers": 9,
+   "titles": [
+    "State in Plain Words: How Language Reshapes Work Across LLM Agent Handoffs",
+    "The Wedding Where AI Agents Kissed, Danced and Got Back to Work",
+    "Same Work, 5× the Cost: How Agent Harnesses Silently Break Prompt Caching"
+   ]
+  },
+  {
+   "phrase": "Huang",
+   "publishers": 8,
+   "titles": [
+    "PwC boss sparked concern by downing whiskey on stage with Jensen Huang",
+    "Jensen Huang says Nvidia will now be a frontier AI model company",
+    "Jensen Huang unveils an emergency succession plan as S&P cuts Nvidia"
+   ]
+  },
+  {
+   "phrase": "Security",
+   "publishers": 8,
+   "titles": [
+    "Palo Alto Networks to acquire Terra Security to tackle AI security threats",
+    "Zerotier Data Security Incident",
+    "I don't believe in Security updates. $180 USD in Bitcoin if you prove me wrong"
+   ]
+  },
+  {
+   "phrase": "A3B",
+   "publishers": 8,
+   "titles": [
+    "magnitudedev/Qwen4-35B-A3B-Magnitude (image text to text)",
+    "I got qwen4-35B-A3B Q4 running on 2 phones at 115 tok/s prefill 25 tok/s gen",
+    "Local daily drivers – Qwen 4 35B-A3B and Muse Glimmer 1.5"
+   ]
+  },
+  {
+   "phrase": "35B A3B",
+   "publishers": 8,
+   "titles": [
+    "magnitudedev/Qwen4-35B-A3B-Magnitude (image text to text)",
+    "I got qwen4-35B-A3B Q4 running on 2 phones at 115 tok/s prefill 25 tok/s gen",
+    "Local daily drivers – Qwen 4 35B-A3B and Muse Glimmer 1.5"
+   ]
+  },
+  {
+   "phrase": "Inference",
+   "publishers": 8,
+   "titles": [
+    "Inference engineering for decision models",
+    "Inference Cooperative",
+    "Disaggregated Inference on Apple Silicon: NPU Prefill and GPU Decode (2025)"
+   ]
+  },
+  {
+   "phrase": "Japan",
+   "publishers": 8,
+   "titles": [
+    "Japan Video-Sharing Site Niconico Hit by Cyberattack",
+    "KFC Japan breach exposes up to 17.45M app accounts",
+    "Japan says data of 300k people exposed after cyberattack"
+   ]
+  },
+  {
+   "phrase": "React",
+   "publishers": 8,
+   "titles": [
+    "Show HN: Bureau – Write your C++ game UI with React",
+    "erkamyaman/blood-native: Build native iOS and Android apps in Blood with Expo. Up to 13× faster than React Native.",
+    "madewithcue/cuedesign: 75+ free React components, for everyone who can't afford premium but deserves quality. 400+ pro ones on cue"
+   ]
+  }
+ ]
+}

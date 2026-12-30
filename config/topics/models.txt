@@ -1,0 +1,108 @@
+!OpenAI GPT-6 | =Astra + openai|gpt|6.2|6.3|sol|codex|users|claude|model; gpt 6; gpt 6.1; gpt 6.2; gpt 6.3; gpt6 | OpenAI's current family of models.
+GPT-6.3 Astra | gpt 6.3; astra 6.3; 6.3 astra | OpenAI's newest large model, released in December 2026.
+GPT-6.2 | gpt 6.2; astra 6.2; sol 6.2; 6.2 sol | The November 2026 release of OpenAI's Astra and Sol.
+GPT-5 | gpt 5; gpt5; gpt 5.1; gpt 5.2; gpt 5.3; gpt 5.4; gpt 5.5; gpt 5.6 | OpenAI's earlier family, still used widely.
+ChatGPT | | The most used AI assistant.
+OpenAI Voyager | voyager + openai | A recent OpenAI release people are trying to place.
+!Claude | claude; anthropic claude | Anthropic's assistant and models.
+Claude Opus 5.6 | opus 5.6; claude 5.6 | Anthropic's large model from December 2026.
+Claude Sonnet 5.6 | sonnet 5.6; 5.6 sonnet | Anthropic's everyday model from December 2026.
+Claude Opus 5.5 | opus 5.5; opus 5 | The Opus release before 5.6.
+Claude Fable | fable 5; fable 5.2; fable 5.1; fable + claude|anthropic|opus | Anthropic's Fable line of models.
+Claude Mythos | mythos 5; mythos 5.2; mythos + claude|anthropic|class|cyber|govcloud | Anthropic's most capable model line, known for security work.
+Claude Haiku | haiku 5.5; haiku 4.5; haiku + claude|anthropic | Anthropic's small, fast model.
+Claude Design | | Making designs and prototypes by asking Claude.
+!Gemini | gemini + google|ai|model|flash|pro|api|app|live|cli | Google's models and assistant.
+Gemini 4 | gemini 4 hydrogen; gemini 4 neon | Google's newest large models, Hydrogen and Neon.
+Gemini Helium | helium + gemini|google | Google's small Gemini model from December 2026.
+Gemini 3 | gemini 3.8; gemini 3.5; gemini 3.1 | Google's earlier Gemini models.
+Gemini Live | | Talking with Gemini in real time.
+Gemma | gemma 4; embeddinggemma | Google's open models that run on your own hardware.
+Nano Banana | gemini image | Google's image model.
+Google AI Studio | ai studio | Where people try Google's models and build with them.
+NotebookLM | notebook lm | Google's tool that answers from your own sources.
+!Qwen | qwen; qwen3; qwen 3; qwen3.5; qwen3.6; qwen3.8; qwq | Alibaba's open models.
+Qwen4 | qwen 4 | Alibaba's newest open models, popular for running at home.
+!DeepSeek | deepseek; deep seek | The Chinese lab behind strong, cheap open models.
+DeepSeek V4 | deepseek v4.1; deepseek v4.1 flash; v4.1 flash; deepseek v4 pro | DeepSeek's current open models.
+DeepSeek R1 | deepseek r2 | DeepSeek's reasoning models.
+Kimi | kimi k3; kimi k3.1; kimi k3.2; kimi k2; moonshot ai; =Moonshot + kimi|ai|model | Moonshot's large open models.
+GLM | glm 5; glm 5.4; glm 5.3; glm 5.2; z.ai; zhipu | Z.ai's open models, strong at coding.
+MiniMax | minimax h3; minimax m4; minimax m3; minimax m2 | The lab behind the M text models and H3 video.
+Tencent Hunyuan | hy4; hy4.1; hy3; hunyuan | Tencent's open models.
+!Mistral | =Mistral + ai|5|3|large|small|nano|flash|ceo|model|models|vibe|code|discovery|multimodal|ocr|french|france; mistralai; codestral; devstral; magistral; ministral; pixtral | The French lab and its open models.
+NemoChonk | | Mistral's December 2026 preview models.
+Llama | llama 4; llama 3; meta llama | Meta's older family of open models.
+Muse Glimmer | glimmer 1.5; muse glimmer 1.5 | Meta's open model that runs on one graphics card.
+Muse Spark | muse spark 1.3; meta muse | Meta's hosted Muse model.
+Grok | grok 5; grok 4.8; grok 4 | xAI's models and assistant.
+Grok Build | grok 4.8 build; cursor + grok|xai | xAI's coding product, which took over Cursor.
+Inkling | inkling 2; inkling 2 mini; thinking machines lab; thinkingmachines; thinking machines + ai|lab|inkling|murati | Thinking Machines' small open models.
+Amazon Ergo | ergo + amazon|aws|model | Amazon's first open-weight model.
+Amazon Nova | nova + amazon|aws|bedrock | Amazon's hosted models.
+Nemotron | nemotron 3; nvidia nemotron; dory2.0 | NVIDIA's open models.
+!Phi | =Phi-4; =Phi-5; phi + microsoft; microsoft mai; mai 1; mai 2 | Microsoft's own models.
+!Command A | =Cohere; coherelabs; command r plus; tiny aya | Cohere's models for business.
+IBM Granite | granite + ibm|model|embedding | IBM's small open models.
+OLMo | olmo 3; olmo 4; ai2; allen institute | Ai2's models, with all their data in the open.
+!Step | stepfun; step 3.5; step 4 flash; step code | StepFun's open models.
+ERNIE | ernie + baidu; baidu | Baidu's models and AI services.
+Doubao Seed | doubao; seed 2; bytedance seed; =ByteDance | ByteDance's models and assistant.
+Xiaomi MiMo | mimo + xiaomi|model|v2|v3; xiaomi + model|ai | Xiaomi's open models.
+Liquid models | liquid ai; =LFM2; =LFM3; lfm2.5 | Small, fast models for phones and laptops.
+SmolLM | smollm3; smolvlm; smolagents; smol + model|hugging | Hugging Face's very small models.
+Reka | reka ai; arcee; trinity + arcee|model | Smaller labs with open models.
+AI21 Jamba | jamba; ai21 | Models that mix two kinds of memory.
+Apple Intelligence | apple foundation model; foundation models framework; core ai + apple|gemma|macos|ios; apple + gemini | Apple's on-device models and features.
+OpenAI open models | gpt oss; openai open weight; openai open source model | The models OpenAI lets anyone download.
+Open-weight models | open weight; open model; open source model; open source ai; open source llm | Models you can download and run.
+Frontier models | frontier model; frontier ai; frontier lab | The most capable models of the moment.
+Small language models | small language model; =SLM; tiny model; small model; tiny llm | Models small enough for a phone.
+Reasoning models | reasoning model; chain of thought; thinking model; llm reasoning; reasoning effort | Models that think before they answer.
+Vision-language models | vision language model; =VLM; image text to text; multimodal llm; visual language model | Models that read pictures and text together.
+Multimodal models | multimodal; omnimodal; omni model; omni modal | One model for text, pictures, sound and video.
+World models | world model; interactive world; world simulator; world modeling; video world | Models that predict how a place changes as you act.
+World action models | world action model; =WAM + robot|action|model | World models that also choose a robot's next move.
+Vision-language-action models | vision language action; =VLA; action model | Models that turn seeing and words into robot movement.
+!Genie | genie 4; genie 3; project genie | Google DeepMind's worlds you can walk through.
+Embedding models | embedding model; text embedding; embedding + model|vector|search|llm | Turning meaning into numbers for search.
+Diffusion language models | diffusion language model; diffusion llm; =dLLM; text diffusion; inception labs; masked diffusion | Models that write all the words at once.
+Looped transformers | looped transformer; looped language model; looped model; loop transformer; looped + model|llm|moe|transformer|4b | Models that run the same layers several times.
+Mixture of experts | =MoE; mixture of expert; sparse moe | Models that only wake the parts they need.
+State space models | state space model; =Mamba; mamba 3; linear attention; gated deltanet; hybrid attention | An alternative to attention with cheaper memory.
+JEPA | =JEPA; joint embedding predictive; v jepa; ami labs; world model + lecun | Yann LeCun's idea: predict meaning, not pixels.
+Foundation models | foundation model | Large general models that others are built on.
+Time series models | time series foundation; time series forecasting; time series model; timesfm; chronos + forecasting|time|amazon | Forecasting with large pretrained models.
+Tabular models | tabpfn; tabular foundation; tabular model; tabular data | Pretrained models for tables.
+Speech recognition | speech to text; =ASR; whisper + openai|speech|transcription|audio|model; transcription; dictation | Turning speech into text.
+Text to speech | =TTS; speech synthesis; voice cloning; voice model; speech model; clone your voice | Turning text into a voice.
+Uncensored models | abliterated; uncensored; abliteration; heretic + model|abliterated | Open models with their refusals removed.
+Model leaderboards | lmarena; llm leaderboard; chatbot arena; artificial analysis; leaderboard + ai|llm|model; intelligence index | Who's ahead this week, and by which measure.
+AI benchmarks | benchmark + llm|ai|agent|model|coding; benchmaxxing; benchmark contamination; arc agi; humanity's last exam; gpqa; simple bench; simplebench | Tests that try to measure what models can do.
+SWE-bench | swe bench; deepswe; terminal bench; swe lancer | Coding tests built from real projects.
+METR time horizons | =METR; time horizon + ai|metr|task|model | How long a task AI can finish alone.
+Model deprecations | model deprecation; model retirement; sunset + gpt|model|openai|claude; retiring + model|gpt|claude|gemini | When a model you rely on is switched off.
+Model quality drops | nerfed; degraded performance; dumber + claude|gpt|codex|model; model degradation; quantized secretly | Complaints that a model got worse.
+!Refusals | refusal + model|ai|claude|gpt|llm|codex|behavior|vector|chatgpt; refuses + claude|chatgpt|gemini|grok|chatbot|opus|gpt; over refusal | Models that say no, rightly or not.
+AI API prices | api pricing + ai|llm|model|openai|claude; price cut + ai|model|openai|deepseek|anthropic; token price; cost of intelligence | What the labs charge per token.
+OpenRouter | open router | One address for hundreds of models.
+Hugging Face | huggingface; safetensors | Where open models and datasets live.
+Muse Ember | muse ember; ember 1.1 | A small open model from Meta's Muse family.
+Mistral 5 | mistral 5; mistral 5 nano; mistral 5 flash; mistral nano | Mistral's current models.
+Gemini Flash | gemini flash; gemini 3.8 flash; flash + gemini | Google's quick, cheap Gemini.
+Gemini Omni | gemini omni; omni + gemini|google | Google's model for making and editing video.
+Grok 5 | grok 5; grok 4.8; grok 4 | xAI's large models.
+Intellect | intellect 4; intellect 3; prime intellect | Open models trained by Prime Intellect.
+Apriel | apriel; servicenow + model|apriel|ai | ServiceNow's open models.
+Cohere Transcribe | cohere transcribe; cohere asr | An open model for speech recognition.
+PaddleOCR | paddleocr | Baidu's open tools for reading documents.
+European models | kolibri; eurollm; ovh + model|ai; teuken; european llm; european model; apertus; swiss + llm|model | Open models built in Europe.
+Model system cards | system card; model card; risk report | What a lab says about its own model.
+Rumoured models | rumor + openai|gpt|claude|gemini|model|deepseek; leaked + claude|gpt|gemini|openai|anthropic|model; upcoming model; next model | Leaks and guesses about what's next.
+Model comparisons | vs claude; vs gpt; vs gemini; claude vs; gpt vs; opus vs; vs opus; vs astra; vs codex; compared + claude|gpt|gemini | One model against another.
+Free models | free + claude|gpt|gemini|llm|model|models|tokens|api; free tier | Good models at no cost, and the catch.
+Open datasets | open dataset; hugging face dataset; dataset + open|release|million|billion | Data anyone may train on.
+Classifiers | classifier; text classification; content moderation; moderation + ai|llm|content | Small models that sort things.
+Model personalities | personality + ai|claude|gpt|model|chatgpt; character training; claude s constitution; model spec | How a model talks, and who decides.
+Model names | naming + model|gpt|claude|openai|gemini|ai; model names; name + model|gpt|gemini | Astra, Fable, Hydrogen, NemoChonk. Who picks these?
+Model knowledge | knowledge cutoff; memorization; memorize + llm|model|models|training; memorized; factual knowledge | What a model knows, and what it copied.

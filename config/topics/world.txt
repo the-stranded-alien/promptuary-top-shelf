@@ -1,0 +1,124 @@
+OpenAI | openai + lawsuit|altman|company|funding|deal|ipo|microsoft|employee | The company behind ChatGPT.
+Anthropic | anthropic + amodei|company|claude|ipo|lawsuit|stock | The company behind Claude.
+Anthropic IPO | anthropic + ipo|stock|share|trillion|valuation|filing; =ANT + stock|share|trillion | Anthropic becoming a public company.
+DeClaude boycott | declaude | Developers saying they'll leave Claude.
+Google DeepMind | deepmind; hassabis | Google's AI lab.
+Google | google + search|antitrust|ads|lawsuit|account|workspace|cloud|pixel | Search, ads and much of the internet.
+!Meta | =Meta + ai|facebook|zuckerberg|superintelligence|lawsuit|layoff|instagram|whatsapp|muse|employees|fined|eu|sues|sued|glasses|data|court|platforms|quest|users|openai|google; zuckerberg; meta superintelligence; meta s | Facebook's owner and its AI lab.
+Microsoft | microsoft + openai|windows|ai|layoff|365|nadella|teams|outage; nadella | Windows, Office, Azure and a share of OpenAI.
+Microsoft outages | microsoft outage; outlook + down|outage|bug; teams + microsoft|down|outage; microsoft 365 + outage|down | When the office stops.
+!Apple | =Apple + ceo|cook|app|lawsuit|eu|ai|siri|event|ternus|iphone|mac|ios|macos|google|openai|store|watch|intelligence|developer|chip|silicon|fine|patent|sues|sued|maps|music|tv|pay|icloud|airpods|vision; tim cook; john ternus; apple s | Phones, Macs and its slow road to AI.
+!Amazon | =Amazon + layoff|aws|prime|seller|ai|jassy|warehouse|alexa|employees|workers|ftc|sues|kindle|ring|delivery|trainium|robot; jassy; amazon s | The shop, the cloud and the chips.
+xAI | =xAI; x.ai; xai + musk|grok|memphis|colossus|spacex | Elon Musk's AI company.
+Elon Musk | musk; elon + musk|tesla|spacex | Tesla, SpaceX, X and the news.
+X and Twitter | twitter; x.com; =X + musk|twitter|post|platform|algorithm | The network that used to be Twitter.
+Safe Superintelligence | sutskever; ilya sutskever; safe superintelligence; =SSI + sutskever|safe|superintelligence | Ilya Sutskever's quiet lab.
+New AI labs | ai lab; neolab; reflection ai; periodic labs; humans and; ineffable intelligence; unconventional ai; ami labs; ai startup | Researchers who left to start again.
+Scale AI and data labelling | scale ai; surge ai; mercor; data labeling; data annotation; data labeller; turing + data|labeling | The people who teach the models.
+Palantir | palantir + ice|army|karp|contract|nhs; karp + palantir|alex | Data software for governments.
+!Oracle | =Oracle + cloud|openai|debt|layoff|layoffs|database|ellison|microsoft|java|data|security|ai|pre; larry ellison | The database firm that bet on data centres.
+IBM | ibm + quantum|mainframe|ai|watson|cobol|red | A very old computer company, still inventing.
+Salesforce | salesforce + ai|agentforce|slack|layoff; sap + ai|cloud|erp; servicenow; workday | The software companies run on.
+Stripe | stripe + payment|api|billing|atlas|valuation; adyen; payment processor; payment api | How the web gets paid.
+SoftBank | softbank + openai|son|arm|debt|invest; masayoshi son | The investor that goes all in.
+Alibaba and Chinese tech | alibaba; tencent; chinese ai; chinese tech; chinese model; baidu; china + ai|tech|chip|model|robot | The other half of the race.
+US–China AI race | ai race; china + race|nvidia|lead|beat; us china; ai cold war | Two countries, one contest.
+AI in India | india + ai|startup|tech|upi|data|it; indian it; upi + india|payment; sarvam; aadhaar | A billion users and a large IT industry.
+AI in Europe | european ai; europe + ai|tech|startup|sovereign; eu + ai|tech|digital|regulation; aleph alpha | Europe's rules and its own labs.
+AI in the Gulf | saudi + ai|data|humain; humain; g42; uae + ai|data|chip; abu dhabi + ai | Oil money buying computers.
+!AI in Japan and Korea | japan + ai|robot|chip|chips; south korea + ai|chip|chips|sovereign; sakana ai; =Naver; rapidus; exaone | Asia's other AI builders.
+EU AI Act | ai act; eu ai act; ai office | Europe's law on AI.
+AI regulation | ai regulation; ai law; ai bill; regulate ai; ai safety bill; ai legislation; ai executive order; ai preemption; state ai law; sb 53 | Rules for a fast-moving thing.
+The Trace Act | trace act; kyc for open; kyc on open | A US bill to check who downloads open models.
+Open models under threat | ban open; open source ai ban; open weights ban; kill open source; open source ai + bill|law|ban|congress | The argument about letting anyone download AI.
+AI safety | ai safety; ai risk; existential risk; p doom; pdoom; superintelligence; ai doom; ai catastrophe; responsible scaling | Could this go badly wrong?
+AGI | =AGI; artificial general intelligence; superintelligent; singularity; ai 2027; ai 2040; situational awareness | The machine that can do everything.
+Mathematicians against Anthropic | anti scientific; open letter + ai|anthropic|openai|scientist|mathematician; condemn + anthropic|openai|ai | Scientists objecting to how AI labs announce results.
+AI consciousness | ai consciousness; conscious ai; model welfare; ai welfare; ai sentience; sentient; ai rights; consciousness + ai|machine|llm | Is anyone in there?
+AI and jobs | ai job; job loss; ai layoff; ai replacing; replace workers; white collar; automation + job|worker|labor; workforce + ai; unemployment + ai; jobs + ai | Who's replaced, who's not, and by when.
+Tech layoffs | layoff; laid off; job cut; layoffs + tech|ai|company | Companies letting people go.
+AI productivity | ai productivity; productivity gain; productivity paradox; ai roi; return on ai; ai adoption; jevons | Is it paying off?
+AI bubble | ai bubble; bubble + ai|tech|burst|stock; ai crash; ai hype; ai winter; circular financing; ai boom | Is all this money coming back?
+AI spending | ai spending; capex; ai investment; ai capex; ai infrastructure + spending|billion|debt; ai debt | Hundreds of billions, in concrete and chips.
+AI startup funding | raises + ai|series|million|billion|seed; funding round; series a; series b; seed round; valuation + billion|ai|startup | Who raised what.
+AI acquisitions | acquires; acquisition + ai|startup|billion|company; acquihire; to acquire; joins + openai|anthropic|meta; joining + openai|anthropic|meta | Who bought whom.
+Y Combinator | y combinator; =YC + startup|s26|w27|f26|batch|backed; garry tan; demo day | The school for startups.
+Startups | startup + founder|lesson|failed|idea|bootstrapped|saas|school|year; indie hacker; bootstrapped; solo founder; one person company | Building a company, or just a product.
+Software as a service | =SaaS; saaspocalypse; saas + pricing|dead|ai; subscription + software|fatigue|app; seat based | Does rented software survive agents?
+Tech IPOs | =IPO + openai|spacex|tech|startup|filing|databricks|stripe; going public; =S-1; direct listing | Companies selling shares for the first time.
+OpenAI lawsuits | sues openai; openai lawsuit; openai + sued|court|judge|trial|sues; musk v openai; states sue; california sues | OpenAI in court.
+AI copyright | ai copyright; copyright + ai|training|openai|anthropic|lawsuit|fair; fair use; new york times + openai; getty images; training data lawsuit | Who owns what the models learned from?
+!AI and journalism | journalism + ai; newsroom + ai; news publisher; publisher + ai|google|traffic|deal; washington post + ai; ai fake news | The news, after the machines.
+Google antitrust | google + antitrust|monopoly|doj|breakup|remedy; antitrust; monopoly + tech|google|apple; digital markets act; =DMA + eu|apple|gatekeeper | Is it too big?
+Big tech | big tech; tech giant; tech billionaire; techno feudalism; tech oligarch; magnificent seven | A few companies with most of the power.
+Net neutrality and broadband | net neutrality; broadband; =ISP; =FCC; internet provider; fiber internet; 5g; 6g | Who runs the pipes.
+Military AI | military ai; autonomous weapon; pentagon + ai|anthropic|openai; defense tech; anduril; ai weapon; killer robot; army + ai|drone; military + ai|drone|openai|anthropic | AI goes to war.
+AI in government | government + ai|chatgpt|claude; ai in government; public sector + ai; govtech; ai minister; federal agency + ai | Machines in the ministry.
+!Elections and AI | election + ai|deepfake|bot; ai propaganda; disinformation; misinformation; ai super pac; political ads + ai; voters + ai | Votes, bots and fakes.
+Bitcoin | =BTC; bitcoin + price|mining|quantum|core|wallet; satoshi | The first cryptocurrency.
+Ethereum | =ETH; solana; smart contract; =DeFi; vitalik | Money and contracts that are programs.
+Crypto industry | cryptocurrency; crypto + exchange|scam|bank|hack|regulation; binance; coinbase; blockchain; nft; monero; web3 | Exchanges, scams and rules.
+Stablecoins | stablecoin; =USDC; tether; usdt + tether; digital dollar; digital euro; cbdc | Coins that try to stay worth a dollar.
+Prediction markets | prediction market; polymarket; kalshi | Betting on the news.
+Fintech | fintech; open banking; neobank; revolut; monzo; digital payment; credit card + network|visa|mastercard|payment; wero | Banks made of software.
+Quant trading | quantitative trading; algorithmic trading; high frequency trading; jane street; hedge fund; trading bot; backtest | Machines that trade.
+Bluesky and AT Protocol | bluesky; at protocol; atproto | An open network where you can take your followers with you.
+Mastodon and the fediverse | mastodon; fediverse; activitypub; pixelfed; lemmy | Social networks nobody owns.
+Reddit | reddit + api|ai|ban|google|data|moderator; digg; lemmy | The internet's front page, and its data deals.
+TikTok | tiktok + ban|us|deal|algorithm|bytedance; instagram; reels; short video | Short videos and who controls them.
+Discord | discord + ipo|age|id|server|bot|alternative; matrix + element|protocol|chat|synapse; irc; revolt chat | Where communities talk.
+Wikipedia | wikimedia; wikipedia + ai|editor|bot|article; grokipedia; encyclopedia | Free knowledge, used by every model.
+LinkedIn and hiring | linkedin; resume + ai|job|ats; ai recruiter; ai hiring; job application; ai interview; hiring + ai|bot|process | Looking for work among the bots.
+Remote work | remote work; return to office; =RTO; work from home; four day week; digital nomad; coworking | Where we work.
+Computer science education | computer science; cs degree; learn to code; learning to program; coding bootcamp; teaching + programming|computer|coding | Learning this in the age of AI.
+Computing history | computer history; history of + computing|computer|internet|unix|programming|ai; bell labs; xerox parc; turing + alan|machine|test; unix history; knuth; dijkstra | How we got here.
+Human attention | attention span; doomscrolling; screen time; brain rot; digital detox; smartphone ban; phone ban; dumbphone; social media addiction | What screens do to us.
+Mental health and chatbots | ai psychosis; ai therapy; ai therapist; chatbot + suicide|teen|therapy|mental|death; mental health + ai|chatbot|app; emotional dependence | When people confide in machines.
+Thinking with AI | cognitive offloading; critical thinking + ai; ai makes; outsourcing thinking; deskilling; brain + chatgpt|ai; ai fatigue | Does it make us sharper or lazier?
+Public opinion on AI | anti ai; ai backlash; hate ai; ai sentiment; ai poll; stop ai; against ai; luddite; ai skeptic; ai critic | How people really feel about it.
+AI ethics | ai ethics; ai bias; responsible ai; algorithmic bias; fairness + ai|algorithm|model; ethical ai; ai harm | Doing it fairly.
+Universal basic income | universal basic income; =UBI; basic income; post labor; wealth tax; token tax; robot tax; ai dividend | Sharing what the machines earn.
+Undersea cables | undersea cable; submarine cable; subsea cable | The wires under the sea that carry the internet.
+Sam Altman | altman; sam altman | OpenAI's chief.
+Dario Amodei | amodei | Anthropic's chief.
+Yann LeCun | lecun; hinton; geoffrey hinton; yoshua bengio; bengio | The researchers who started it, and disagree.
+Andrej Karpathy | karpathy | He explains AI better than most.
+Linus Torvalds | torvalds | He made Linux and Git, and still has opinions.
+NVIDIA stock | nvidia + stock|shares|earnings|valuation|trillion; nvda | The share price everyone watches.
+NVIDIA's leadership crisis | huang + resigns|resign|resignation|reinstated|reinstates|return|scandal|fired|ouster|interim|testimony; nvidia board; nvidia + ceo|board|interim | How NVIDIA lost its chief and took him back.
+OpenAI IPO | openai + ipo|valuation|filing; anflopic | Will OpenAI go public, and at what price?
+SpaceX and money | spacex + ipo|debt|shares|valuation|merger|stock | What the rocket company is worth.
+Private credit and AI debt | private credit; bond + ai|data|coreweave|meta|oracle; junk bond; goldman sachs + ai; debt + ai|data | Who lent the money.
+Congress and AI | congress + ai|openai|anthropic|act; senate + ai|chip|chips; testify + ai|altman|musk|zuckerberg; lawmaker + ai | What politicians ask, and what they do.
+Trump and tech | trump + ai|nvidia|chip|chips|tech|openai|anthropic|musk|zuckerberg|data; white house + ai|tech|nvidia | Politics at the top of the industry.
+California's AI rules | california + ai|law|openai|tech|privacy|age; newsom + ai|openai|bill | The state where most of it is made.
+Britain and tech | uk + ai|tech|online|data|encryption; ofcom; british + ai|tech; aisi | Rules, data and a safety institute.
+China's internet | china + internet|app|censorship|online; wechat; xiaohongshu; rednote; weibo; alipay | A web of its own.
+Chinese open models abroad | chinese model; chinese ai model; chinese open; chinese models + us|american|companies | Why so many firms run models from China.
+Taiwan | taiwan + chip|tsmc|china|ai|semiconductor | The island that makes the chips.
+Russia and tech | russia + internet|cyber|ai|hackers|app|telegram|drone|satellite; roskomnadzor; kaspersky | Hacks, blocks and drones.
+Ukraine's drones | ukraine + drone|starlink|ai|robot|starshield|satellite|cyber | A war fought with software.
+African tech | africa + ai|tech|startup|internet|starlink; nigeria + ai|tech; kenya + ai|tech; ghana + ai|tech | New builders, new problems.
+Shopify and online shops | shopify; etsy; woocommerce; ecommerce; e commerce; aliexpress; temu; shein | Selling things online.
+Facebook | facebook + meta|users|ads|down|group|marketplace|data | The old network, still huge.
+Instagram | instagram; threads + meta|instagram | Pictures, reels and teenagers.
+Dating apps | dating app; tinder; hinge + app|dating; bumble + app|dating; grindr | Love by algorithm.
+Duolingo | duolingo; language learning app; language app; learn languages | Learning a language from an owl.
+Open letters | open letter | Many names under one page.
+Tech worker unions | unionise; unionize; unionising; tech union; labor union + tech|ai|game; strike + ai|tech|writers|actors|game | Workers who organise.
+Tech in court | sues + google|meta|apple|amazon|microsoft|openai|anthropic|tesla; lawsuit + google|meta|apple|amazon|microsoft|tesla|ai; class action | Judges and big companies.
+Fines for big tech | fine + google|meta|apple|amazon|eu|tiktok|gdpr; fines + google|meta|apple|amazon|tiktok; billion fine | What breaking the rules costs.
+Patents | patent + ai|software|troll|apple|nintendo|lawsuit|chip; patent troll | Who owns an idea.
+Piracy | piracy; pirate + site|streaming|bay|meta; torrent; dmca; =DRM; anna s archive; library genesis | Copying, and those who try to stop it.
+Warren Buffett | buffett; berkshire + hathaway|ai|apple | An old investor in a new market.
+Effective altruism | effective altruism; rationalist + ai|community; longtermism; e/acc; accelerationism | The philosophies behind the labs.
+Pause AI | pause ai; ai pause; slow down ai; slow + frontier|ai; stop ai; ai moratorium | People who want it slowed or stopped.
+Predictions for 2027 | 2027 predictions; predictions + 2027; 2027 forecast; trends for 2027; what to expect in 2027 | What people think comes next.
+2026 in review | year in review; best of 2026; 2026 wrapped; 2026 recap; the year in; look back at 2026; state of 2026 | Looking back at the year.
+AI newsletters and shows | ainews; import ai; latent space; dwarkesh; lex fridman; interview + altman|amodei|hassabis|ai|karp | Where people follow all this.
+Productivity apps | productivity app; time tracking; pomodoro; habit tracker; bookmark manager; read later; clipboard manager | Little tools that promise more hours.
+Spam and robocalls | spam + email|call|text|ai|sms; robocall; sms + spam|scam|verification | Messages nobody asked for.
+CRM and marketing tools | hubspot; =CRM; mailchimp; marketing automation; email marketing; ai marketing; =GTM + ai|agent|engineer | How companies find customers.
+Consulting and AI | deloitte; mckinsey; accenture; pwc; kpmg; consulting + ai|firm; consultancy + ai | Advice about machines, from people.
+Insurance and AI | insurance + ai|cyber|claims|data|breach; insurer + ai|cyber | Pricing a new kind of risk.
+Housing and AI | real estate + ai|agent|app; rent + ai|algorithm|software; realpage; zillow | Homes, priced by software.

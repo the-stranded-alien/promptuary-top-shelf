@@ -1,0 +1,120 @@
+PostgreSQL | postgres; psql; pgvector; pg + extension|18|19 | The open database everyone keeps choosing.
+SQLite | libsql; sqlite + database|wal|file | The database inside your phone.
+Turso | turso + database|sqlite|rust | SQLite rewritten in Rust, with copies everywhere.
+DuckDB | ducklake; motherduck; duckdb + sql|wasm | Fast analysis in one small program.
+MySQL | mariadb; vitess; planetscale; innodb | Still behind a great many websites.
+MongoDB | documentdb; document database; ferretdb | The best known document database.
+Redis | valkey; dragonflydb; in memory cache; redis 8 | Very fast memory shared between programs.
+ClickHouse | clickhouse + database|cloud|query | Counting billions of rows quickly.
+!Snowflake | =Snowflake + data|warehouse|ai|cortex|databricks|cloud | The big cloud data warehouse.
+Databricks | delta lake; lakehouse; unity catalog; lakebase | Data and AI in one place.
+Apache Iceberg | iceberg + table|apache|catalog|lakehouse|data; parquet; data lake; open table format | Huge tables in plain files.
+Apache Spark | spark + apache|pyspark|databricks|sql; pyspark | Crunching data on many machines.
+Kafka | kafka + apache|stream|topic|broker; redpanda; warpstream; event streaming; stream processing; flink | Streams of events between systems.
+dbt | =dbt; data pipeline; data engineering; airflow; dagster; =ETL; data warehouse | Moving and shaping a company's data.
+SQL | sql + query|join|server|language|optimizer|database; sql server; query planner | The language databases still speak.
+Vector databases | vector database; vector search; vector index; =HNSW; qdrant; pinecone + vector|database|search; weaviate; milvus; chroma + vector|database; turbopuffer; vector quantization | Search by meaning, at scale.
+Elasticsearch | opensearch; full text search; lucene; meilisearch; typesense; tantivy; search engine + open|build|self|rust | Finding words in mountains of text.
+Supabase | | A database, logins and storage, ready to use.
+Neon and branching databases | =Neon + postgres|database|branch|serverless; serverless postgres; database branch | Databases you can copy like code.
+!Convex | =Convex + database|backend|dev|skills; firebase; instantdb | Backends that update the screen by themselves.
+CockroachDB | cockroachdb; spanner + google|database; yugabytedb; tidb; distributed database; distributed sql; aurora dsql | One database across the world.
+TigerBeetle | deterministic simulation testing; =DST + testing|deterministic|simulation; antithesis + testing|deterministic; jepsen | Databases tested by breaking everything.
+Database internals | b tree; =LSM; storage engine; write ahead log; =MVCC; query engine; build a database; database from scratch | How databases really work.
+ORMs | prisma + orm|database|postgres|schema; drizzle; =ORM; sqlalchemy; hibernate | Databases without writing SQL.
+Object storage | object storage; =S3 + aws|bucket|compatible|storage|amazon; r2 + cloudflare|storage; minio; backblaze; tigris + storage|object | Cheap, endless files.
+Kubernetes | k8s; kubectl; helm + chart|kubernetes; eks; gke | Running containers across many machines.
+Docker | podman; docker + container|compose|image|desktop; oci image; containerd; docker compose | Packing programs so they run anywhere.
+MicroVMs | microvm; firecracker; micro vm; gvisor; kata container; unikernel | Tiny virtual machines that start at once.
+Virtual machines | virtual machine; qemu; =KVM; proxmox; hypervisor; vmware; virtualbox; esxi; broadcom + vmware | Computers inside computers.
+Terraform | opentofu; pulumi; infrastructure as code; hashicorp; =IaC | Infrastructure written as text files.
+Ansible | nixos + config|server; configuration management; puppet + server|config | Setting up servers the same way every time.
+Nix | nixos; nixpkgs; nix + flake|package|shell|build|store; guix | Builds that come out the same, always.
+AWS | amazon web services; lambda + aws; =EC2; aws + amazon|outage|region|cloud|bedrock; re invent; cloudformation | The biggest cloud.
+Amazon Bedrock | bedrock + amazon|aws|model|agent | Models as a service on AWS.
+Google Cloud | gcp; =GCP; vertex ai; bigquery; cloud run | Google's cloud and its AI platform.
+Azure | azure + microsoft|openai|cloud|outage|foundry; microsoft foundry; azure ai | Microsoft's cloud.
+Cloudflare | cloudflare + outage|worker|dns|ai|cdn|tunnel | A large part of the web passes through it.
+Cloudflare Workers | durable object; workers ai; d1 + cloudflare; cloudflare worker | Code that runs close to every reader.
+Vercel | vercel + deploy|platform|next|agent|ai|pricing|fluid|sandbox | Hosting for web apps, and now agents.
+Fly.io | fly.io; railway + deploy|app|hosting|platform; render + hosting|platform|deploy; sprites + fly; heroku; netlify | Smaller clouds that developers like.
+Hetzner and cheap servers | hetzner; =VPS; ovh; bare metal; dedicated server; digitalocean | Renting a real computer for little money.
+Leaving the cloud | cloud exit; leaving the cloud; cloud repatriation; cloud bill; cloud cost; finops; egress fee | Companies buying their own machines again.
+European cloud | digital sovereignty; sovereign cloud; eu cloud; european alternative; sovereign ai; tech sovereignty | Europe trying to depend less on others.
+Serverless | serverless; edge function; edge computing; cold start; scale to zero; function as a service | Code without looking after a server.
+Durable execution | durable execution; temporal + workflow|durable|io|agent; restate; inngest; durable workflow; step functions | Long jobs that survive a crash.
+Observability | opentelemetry; otel; grafana; prometheus + metric|monitoring; datadog; honeycomb + observability|trace; distributed tracing; victoriametrics; monitoring + server|system|uptime | Knowing what your system is doing.
+eBPF | =eBPF; bpf; cilium; xdp + packet|bpf | Safe small programs inside the Linux kernel.
+!Outages | outage + cloud|service|aws|azure|google|github|openai|cloudflare|internet|microsoft|api|global|hours|site|network|online|faa|status|ai; =Down + is; post incident report; service disruption; downtime; went offline | What broke, and what was learned.
+Site reliability engineering | =SRE; on call; incident response; chaos engineering; reliability engineering; ai sre | Keeping things running.
+Load balancing | load balancer; load balancing; nginx; caddy; haproxy; envoy + proxy|gateway|mesh; reverse proxy; traefik; service mesh; istio | Sharing the traffic between machines.
+Caching | cache + invalidation|layer|cdn|distributed|hit|miss; caching; cdn; fastly | Remembering answers to go faster.
+Message queues | message queue; rabbitmq; =SQS; =NATS; job queue; pub sub; task queue | Letters between programs.
+Networking protocols | quic; http 3; tcp + congestion|handshake|stack|udp|ip; ipv6; bgp; congestion control; udp; ipv4 | The rules the internet runs on.
+DNS | dnssec; =DNS; domain name; icann; name server; domain registrar | The internet's address book.
+VPNs and WireGuard | wireguard; tailscale; =VPN; netbird; headscale; mesh vpn; zerotier | Private roads over the public internet.
+WebRTC | webrtc; livekit; video call; peer to peer; =P2P; jitsi | Talking directly between two browsers.
+Email infrastructure | dmarc; dkim; smtp; email deliverability; mail server; self hosted email; email server; resend + email | Getting a letter to arrive.
+Linux | linux kernel; linux desktop; linux distro; torvalds; linux + distro|gaming|driver|kernel|laptop|desktop|7 | The system behind most servers, and more desktops.
+Rust in Linux | rust for linux; rust + linux|kernel; rust driver | A new language in an old kernel.
+Linux distributions | debian; ubuntu; fedora; arch linux; opensuse; alpine linux; red hat; linux mint; bazzite; atomic desktop | The many flavours of Linux.
+Omarchy | hyprland; omarchy + dhh|linux|arch | DHH's ready-made Linux setup.
+Wayland | x11; =X11; compositor; gnome; kde; plasma + kde|desktop; niri; cosmic + desktop|system76; window manager | How Linux draws its desktop.
+systemd | init system; journald | It starts everything on most Linux machines.
+FreeBSD and OpenBSD | freebsd; openbsd; netbsd; =BSD; illumos | The other free Unixes.
+!Haiku and hobby systems | haiku os; haiku + os|beos|activity|board|contract; reactos; hobby os; operating system + scratch|hobby|toy|write|building|bare; redox os; serenityos; plan 9 | Operating systems made for love.
+!Windows | =Windows + microsoft|update|11|12|10|xp|98|95|3.1|linux|mac|macos|native|app|kernel|server|defender|driver|security|laptop|pc|users | Microsoft's system and what people make of it.
+WSL | =WSL; wsl2; wine + windows|linux|proton|macos; proton + steam|linux|valve|wine | Running one system inside another.
+macOS | macos 27; macos tahoe; macos + apple|app|bug|liquid|update|menu; menu bar app; mac app | Apple's desktop system.
+Liquid Glass | liquid glass | Apple's see-through design, loved and hated.
+File systems | filesystem; file system; zfs; btrfs; bcachefs; ext4; fuse + filesystem|mount; ntfs | How a disk keeps your files in order.
+Data compression | compression + algorithm|data|zstd|lossless|image; zstd; lz4; brotli; jpeg xl; gzip; deflate | Making things smaller.
+Backups | backup + restic|data|encrypted|restore|strategy; restic; borgbackup; data loss; disaster recovery | The copy you'll be glad you made.
+Digital preservation | internet archive; wayback machine; link rot; web archive; data hoarding; archiveteam; anna s archive | Keeping the past from disappearing.
+FFmpeg | ffmpeg; =AV1; =AV2; video codec; video encoding; x264; =H.264; =HEVC; handbrake; gstreamer | The tool behind nearly all video.
+JSON and data formats | json + parse|format|file|schema|faster|yaml; yaml; toml; csv; msgpack; =TOON; data format; json.parse | How programs write things down.
+Unicode and time zones | unicode; time zone; timezone; leap second; emoji; daylight saving; utf 8 | The small things that break everything.
+!IDs and hashes | uuid; hash function; hash table; bloom filter; hash map; consistent hashing; probabilistic data structure | Clever ways to name and find things.
+Consensus algorithms | raft + consensus|protocol|distributed; paxos; consensus algorithm; distributed consensus; byzantine fault | How computers agree.
+Scientific computing | numpy; scipy; =HPC; supercomputer; supercomputing; fortran; numerical method; finite element; polars; pandas + dataframe|python|data | Big sums for hard questions.
+LLM gateways | ai gateway; llm gateway; litellm; llm proxy; llm router; model router; model routing | One door to many models.
+llama.cpp | llama cpp; ggml; llama server; llama + modchip|1.0|v1 | Runs large models on ordinary computers.
+Ollama | lm studio; jan ai; open webui; localai; local llm app | The easy way to run a model at home.
+vLLM | =vLLM; sglang; tensorrt; text generation inference; ai dynamo | Serving models to many people at once.
+Local AI | local llm; run locally; local model; runs locally; on device ai; on device; offline ai; private ai; locally + llm|model|ai; local coding | Models on your own machine, with nothing sent away.
+On-device models for phones | mobile llm; edge ai; litert; core ml; executorch; onnx; gemini nano; ai edge; =NPU + phone|run|model|llm | AI that runs in your pocket.
+AI cloud providers | coreweave; lambda labs; nebius; nscale; runpod; gpu cloud; neocloud; crusoe; together ai; vast.ai | Renting graphics cards by the hour.
+!Modal | =Modal + gpu|serverless|sandbox|sandboxes|cloud|labs|raises | Python functions on rented GPUs.
+Fast inference clouds | groq; cerebras; fireworks ai; baseten; sambanova; replicate + model|api|cloudflare; deepinfra | Companies that sell very fast answers.
+Amazon Aurora | aurora + amazon|aws|postgres|mysql|dsql; alloydb; =RDS + aws|amazon; cloud sql | Managed databases from the big clouds.
+DynamoDB | dynamodb; scylladb; cassandra + apache|database; key value store; =KV + store|database; rocksdb | Simple tables that never slow down.
+QuestDB and time series | questdb; timescale; influxdb; time series database; tigerdata | Databases for things that happen every second.
+Redis and AI | redis + agent|memory|vector|langcache|ai | Memory for models and agents.
+BigQuery | bigquery; looker; google cloud + data | Google's giant spreadsheet.
+Dataframes | polars; pandas + dataframe|python|data; arrow + apache|flight|query; =Dask; dataframe | Tables in code.
+Business intelligence | bi tool; business intelligence; metabase; dashboard + data|analytics|open|metrics; tableau; power bi | Charts that companies argue over.
+Web analytics | web analytics; product analytics; posthog; plausible + analytics; google analytics; umami | Counting visitors.
+Logs | log management; logging + structured|production|system; log analysis; =Loki; journald; syslog | What the server wrote down.
+Datadog | datadog; new relic; dynatrace; splunk; signoz; sentry + error|monitoring | The big names in monitoring.
+Status pages | status page; uptime monitoring; =SLA; =SLO; status + openai|github|claude|incident | Is it down, or is it me?
+Data center networking | ethernet; infiniband; nvlink; =RDMA; juniper; cisco + router|network|vulnerability|ai; arista; network switch | The wires inside.
+Routers | router + 5g|wifi|openwrt|vulnerability|firmware|home|ban|tp; tp link; gl.inet; mikrotik; ubiquiti; unifi | The box in the hallway.
+Remote desktops | remote desktop; =RDP; vnc; rustdesk; teamviewer; anydesk; moonlight + stream; sunshine + moonlight|stream | Another computer on your screen.
+Mail and calendars | gmail; outlook + microsoft|email|calendar; email client; mail client; caldav; proton mail; protonmail; fastmail; calendar app | Where the day is planned.
+Dropbox and file sync | dropbox; syncthing; nextcloud; google drive; onedrive; file sync; file sharing; icloud | Your files, everywhere.
+Media servers | jellyfin; plex; navidrome; immich; media server; photo library | Your own films, music and photos.
+RSS | rss reader; rss feed; feed reader; atom feed; =RSS | Following websites without an algorithm.
+XMPP, IRC and Matrix | xmpp; irc; matrix + element|protocol|synapse|chat|server | Chat that nobody owns.
+MQTT and IoT | mqtt; iot; internet of things; industrial iot | Things that send messages.
+Document formats | libreoffice; odf + document|format; docx; pdf + editor|reader|viewer|export|format|converter|tool; typst; latex; office suite; onlyoffice | Pages, and the programs that hold them.
+Markdown | markdown | Plain text with small marks, now the language of agents.
+Printers | printer + driver|ink|hp|cups|firmware|thermal|linux|paper; cups + printer|printing; thermal printer; inkjet | Still the hardest problem in computing.
+Barcodes and QR codes | qr code; barcode; nfc; rfid | Small squares that hold a link.
+GPS and location | gps; gnss; galileo + satellite|gnss; indoor positioning; gps jamming; gps spoofing | Where am I?
+Satellite phones and mesh | satellite phone; satellite messaging; mesh network; off grid; emergency communication | Talking when the towers are gone.
+Payments infrastructure | payment gateway; payment system; =ISO + 20022; card network; =ACH; pix + payment|brazil; sepa; instant payment | How money moves.
+Bank and airline outages | bank + outage|offline|cyber|down|breach|hack; airline + outage|system|cyber|ground|breach; banks + offline|cyber|outage | When old systems meet a bad day.
+Y2K bugs | y2k; year 2038; 2038 problem; leap year bug; date bug | Dates that computers get wrong.
+Unix | =Unix; unix v4; posix; coreutils; busybox | The ideas under Linux and macOS.
+Android on other things | android + linux|browser|emulator|wasm|desktop|laptop|unker; waydroid; googlebook; chromebook; chromeos | Android where you didn't expect it.
+Homebrew computers | homebrew computer; homebrew cpu; breadboard; 8 bit computer; 16 bit computer; ttl computer; relay computer | Computers people build from parts.

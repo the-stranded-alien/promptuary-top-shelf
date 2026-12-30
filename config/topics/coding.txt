@@ -1,0 +1,100 @@
+AI coding agents | coding agent; ai coding; agentic coding; ai programming; agentic engineering; ai code; coding with ai; code with ai | Agents that write, test and change software.
+Claude Code | | Anthropic's coding agent for the terminal and editor.
+Codex | openai codex; codex cli; codex + openai|cli|agent|skill|gpt|sandbox|claude|cursor | OpenAI's coding agent.
+!Cursor | =Cursor + editor|ide|ai|agent|agents|code|composer|claude|codex|cli|xai|alternative|copilot|replit; cursor.com | An editor built around AI.
+GitHub Copilot | copilot + github|code|coding|vscode|agent | GitHub's coding assistant.
+OpenCode | open code + agent|ai|cli | An open-source coding agent for any model.
+Gemini CLI | antigravity cli | Google's coding agent for the terminal.
+Pi coding agent | pi coding; pi + claude|codex|opencode|agent|extension|harness; pi mono | A small coding agent you can take apart.
+!Amp | ampcode; sourcegraph amp; =Amp + coding|agent|sourcegraph | A coding agent from the makers of Sourcegraph.
+Devin | devin + cognition|agent|ai|gpu|bot; cognition ai; windsurf | Cognition's software engineer agent.
+Kiro | | Amazon's editor that starts from a written plan.
+Factory droids | factory.ai; factory droid; droid + factory|coding | Coding agents for company codebases.
+!Warp | =Warp + terminal|agent|agents|oz | A terminal with agents inside.
+!Zed | =Zed + editor|agent|rust|gpui|fork|ui; zed.dev | A fast editor written in Rust.
+JetBrains | intellij; pycharm; junie + jetbrains|agent; webstorm | IntelliJ and its family of editors.
+Visual Studio Code | vs code; vscode; vscodium; vs code extension | The editor most developers use.
+Cline and Roo | cline; roo code; kilo code; kilocode | Open coding agents inside VS Code.
+Aider | aider + coding|ai|chat | One of the first coding agents for the terminal.
+!Conductor | =Conductor + claude|codex|agents|mac; superset + agents|claude|codex|worktree | Running several coding agents side by side.
+T3 Code | | An open interface for coding agents.
+Herdr | | Keeps many terminal agents in order.
+Qwen Code | qwen coder; qwen3 coder | Alibaba's coding agent and models.
+Mistral Vibe | mistral code; vibe cli | Mistral's coding agent.
+Replit | | Building and hosting apps in the browser with an agent.
+Lovable | lovable + app|ai|vibe|dev; lovable.dev | Websites and apps made by describing them.
+Bolt and v0 | bolt.new; v0 + vercel|app|ai; v0.dev; bolt + stackblitz | App makers that work from a sentence.
+Vibe coding | vibe coded; vibe coder; vibecoding; vibecoded; vibe code | Making software by asking, without reading the code.
+Software factories | software factory; dark factory; code factory; lights out + software|code | Teams of agents that ship with few people watching.
+Spec-driven development | spec driven; spec kit; specification driven; openspec | Writing the plan first and letting agents build it.
+AI code review | code review; ai reviewer; coderabbit; greptile; review + pr|prs|pull | Who checks the code when a machine wrote it.
+AI-generated code quality | ai generated code; cognitive debt; ai slop + code|pr|open; llm generated code; slop code; comprehension debt | What AI does to the code we have to live with.
+Technical debt | tech debt; legacy code; legacy modernization; cobol; mainframe | Old choices that slow new work.
+AI slop | slop; ai spam; dead internet; enshittification | The flood of cheap generated content.
+AI bans in open source | bans ai; no ai policy; ai policy + open|project|contribution|source; ai contribution; ban ai; ai free | Projects deciding whether to accept AI's code.
+Git worktrees | git worktree; worktree | Several copies of one project, one for each agent.
+Git | git + commit|rebase|merge|branch|repo|client|history|clone|cli; git client; git hook | How software keeps its history.
+Jujutsu | jujutsu + vcs|git; =jj + vcs|git|jujutsu | A friendlier way to keep code history.
+GitHub | github + down|outage|pricing|actions|pages|issues|stars|repo|microsoft | The home of most open code, and its troubles.
+GitHub Actions | actions runner | Automation that runs with your code.
+Leaving GitHub | codeberg; forgejo; gitea; sourcehut; tangled + git|atproto|forge; self hosted git; github alternative | Other places to keep code.
+GitLab | | A complete home for a team's code.
+CI/CD | ci cd; continuous integration; build pipeline; ci pipeline; flaky test; merge queue | Checking and shipping every change by machine.
+Pull requests | pull request; stacked pr; stacked diff; =PRs | How teams discuss a change.
+Test automation | end to end test; e2e test; playwright; cypress + test|testing; test driven; =TDD; unit test; property based testing; fuzzing; mutation testing | Checking software without clicking through it.
+Debugging | debugger; root cause; post mortem debugging; heisenbug; =gdb; lldb | Finding out why it broke.
+!Developer productivity | developer experience; =DX; developer productivity; productivity + developer|developers|engineer|engineers|coding; developer velocity | Does any of this really make us faster?
+Developer jobs | software engineer + job|layoff|career|future|hire|hiring; junior developer; programming career; tech job; developer job; software engineering job | What AI is doing to the profession.
+Technical interviews | coding interview; leetcode; technical interview; system design interview | Hiring programmers when AI knows the answers.
+System design | distributed system; software architecture; microservice; event sourcing; monolith + microservice|modular|architecture | How big software fits together.
+API design | rest api; graphql; grpc; api design; openapi; protobuf | How programs agree to talk.
+Terminal apps | =TUI; terminal app; terminal ui; terminal emulator; ratatui; bubble tea; ghostty; kitty terminal | Interfaces made of text.
+Command-line tools | command line; cli tool; =CLI + tool|rust|fast|written|agent; shell script; bash + script|shell; zsh; fish shell; nushell | Small programs you type.
+tmux | zellij; terminal multiplexer | Many terminals in one window.
+Neovim | vim; vim + editor|plugin|motion | The keyboard-only editor and its many plugins.
+Emacs | org mode; elisp | The editor that's also a way of life.
+Local-first software | local first; =CRDT; offline first; sync engine | Apps that keep your data with you.
+Self-hosting | self hosted; self host; self hosting; self hostable; homelab; home server | Running your own services at home.
+Low-code tools | no code; low code; internal tool; retool | Building without much programming.
+Developer documentation | documentation + ai|docs|developer|llm; docs as code; llms.txt; readme + ai|github|agent; mintlify | Docs for people, and now for agents too.
+Diagrams as code | mermaid; excalidraw; architecture diagram; diagram as code; tldraw; diagram + ai|agent|code | Drawing systems from text.
+Notebooks | jupyter; marimo; notebook + python|data|jupyter|reactive | Code, results and notes on one page.
+Code search | sourcegraph; code search; semantic code search; tree sitter; ripgrep; codebase index | Finding your way round a big codebase.
+Language servers | language server; =LSP; linter; formatter; biome; eslint; oxc; prettier + format|code | The helpers behind your editor.
+Monorepos | monorepo; bazel; turborepo; nx + monorepo|build; build system; buck2 | One repository for everything.
+Package managers | package manager; homebrew; =npm + package|install|registry; pnpm; yarn + package|npm | How software installs other software.
+uv and Ruff | =uv + python|astral|pip; ruff + python|lint|astral; astral + uv|python|ruff|ty; pyx | Astral's very fast Python tools.
+Software supply chain | supply chain; dependency confusion; =SBOM; slsa; trusted publishing; malicious package; malicious npm; pypi | Can you trust the code you install?
+Open source funding | open source maintainer; maintainer + burnout|funding|open|quit; open source funding; open source sustainability; tip jar + open | Who pays for the software everyone uses.
+Software licences | open source license; =GPL; =AGPL; license change; relicense; source available; fair source; mit license | What you may do with someone else's code.
+Clean-room rewrites | clean room; rewrite + rust|ai|codebase; rewritten; rewriting + rust|ai; ported + rust|wasm|webassembly|go | Copying software without copying its code.
+Static recompilation | static recompilation; statically recompiled; decompilation; recomp + game|native; decompiled; pc port; native port | Old games turned into programs for new machines.
+Reverse engineering | reverse engineer; reverse engineered; ghidra; ida pro; disassembly | Taking software apart to see how it works.
+Performance engineering | performance tuning; profiling; flame graph; =SIMD; performance optimization; optimization + performance|compiler | Making programs fast.
+Feature flags | a/b test; feature flag; feature toggle; experimentation platform; optimizely; launchdarkly | Turning things on for some people first.
+!Linear | =Linear + issue|app|agent|agents|changelog|jira|alternative|documents; jira | Keeping track of the work.
+Stack Overflow | stackoverflow | The question site AI learned from, and what's left of it.
+!Slack | =Slack + app|apps|bot|message|messages|salesforce|workspace|alternative|channel|channels|discord|telegram|claude|agent|agents | The office chat, and the agents moving in.
+!Notion | =Notion + app|ai|agent|agents|database|alternative|open|openai; =Obsidian + plugin|notes|vault|app|markdown; note taking app; second brain | Where people keep what they know.
+Hacker culture | demoscene; code golf; advent of code; esolang; chaos communication congress; 40c3; programming contest | Programming for the fun of it.
+Tech blogging | personal website; blogging; indieweb; rss feed; static site; personal site; small web | People still making their own web pages.
+Decompiled and leaked source | source code leak; source code leaked; leaked source; source leak; source code leaks | Code that got out.
+Kanban boards | kanban; task board; todo app; to do app; task manager; todo list | Lists of work, for people and agents.
+Refactoring | refactor; refactoring; code migration; codebase migration; migrate + codebase|rust|typescript|react | Changing the shape of code without changing what it does.
+Code comments and naming | code comments; naming things; clean code; code style; readable code | Writing code that others can read.
+Dependencies | dependency; zero dep; zero dependency; zero dependencies; vendoring; dependency hell; dependabot; renovate + dependency | Everyone else's code in your code.
+Dotfiles and setups | dotfiles; my setup; my claude code setup; development environment; dev environment; devcontainer; dev container | How people arrange their tools.
+Software quality | software quality; bug + software|worst|production; software rot; software is; bad software; reliability + software | Why programs break.
+Software engineering culture | engineering manager; engineering culture; tech lead; staff engineer; code ownership; software craftsmanship; craft + software|programming | How teams build things.
+Software estimation | agile; scrum; sprint planning; story points; estimation + software|project | Guessing how long it takes.
+Open source projects | open source alternative; open sourced; open sourcing; now open source; is open source; going open source | What was given away this week.
+Going closed source | private source; closed source; no longer open source; no more open source; source backports | Open projects that shut the door.
+Archived projects | archived their repo; is dead; abandoned + project|repo|open|software; unmaintained; end of life; sunsetting; shutting down | Software that stopped.
+Hackathons | hackathon; hacksgiving; game jam; js13k; buildathon | Building something in a weekend.
+Programming books and courses | textbook; free course; programming book; tutorial + programming|rust|python|llm|forth|kernel; =MIT + course|lecture | Learning to build things.
+Code playgrounds | playground + code|browser|language|online; online ide; repl + browser|language|online; stackblitz | Trying code without installing it.
+Code generation | code generation; codegen; llm generated; generated code; program synthesis | Programs written by programs.
+SQL agents and database tools | database client; database gui; sql client; sql editor; sql workspace; navicat; dbeaver | Windows into your data.
+API clients | postman; bruno + api|postman; insomnia + api|client; api client; curl; http client | Poking at other people's servers.
+Commit messages | commit message; conventional commit; changelog; release notes + ai|generate|tool; semver | Saying what changed.
+Bitbucket and Atlassian | bitbucket; atlassian; confluence | Tools that many companies still use.

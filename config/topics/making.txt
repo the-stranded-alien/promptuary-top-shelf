@@ -1,0 +1,60 @@
+AI video | ai video; video generation; text to video; image to video; video model; generative video; ai generated video; video generator | Films made from a sentence.
+MiniMax H3 | h3 + minimax|video|lora|vae|looped | An open video model that people keep extending.
+Seedance | seedance 2.6; seedance 2.5 | ByteDance's video model.
+Sora | sora + openai|video|app | OpenAI's video model.
+Veo and Flow | veo; veo 4; veo 3; google flow; flow + google|video; gemini omni | Google's tools for making film.
+!Kling | =Kling; hailuo; pika labs; =Vidu | More makers of video models.
+!Runway | =Runway + video|gen|model|aleph|ai; luma ai; higgsfield | Video tools for professionals.
+Wan and open video | =Wan + video|2.2|alibaba|3; ltx; ltx 2; hunyuanvideo; open video model; ltx video | Video models you can run yourself.
+Real-time video generation | real time video; realtime video; interactive video; streaming video generation; live video + ai|generation | Video that's made while you watch.
+AI images | ai image; image generation; text to image; image generator; image model; ai generated image; ai art | Pictures from words.
+Image editing models | image editing; ai photo; photo editing; image edit; photoshop; background removal; inpainting | Changing a photo by asking.
+GPT Image | gpt image; chatgpt image; image 2 + openai|gpt; images 2.0 | OpenAI's picture maker.
+Midjourney | midjourney v8 | The image maker artists know best.
+Stable Diffusion | sdxl; stability ai; stable diffusion 3 | The model that opened up image making.
+!FLUX | flux.2; flux 2; flux.3; black forest labs; flux + image|kontext|klein | Open image models from Black Forest Labs.
+Qwen Image | z image; qwen image edit; seedream; hidream; =GLM-Image; open image model | Open image models from China.
+ComfyUI | comfy + ui|workflow|node|cloud | Image and video making as a graph of boxes.
+Text-to-3D | text to 3d; image to 3d; 3d generation; 3d model generation; 3d asset; trellis + 3d|microsoft; generative 3d; meshy | Objects from a photo or a sentence.
+Gaussian splatting | gaussian splat; 3dgs; 4dgs; splat + gaussian|3d|viewer; radiance field; nerf + 3d|scene|radiance | Turning photos into a place you can enter.
+3D reconstruction | 3d reconstruction; photogrammetry; structure from motion; =SLAM; depth map; novel view; scene reconstruction; vggt | Rebuilding the real world from pictures.
+Blender | blender + 3d|mcp|render|addon|geometry|foundation|5 | The free 3D studio.
+Avatars and talking heads | ai avatar; talking head; digital human; lip sync; heygen; virtual avatar; vtuber; live2d; portrait animation | Faces made to speak.
+AI animation | ai animation; motion generation; motion capture; character animation; text to motion; animation + ai|3d|model|motion | Making things move.
+Motion graphics from code | motion graphics; remotion; hyperframes; motion canvas; manim; code to video | Videos written as programs.
+AI video editing | video editing; video editor; capcut; davinci resolve; premiere pro; descript; editor for video; auto editing | Cutting film with help.
+AI music | ai music; music generation; suno; udio; music model; text to music; ai song; lyria; ai generated music | Songs nobody played.
+AI voices | elevenlabs; ai voice; voice cloning; voice changer; dubbing; ai dubbing; voice actor | Voices that sound like people.
+Audio models | audio generation; audio model; sound effect; audio understanding; audio language model; source separation; audio + model|ai|llm|diffusion | Making and hearing sound.
+Music production | =DAW; synthesizer; vst + plugin|synth|audio; ableton; midi; strudel; live coding + music; modular synth; audio plugin | Making music with software.
+Neural amp modelling | guitar amp; amp modeler; neural amp; guitar pedal; guitar + ai|amp|plugin|pedal | Guitar amplifiers learned by a network.
+Adobe | adobe firefly; firefly + adobe; lightroom; adobe + ai|creative|subscription|photoshop | The software most designers rent.
+Photography | camera + sensor|film|lens|raw|computational; computational photography; photography; raw photo; darktable; fujifilm | Pictures of real things.
+Generative art | creative coding; generative art; shader; glsl; p5.js; plotter + pen|art; processing + sketch|art | Drawing with code.
+!Procedural animation in browsers | svg animation; canvas animation; svg + animated|generator|editor|path; css animation | Small moving things on web pages.
+Presentations by AI | ai slides; ai presentation; powerpoint; slide deck; gamma + slides|presentation|ai; pptx; slides + ai|agent|html | Slides you didn't have to make.
+AI in film | hollywood + ai|openai|film; ai film; ai actor; ai movie; film industry + ai; netflix + ai|generative; screenwriter + ai | What studios and actors make of it.
+AI in games studios | game studio + ai; ai + npc|steam|gamers; steam + ai|disclosure; nvidia ace; ai npc | Characters and art made by models.
+AI and artists | artist + ai|copyright|protest; ai art + ban|contest|theft; illustrator + ai; creative industries + ai; glaze + ai|art | What happens to people who make things.
+AI and authors | author + ai|copyright|lawsuit|settlement; ai book; ai novel; writer + ai|chatgpt; publisher + ai|copyright; book + ai|generated | Books, writers and machines.
+Digital fashion and try-on | virtual try on; try on; fashion + ai|model; ai model + fashion|photoshoot | Clothes on a body that isn't there.
+Maps and geography | openstreetmap; google maps; gis; =GIS; maplibre; map + interactive|tile|open|vector; geospatial; satellite imagery | Drawing the world.
+Data visualisation | data visualization; data visualisation; d3.js; chart library; dataviz; visualization + data|interactive|chart; infographic; plotly | Making numbers visible.
+Interactive explainers | visual explanation; interactive explanation; explorable; visual guide; interactive guide; visualizing; visualized | Pages you learn from by playing.
+YouTube | youtube + creator|ai|video|ads|algorithm|premium; youtuber | The world's video library, and its rules.
+Podcasts | podcast + ai|app|open|apple|spotify; ai podcast; audio overview; audiobook | Things to listen to.
+Spotify | spotify + ai|royalty|music|app | Streaming and its artists.
+Upscaling | super resolution; upscaler; upscaling; frame interpolation; frame generation; video restoration; denoising; image restoration | Making pictures sharper than they were.
+Virtual worlds | virtual world; metaverse; roblox; fortnite; second life; voxel world | Places made of code.
+AI films by amateurs | short film + ai|blender|claude|gpt; every frame; ai short; cinema + ai|agents | Whole films from one desk.
+Subtitles and dubbing | subtitle; captioning; captions; live caption; dubbing | Words under the picture.
+Screen recording | screen recording; screen recorder; obs studio; screenshot tool; demo video; loom + alternative|video | Showing what you did.
+Live streaming | live stream; livestream; twitch; hls + stream|video|elixir; streaming server; low latency streaming | Video as it happens.
+Netflix and streaming | netflix; disney; hbo; warner bros; streaming service; paramount | Where films are watched now.
+Colour and light | color space; oklch; color palette; dithering; hdr + image|color|photo | How screens show colour.
+Image formats | jpeg; png; webp; avif; jxl; image compression; image format | Boxes that hold a picture.
+Comics and drawing | xkcd; comic + ai|web|strip; drawing app; paint app; sketching; krita; procreate; whiteboard + app|collaborative|ai | Pictures by hand.
+Fonts from the past | bitmap font; pixel font; terminal font; ascii art; ansi art; braille | Letters made of dots.
+AI music bans | bans ai generated music; bans ai music; ai music + ban|bans|charts|label|streaming; tidal | Services that say no to machine-made songs.
+Movie and film apps | letterboxd; imdb; movie + app|recommendation|database; film + app|recommendation | Keeping track of what you saw.
+Electronic instruments | drum machine; =MIDI; moog; eurorack; theremin; sampler + music|audio; sequencer + music|midi | Noise, on purpose.

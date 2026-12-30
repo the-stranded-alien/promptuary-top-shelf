@@ -1,0 +1,92 @@
+Post-quantum cryptography | post quantum; =PQC; ml kem; ml dsa; quantum safe; quantum resistant; q day; =KEM; slh dsa | New locks for when quantum computers arrive.
+P=BQP claim | p bqp; =BQP; shkreli + openai|quantum|bqp | A claim that ordinary computers can match quantum ones. It isn't proven.
+Factoring and RSA | =RSA + key|factoring|crypto|2048|1024|attack; integer factorization; elliptic curve; ecdsa; discrete log; shor; =ECC + curve|crypto|key|break | Are today's locks still safe?
+Cryptography | cryptographic; cryptographer; hash collision; sha 1; sha 256; md5; zero knowledge; homomorphic; encryption algorithm | The maths of secrets.
+Zero-knowledge proofs | zk proof; zero knowledge proof; zksnark; zkvm; =ZK + proof|rollup|circuit | Proving you know something without saying it.
+Homomorphic encryption | homomorphic; =FHE; confidential computing; trusted execution; =TEE; secure enclave; private inference | Working on data without seeing it.
+End-to-end encryption | end to end encrypted; e2ee; encrypted messaging; end to end encryption; encryption backdoor | Messages only the two of you can read.
+Chat Control | chat control 2.0; client side scanning | The EU plan to scan private messages.
+!Signal | =Signal + app|messenger|encrypted|encryption|foundation|messaging|messages|whittaker|chat|desktop|whatsapp; meredith whittaker | The private messenger.
+WhatsApp | whatsapp + meta|message|chat|privacy|bug|ai | The world's most used messenger.
+Telegram | telegram + durov|bot|channel|app|russia | A messenger with channels and bots.
+Prompt injection | prompt injected; indirect prompt injection; injection attack + ai|llm|agent|prompt; tool poisoning; tool poisoned; =promptware | Hidden text that takes over an agent.
+Jailbreaks | jailbreak; jailbreaking; red team; red teaming; adversarial attack; adversarial prompt | Talking a model out of its rules.
+AI-powered hacking | ai hacker; ai hacking; offensive ai; ai cyberattack; ai cyberattacks; autonomous hacking; ai powered attack; cyber range; ai pentest; agentic offensive; hackers + ai|claude|artex | Attackers with agents.
+ARTEX | =ARTEX; artex + ai|hacking|framework|fbi|rce | A hacking framework that the FBI has warned about.
+AI bug finding | ai found; ai vulnerability; vulnerability + ai|llm|claude|agent|mythos; bug bounty; big sleep + google; ai bug report; security agent | Models that find holes before others do.
+Sandbox escapes | sandbox escape; container escape; vm escape; escaped sandbox | Getting out of the box.
+Model weight theft | leaked weights; stolen weights; weight exfiltration; model leaked; leaked on hugging face; distillation attack | Models that got out.
+Malicious models and skills | malicious skill; malicious model; malware + hugging|gguf|skill|model|mcp; malicious mcp; malicious extension; poisoned model | Downloads that do more than they say.
+Data poisoning | data poisoning; backdoor + model|llm|ai|weights; poisoned data; model backdoor; sleeper agent | Spoiling what a model learns.
+Claude Desktop device checks | claude desktop + check|hidden|scan|trojan|spy|umber|scanner|device; umber finch | The row over a hidden system check in Claude's Windows app.
+AI privacy | ai chat log; chat history + ai|chatgpt|court; zero data retention; training on your data; ai + privacy|surveillance; harvests user data | What the assistants keep about you.
+Shadow AI | shadow ai; data leak + ai|chatgpt|employee; ai governance; ai compliance; ai policy | Staff using tools nobody approved.
+Java4Shell | cve 2026 114938 | A severe hole in Java from November 2026.
+PHP2Shell | | A severe hole in PHP from late October 2026.
+NemesIIS | cve 2026 142748; =IIS + microsoft|rce|asp.net|exploit | A hole that let attackers into Microsoft web servers.
+Remote code execution bugs | =RCE; remote code execution; pre auth; unauthenticated + rce|exploit|access|remote | Holes that let strangers run commands.
+CVEs | =CVE; cve + 2026|nvd|critical|database|program; critical vulnerability; vulnerability disclosure; =NVD; cvss | The public list of known holes.
+Zero-days | zero day; 0day; zero click; exploit chain; actively exploited; known exploited; in the wild + exploit|exploited | Holes used before there's a fix.
+Patching | patch tuesday; security update; security patch; unpatched; patch + vulnerability|security|critical|emergency | Closing the hole in time.
+Ransomware | ransomware gang; ransom + attack|hacker|paid|data; lockbit; double extortion | Paying to get your files back.
+Data breaches | data breach; breached; leaked data; stolen data; data leak; hacked; personal data + stolen|exposed|leaked; shinyhunters | Whose data got out this time.
+Cyberattacks | cyberattack; cyber attack; cyber incident; cybersecurity incident; security incident; hackers + used|stole|breach|attack | Attacks on companies and countries.
+State hackers | state sponsored; salt typhoon; volt typhoon; lazarus group; north korean hacker; chinese hacker; russian hacker; =APT + group|attack|28|29|41 | Governments that break in.
+Fake job scams | fake job; fake recruiter; job scam; north korean it worker; fake interview; fake candidate | Job offers that are traps.
+Phishing | phish; phishing + attack|email|campaign|kit; social engineering; clickfix; smishing; vishing; scam call | Tricks that make you open the door.
+Deepfakes | deepfake; ai impersonation; voice clone scam; nonconsensual; ai porn; fake video; ai fake | Faces and voices that were never there.
+Malware | infostealer; botnet; rootkit; trojan; malware + campaign|analysis|android|npm|linux; spyware; stealer | Programs that work against you.
+Spyware for hire | pegasus + spyware|nso; nso group; paragon + spyware; commercial spyware; stalkerware; predator + spyware | Phone surveillance that's for sale.
+npm attacks | npm + malware|attack|compromised|worm|supply|malicious|package|install; shai hulud; compromised package; pypi + malicious|malware|attack | Poisoned packages in JavaScript and Python.
+Leaked secrets | api key + leaked|exposed|stolen|secret; leaked secret; hardcoded secret; secret scanning; credential leak; exposed credentials; credential stuffing | Keys that end up in public.
+Passkeys | passkey; webauthn; fido2; yubikey; passwordless; security key | Signing in without a password.
+Password managers | password manager; bitwarden; 1password; keepass; vaultwarden; lastpass | One place for all your secrets.
+OAuth and sign-in | oauth; openid connect; =SSO; keycloak; =JWT; authentication + login|user|token|api|auth; multi factor; =2FA; session token | Proving it's you.
+Zero trust | zero trust; =ZTNA; network security; firewall; =SIEM; endpoint security; =EDR; crowdstrike; palo alto networks; zscaler | How companies guard their networks.
+Web security | =XSS; cross site; sql injection; csrf; content security policy; owasp; web security; burp suite; portswigger | Attacks on websites.
+TLS certificates | let s encrypt; tls certificate; certificate + tls|ssl|authority|expiry|validation; =TLS; openssl; boringssl; certificate authority | The padlock in your browser.
+OpenSSH | =SSH; ssh key; ssh + server|tunnel|agent|config|key | The way into every server.
+Kernel exploits | kernel exploit; privilege escalation; linux kernel vulnerability; local privilege; kernel + vulnerability|exploit|bug | Holes at the very bottom.
+Hardware attacks | side channel; spectre; rowhammer; speculative execution attack; fault injection; glitching; secure boot; =TPM + bitlocker|bypass|key; bitlocker; hardware security | Attacking the chip itself.
+Car hacking | car hacking; vehicle security; can bus; key fob; car + hacked|vulnerability|tracking | Computers with wheels, and holes.
+Industrial systems security | =SCADA; =ICS + security|attack|industrial; critical infrastructure; industrial control; water system + hack|attack; power grid + attack|hack | Hacking water, power and factories.
+Microsoft security | sharepoint; exchange server; active directory; entra; microsoft defender; bitlocker + bypass; microsoft + vulnerability|hacked|breach | Holes in the software offices use.
+GrapheneOS | grapheneos; calyxos; lineageos; degoogle; custom rom | Private Android.
+Online age checks | age verification; age check; id verification; online safety act; digital id; age gate; kyc + ai|app|online | Showing papers to use the web.
+Social media bans for children | social media ban; under 16; ban social media; kids online; children online | Countries closing social media to the young.
+Government surveillance | mass surveillance; =NSA; warrantless; fisa; palantir; surveillance + state|police|camera|government; wiretap | Who is watching.
+License plate readers | flock safety; flock camera; license plate reader; =ALPR; flock + camera|police|safety | Cameras that log every car.
+Facial recognition | facial recognition; face recognition; clearview; biometric; face scan; face unlock | Known by your face.
+Ad tracking | data broker; tracking + ad|cookie|pixel|user|location; third party cookie; fingerprinting; ad tech; location data | Who follows you round the web.
+GDPR and privacy law | gdpr; privacy law; data protection; right to be forgotten; privacy policy; cookie banner; ccpa | Your rights over your data.
+Tor and anonymity | tor browser; tor network; =Tor + onion|browser|relay|network; onion service; anonymity; tails os; i2p | Hiding where you are.
+Censorship and shutdowns | internet shutdown; internet censorship; great firewall; censorship + internet|online|china|russia; vpn ban; blocked + russia|internet|vpn; anti dpi | When a government turns the web off.
+CAPTCHAs and bots | captcha; bot detection; ai scraper; ai crawler; web scraping; scraper; crawler + ai|bot|web; anubis + bot|ai|scraper; robots.txt | Telling people from machines.
+Honeypots | honeypot; tarpit; deception technology; canary token; ai maze; trapman | Traps for attackers.
+Penetration testing | pentest; penetration test; penetration testing; metasploit; red team tool; flipper zero; capture the flag; =CTF; defcon; black hat | Breaking in with permission.
+Security research tools | semgrep; static analysis; codeql; vulnerability scanner; sast; trivy; nuclei; security scanner; afl | Tools that look for holes.
+Confidential AI | private cloud compute; confidential inference; private ai compute; verifiable inference | Asking a cloud model without it seeing you.
+Kill switches for AI | kill switch; shutdown resistance; ai shutdown; off switch | Can we still turn it off?
+Ansible Galaxy breach | ansible galaxy | The attack on Ansible's official library of roles.
+Binance hack | binance + hack|hackers|stolen|breach|attack|heist | The theft of billions from the largest crypto exchange.
+Fingerprinting inside Claude | glistening summit; anthropic fingerprinting; anthropic + tracking|fingerprinting|hidden; claude + fingerprinting|tracking | Questions about what Anthropic's tools record.
+AI training on your data | train on your; opt out + ai|training; training on user; used to train; scan books; torrent + meta|books|ai|training | Who gave permission?
+OpenAI security incidents | openai + cybersecurity|breach|incident|incidents|hack|hacked; openai security | Breaches and mistakes at OpenAI.
+Anthropic security incidents | anthropic + breach|leak|leaked|incident|hack|hacked|vulnerability | Breaches and mistakes at Anthropic.
+Fireworks AI breach | fireworks ai + hack|hacked|breach|exposed|transcripts | A breach at a company that serves models for others.
+Government hacks | cia + hack|breach|breached|cyberattack; fbi + hack|breach|cyberattack|cyberattacks|warns; agency + breach|hacked|cyberattack; government + breach|hacked|cyberattack; department + hacked|breach|cyberattack | Agencies that were broken into.
+Attacks on schools and hospitals | hospital + cyberattack|ransomware|breach|hack; school + cyberattack|ransomware|breach; blackboard + outage|breach|incident; nhs + cyber|breach|data | The places that can least afford it.
+AI and cyber policy | national cyber; cisa; cyber director; nist; ncsc; cyber command | Who defends a country's computers.
+Old bugs | year old bug; year old vulnerability; decade old; year old rce; years old vuln | Holes that waited for years.
+Security advisories | security advisory; security release; critical severity; cvss | The notes that ruin a weekend.
+Account takeovers | account takeover; account hijack; sim swap; session hijack; google account + hacked|suspension|suspended|banned; account + banned|suspended|locked | Losing your account, to a thief or to the company.
+Bans by AI companies | banned me; account banned; anthropic banned; openai banned; ban + anthropic|openai|claude|account | Shut out by the labs.
+Bug bounties | bug bounty; hackerone; vulnerability reward; responsible disclosure; vulnerability disclosure | Paid to find the hole.
+Randomness | random number; prng; rng; entropy + random|source|cryptography; dice + random | Harder than it looks.
+Merkle trees and transparency logs | merkle; transparency log; certificate transparency; sigstore; reproducible build | Proof that nothing was changed.
+Encrypted DNS | dns over https; doh + dns; encrypted dns; quad9; nextdns; adguard | Asking for an address in private.
+Browser security | browser vulnerability; chrome zero day; chrome vulnerability; v8 + vulnerability|exploit|bug; firefox vulnerability; browser + exploit|vulnerability|sandbox | Holes in the window to the web.
+Stalking and location | location tracking; airtag; geolocate; geolocation; location + tracking|data|broker | Being followed by your phone.
+Cars that collect data | connected car; car + data|privacy|subscription|software; vehicle + data|privacy | What your car says about you.
+Digital identity | digital identity; eudi; digital wallet; world id; proof of personhood; identity verification | Showing who you are online.
+Police technology | police + ai|drone|camera|surveillance|facial|software; axon + police|ai; predictive policing; ice + surveillance|palantir|app|data | What officers buy.

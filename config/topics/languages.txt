@@ -1,0 +1,122 @@
+Rust | rust + language|lang|crate|compiler|async|cargo|borrow|written|binary|pure|native|kernel|safe|gpui|port|rewrite|programming|1.9|axum|tokio | A fast language that prevents memory mistakes.
+Python | cpython; python 3.15; python 3.14; django; flask; fastapi | The language of AI and much else.
+Free-threaded Python | free threaded; free threading; no gil; gil + python; python jit | Python that can use every core.
+JavaScript | ecmascript; =JS + engine|framework|runtime|library|promise|async; tc39 | The language of the web.
+TypeScript | typescript 7; typescript 6; tsgo | JavaScript with types, now with a compiler in Go.
+!Go | golang; =Go + language|1.26|1.27|goroutine|goroutines|compiler|backend|module|library|written|sdk|api|performance|rust|python|binary|toolchain|garbage | Google's simple language for servers.
+Java | openjdk; jdk + java|release|25|26|27; =JVM; spring boot; graalvm | The language of big companies.
+Kotlin | jetpack compose; compose multiplatform; kotlin multiplatform | The main language for Android.
+!Swift | =Swift + language|apple|ios|concurrency|swiftui|package|compiler|6|sdk|native|written|macos|mac|kotlin|metal; swiftui; objective c | Apple's language.
+C++ | =C++26; =C++; =CPP | The old workhorse, getting safer slowly.
+C language | =C + compiler|language|programming|library|standard; c23; c2y; undefined behavior; gcc; =GCC | The language under nearly everything.
+C# and .NET | =.NET; c#; =ASP.NET; dotnet; blazor | Microsoft's main platform for programs.
+Zig | zig + language|compiler|build|written|0.16|0.17|programming; ziglang | A small modern replacement for C.
+Elixir | erlang; =BEAM + erlang|elixir|vm; phoenix liveview; =OTP + erlang|elixir|beam | A language for services that never stop.
+Haskell | ghc; purely functional | The language that taught others about types.
+OCaml | ocaml 5; reasonml | A practical functional language.
+Lisp and Scheme | common lisp; =Lisp; racket + language|scheme|lisp; guile + scheme|gnu; scheme + lisp|language|r7rs | The family of languages made of lists.
+Clojure | clojurescript; babashka | A modern Lisp for real work.
+Ruby | ruby on rails; =Rails + ruby|8|dhh|hotwire|app; rubygems; ruby 4 | A language made for programmers' happiness.
+PHP | laravel; symfony; frankenphp | It still runs much of the web.
+Lua | luajit; luau | A tiny language inside many games.
+!Julia | =Julia + language|programming|package|1.12|1.13|wasmgc|juliahub | A fast language for science.
+!R | =R + language|package|tidyverse|statistics|cran|ggplot2; tidyverse; rstudio; ggplot2 | The language of statistics.
+Scala | scala + language|jvm|3 | A language that mixes two styles on the JVM.
+!Gleam | =Gleam + language|beam|erlang|years|implementation | A friendly typed language for the Erlang world.
+!Nim | =Nim + language|compiler|programming|lua; nimony | A small language that reads like Python.
+!Odin | =Odin + language|programming|game|pure|written|openvpn | A language for games and graphics.
+!Mojo | =Mojo + language|modular|python|gpu|v1; modular mojo | Python's look with a systems language's speed.
+!Lean | lean 4; =Lean + proof|proofs|theorem|prover|verification|formal|formalization|math|kernel|mathematics|declarations|verified; mathlib | A language where proofs are programs.
+TLA+ | =TLA+; alloy + model|formal; p language; model checking | Finding design mistakes before writing code.
+Rocq and Agda | rocq; agda; coq + proof|theorem|prover; isabelle; dependent type | Older proof languages, still busy.
+Formal verification | formally verified; formal method; verified software; verified + lean|compiler|kernel|parser|proof; proof carrying | Proving that a program is right.
+Rattle | rattle + anthropic|language|parser|private|lean | Anthropic's new programming language.
+!Blood | =Blood + language|programming|systems|compiler|basic|written|rust|lang|terminal | A new memory-safe systems language.
+Languages for agents | language for agents; programming language for ai; language for llm; ai native language; agent friendly language | Programming languages designed for machines to write.
+New programming languages | new programming language; programming language; toy language; language design; compiler from scratch; writing a compiler | People inventing their own.
+Compilers | compiler; llvm; =MLIR; cranelift; =JIT; codegen backend | Programs that turn code into programs.
+Assembly | assembly language; =x86 + assembly|instruction|avx; assembler; machine code | Talking to the processor directly.
+Memory safety | memory safe; borrow checker; use after free; buffer overflow; fil c; cheri | Ending a whole family of bugs.
+Functional programming | monad; lambda calculus; algebraic effect; type theory; type system; category theory | Programs as maths.
+Concurrency | async await; structured concurrency; coroutine; lock free; multithreading; race condition; green thread | Doing many things at once, without breaking.
+Regular expressions | regex; regexp; parser + json|language|combinator|sql|written; parsing + json|text|language|expression | Finding patterns in text.
+!React | =React + component|components|hook|server|native|compiler|js|19|20|app|framework|library|ui|vue|svelte|typescript; react server components | The most used library for web interfaces.
+Next.js | nextjs; app router | The React framework from Vercel.
+Vue and Nuxt | =Vue; vue.js; nuxt; vapor mode | The other big interface framework.
+Svelte | sveltekit; svelte 5 | A framework that disappears when built.
+Angular | angular 21; angular 22; angular + signal|google|framework | Google's framework for large web apps.
+!Solid | solidjs; solid.js; solidstart | Fast interfaces without a virtual page.
+!Astro | =Astro + build|site|framework|cloudflare|documentation|6|7|new | Mostly static sites, quickly.
+HTMX | datastar; hypermedia; server side rendering; =SSR; hotwire | Web apps with very little JavaScript.
+Vite | vitest; rolldown; vite+; vite 8 | The build tool most web projects use.
+Tailwind CSS | tailwind | Styling with small ready-made classes.
+CSS | css + grid|flexbox|animation|only|selector|container|anchor|style|layout; container query; css if; view transition | What the web can do without scripts.
+HTML | html + css|element|tag|file|page|canvas|only|web; web component; custom element; html in canvas | The web's own language, still growing.
+Web platform features | baseline 2026; web api; browser api; web platform; interop 2026; temporal api | New things browsers can do.
+Web performance | core web vitals; lighthouse score; page speed; web performance; bundle size; page weight | Pages that load at once.
+Web accessibility | accessibility; a11y; wcag; screen reader; accessible + web|app|site|design | Making things everyone can use.
+Node.js | nodejs; node 26; node + npm|js|runtime|javascript; v8 engine | JavaScript on servers.
+Deno | | A JavaScript runtime with safety built in.
+Bun | =Bun; bun + javascript|runtime|js|rust|zig|node | A very fast JavaScript runtime.
+WebAssembly | =WASM; wasm; wasi; wasmtime; component model | Any language, in the browser and beyond.
+WebGPU | webgl; wgpu; wgsl; compute shader | The graphics card, from a web page.
+Three.js | react three fiber; babylon.js; 3d + web|browser | 3D scenes in a browser.
+Chrome | chromium; chrome extension; chrome + google|browser|feature|gemini | The browser most people use.
+Firefox | mozilla; gecko; thunderbird | Mozilla's browser and its future.
+!Safari and WebKit | webkit; safari + apple|webkit|browser|ios | Apple's browser engine.
+Ladybird and Servo | ladybird; servo + browser|engine|rust; browser engine; new browser | Building a browser engine from nothing.
+Browser extensions | browser extension; ublock; ad blocker; adblock; manifest v3; userscript | Changing the web to suit you.
+Electron and Tauri | electron + app|desktop|js|tauri|memory; tauri; desktop app; electrobun | Desktop apps made with web tools.
+GPUI | | The drawing toolkit from Zed, now on its own.
+Native UI toolkits | native ui; ui framework; ui library; gui library; gui framework; egui; =Qt; gtk; slint; dioxus; iced + rust|gui; immediate mode | Making real windows and buttons.
+React Native | expo + react|native|app|sdk|router; react native | Phone apps written with React.
+Flutter | dart + language|flutter | Google's kit for apps on any screen.
+Android development | android studio; android app; android + sdk|developer|api|kotlin|17|18; play store; google play | Building for most of the world's phones.
+iOS development | xcode; ios app; app store; swiftdata; testflight; ios developer | Building for iPhones, by Apple's rules.
+Sideloading | sideload; f droid; app store fee; alternative app store; developer verification | Installing what you want on your own phone.
+Game development | game engine; gamedev; game dev; game development; indie game; ecs + game|entity | Making games.
+Godot | godot 4; godot 5; godot + engine|game | The free, open game engine.
+!Unity | unity engine; =Unity + game|games|gaming|engine|editor|3d|6 | The engine behind many phone games.
+Unreal Engine | unreal; =UE5; =UE6 | Epic's engine for big games.
+Bevy | bevy + engine|game|rust|ecs | A game engine in Rust.
+Roguelikes and procedural worlds | procedural generation; procedurally generated; roguelike; voxel; procedural + world|terrain|game | Worlds made by rules.
+!AI-made games | vibe coded game; ai game; game + gpt|claude|gemini|codex|llm|vibe|opus|astra; one shot game | Games built with, or by, models.
+Pixel art and retro games | pixel art; retro game; retro gaming; dos game; demake | Small pictures, big charm.
+Emulators | emulator; emulation; fpga retro; mister fpga | Old machines living inside new ones.
+Design systems | design system; figma; ui design; ux design; design tokens; ui component; shadcn | How interfaces stay consistent.
+AI design tools | ai design; design + ai|agent|claude|codex; generative design; design agent; canva; stitch + google|design | Machines that draw the interface.
+Icons and typography | typography; typeface; icon set; font + open|variable|design|rendering|monospace; variable font | Letters and small pictures.
+Content management | wordpress; =CMS; headless cms; drupal; ghost + blog|cms | The software behind websites.
+Search engine optimisation | =SEO; generative engine optimization; =GEO + ai|search|optimization; google ranking; ai visibility | Being found, now by machines too.
+Forth | forth + language|compiler|tutorial|interpreter; jonesforth | A tiny language you can build yourself.
+Smalltalk | smalltalk; pharo; squeak + smalltalk; self language | The language where windows and objects began.
+Prolog and logic | prolog; datalog; logic programming; answer set programming; =SMT + solver|z3; z3 + solver; sat solver | Programs made of facts.
+Fortran and COBOL | fortran; cobol; =ALGOL; =Ada + language|spark|compiler|rust; pascal + language|delphi|compiler; delphi | Old languages with jobs still to do.
+Perl | perl; raku | The language that held the early web together.
+Erlang and the BEAM | erlang; beam vm; otp 29; =BEAM | The system behind phone networks and Elixir.
+Crystal, D and V | crystal + language|lang|ruby; dlang; =Vlang; carbon language; =Hare + language | Smaller languages with loyal fans.
+Array languages | =APL; =BQN; =K + array|kdb; j language; array language; uiua | Whole programs in ten symbols.
+WebSockets and live updates | websocket; server sent event; =SSE; realtime api; real time collaboration; =Yjs | Pages that change while you watch.
+Web scraping tools | web scraping; scraping; firecrawl; beautifulsoup; headless browser | Reading websites by program.
+SVG | =SVG; svg editor; vector graphics; vector editor | Pictures made of maths.
+Canvas and 2D graphics | html canvas; canvas + browser|2d|webgl|infinite; infinite canvas; 2d graphics; skia | Drawing in the browser.
+Physics in the browser | physics engine; simulator in the browser; n body; falling sand; cellular automata; game of life; conway s | Small worlds that follow rules.
+Vulkan and Metal | vulkan; =Metal + apple|gpu|api|driver|shader|4; directx; opengl; graphics api; graphics programming; ray tracing; path tracing | Talking to the graphics card.
+Web components and widgets | web component; custom element; data grid; date picker; ui kit; component library | Ready-made pieces for pages.
+Forms and dark patterns | dark pattern; addictive design; deceptive design; cookie consent; unsubscribe + button|cancel|ftc | Design that works against you.
+Browser wars | browser market; default browser; new browser; arc browser; brave + browser|search; vivaldi; zen browser; dia browser; browser choice | Which window do you see the web through?
+Search engines | kagi; duckduckgo; brave search; search engine; bing + search|microsoft | Other ways to search.
+Localisation | localization; internationalization; =i18n; fluent + localization|mozilla | Software in every language.
+Python packaging | pip + install|python|package; conda; poetry + python; pyproject; pypi | Getting Python to run on another machine.
+Python web | django; fastapi; flask + python|app; streamlit; wagtail | Websites in Python.
+Laravel | laravel; livewire; filament + laravel | The framework most PHP is written in.
+Ruby on Rails | ruby on rails; =Rails; =RoR; dhh | The framework that made web apps quick to write.
+Spring | spring boot; spring framework; spring ai; quarkus | The framework most Java is written in.
+Tokio and async Rust | tokio; async rust; axum; rust async; io uring | Rust that waits for many things at once.
+SQLite in the browser | sqlite wasm; =OPFS; indexeddb; browser storage; localstorage | Real databases inside a page.
+Itch.io and small games | itch.io; indie game; indie dev; steam next fest; steam + game|games|demo|indie | Games made by a few people.
+Massively multiplayer games | mmo; mmorpg; multiplayer; game server; netcode | Playing with everyone.
+Chess engines | chess; stockfish; go engine + game | A very old test for computers.
+Source ports | source port; doom + port|runs|engine|running|on; quake + engine|port; red alert; openra; engine remake; engine reimplementation | Old games with new engines.
+Zelda, Mario and Pokémon | zelda; mario + super|nintendo|64|bros|kart; pokemon; pokémon | Nintendo's worlds, taken apart by fans.
+Grand Theft Auto VI | =GTA; gta 6; gta vi; rockstar games; take two | The biggest game launch in years.
