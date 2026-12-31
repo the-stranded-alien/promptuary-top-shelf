@@ -4,7 +4,7 @@
 
 ## The daily run
 
-`.github/workflows/deploy.yml` runs at 08:00 in India (GitHub often starts it some minutes late, and it takes about half an hour), and at 10:00 again only if that day has no ranking yet: collect → rank → refresh projects → check → build → commit `data/` → deploy. No AI is involved in this run. It pushes by itself, so **`git pull` before working here and again before pushing**. If Hacker News or 40% of the sources don't answer, nothing is written, the run fails, and yesterday's shelf stays. Missed days are ranked by the next run, up to two back.
+`.github/workflows/deploy.yml` is scheduled at 08:07, 08:47, 10:11 and 12:17 in India, because GitHub starts scheduled runs late or drops them. The first that starts does the day (about half an hour) and the others stop when the day has its ranking: collect → rank → refresh projects → check → build → commit `data/` → deploy. No AI is involved in this run. It pushes by itself, so **`git pull` before working here and again before pushing**. If Hacker News or 40% of the sources don't answer, nothing is written, the run fails, and yesterday's shelf stays. Missed days are ranked by the next run, up to two back.
 
 - `config/sources.json`: feeds, timezone, sites never linked. `scripts/sources.mjs`: Hacker News, GitHub, Hugging Face, DEV and the feeds, with their minimum votes and a filter for spam.
 - `config/topics/*.txt`: the topics, one a line: `Name | other names; other names | What it is.` The syntax of names is explained in `scripts/core.mjs` (`=` keeps capitals, `+` needs a word nearby, `!` before the name means the bare name doesn't count).

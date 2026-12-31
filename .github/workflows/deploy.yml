@@ -7,8 +7,12 @@ on:
   workflow_dispatch:
   schedule:
     # GitHub's times are UTC, and India is always 5:30 ahead. Runs often start some minutes late
-    - cron: '30 2 * * *' # 08:00 in India: the daily run
-    - cron: '30 4 * * *' # 10:00 in India: only if the first one didn't come or failed
+    # GitHub delays or drops scheduled runs when it's busy, most on the hour. So the day has
+    # several tries at odd minutes, and each stops at once when the day is already ranked
+    - cron: '37 2 * * *' # 08:07 in India
+    - cron: '17 3 * * *' # 08:47
+    - cron: '41 4 * * *' # 10:11
+    - cron: '47 6 * * *' # 12:17
 
 permissions:
   contents: read
@@ -27,9 +31,9 @@ jobs:
         with:
           ref: ${{ github.event_name == 'schedule' && 'main' || '' }}
       - id: look
-        # The second run of a day stops here when the first one has done it
+        # A scheduled try stops here when an earlier run has done the day
         run: |
-          if [ "${{ github.event.schedule }}" = '30 4 * * *' ] && [ -f "data/days/$(TZ=Asia/Kolkata date +%F).json" ]; then
+          if [ "${{ github.event_name }}" = 'schedule' ] && [ -f "data/days/$(TZ=Asia/Kolkata date +%F).json" ]; then
             echo "go=false" >> "$GITHUB_OUTPUT"; echo "Today's shelf is already there"
           else
             echo "go=true" >> "$GITHUB_OUTPUT"
