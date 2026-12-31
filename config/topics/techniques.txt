@@ -120,3 +120,4 @@ Thinking budgets | thinking budget; overthinking; reasoning effort; efficient re
 Tensor compilers | tinygrad; tensor compiler; ggml; mlir | The software that turns a model into fast code.
 The Illusion of Thinking | illusion of thinking | Apple's paper that doubted reasoning models.
 Classic AI papers | attention is all you need; annotated transformer | The papers everyone starts with.
+Heuristic learning | learning beyond gradients; heuristic system | Coding agents writing programs that improve, instead of training a network.

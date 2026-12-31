@@ -33,3 +33,12 @@ fine-tuning: Goblinmine/homelab-diagram | A tool for drawing home networks
 fine-tuning: PixelPlayerHQ/PixelPlayer | A music player
 lora: markqvist/Reticulum | LoRa radio, not LoRA for models
 lora: torlando-tech/columba | LoRa radio, not LoRA for models
+https://openuncensored.com | Sells access to models with their limits removed
+uhysejitareco/deepseek-v4-1-flash-1214-uncensored-openuncensored-api | Advertising for an uncensored model reseller
+xraymemory/shrooms.md | A joke that makes an agent behave oddly, not a tool
+ichioda/captain | Solves captchas: a way around sites' limits
+DKSus17/Suspect | A launcher for a console game build, with trainers: looks like a way to run a copy nobody was sold
+Angelydapeely56/Mystify | Unofficial client that bundles parts for Spotify's copy protection, with unsigned downloads
+RitOnchain/opentick | Thousands of stars on 11 commits, with advertising: they don't fit
+Abomination81/magic-scraper | Hundreds of stars on a day-old repository that hasn't changed since: they don't fit
+https://www.cnbc.com/2020/12/01/elon-musk-highly-confident-spacex-will-land-humans-on-mars-by-2026.html | A prediction from 2020, not news

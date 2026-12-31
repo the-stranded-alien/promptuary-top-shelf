@@ -1,0 +1,36 @@
+{
+ "updated": "2026-12-31",
+ "line": "OpenRouter now sends trap prompts to every provider to catch those that keep or reuse data.",
+ "now": [
+  {
+   "text": "OpenRouter says it sends trap prompts, such as useless credentials and one-off links, to all 1,436 endpoints it routes to, to see who reads or reuses them.",
+   "url": "https://openrouter.ai/blog/announcements/securing-the-inference-supply-chain/"
+  },
+  {
+   "text": "Such traps can catch a provider that uses prompts it should have deleted, but can't prove that anything was deleted, OpenRouter says.",
+   "url": "https://openrouter.ai/blog/announcements/securing-the-inference-supply-chain/"
+  },
+  {
+   "text": "From 24 December every provider sits in one of four tiers. The top one, Verified ZDR (no data kept), needs a quarterly audit or a passed Stripe security review.",
+   "url": "https://openrouter.ai/blog/announcements/securing-the-inference-supply-chain/"
+  },
+  {
+   "text": "LiteLLM, which you can run yourself, gives each app its own key with a budget and a rate limit, so your real provider keys stay inside the gateway.",
+   "url": "https://docs.litellm.ai/"
+  }
+ ],
+ "picks": [
+  {
+   "title": "How OpenRouter tests and audits inference providers",
+   "url": "https://openrouter.ai/blog/announcements/securing-the-inference-supply-chain/",
+   "at": "2026-12-21",
+   "why": "Worth reading before you send private data through any reseller of models. OpenRouter is one and is describing its own checks."
+  },
+  {
+   "title": "LiteLLM: AI gateway",
+   "url": "https://docs.litellm.ai/",
+   "at": "2026-12-31",
+   "why": "Shows what a gateway of your own does: keys, budgets, fallbacks and cost records. Some extras need a paid licence."
+  }
+ ]
+}

@@ -1,0 +1,42 @@
+{
+ "updated": "2026-12-31",
+ "line": "Google DeepMind now checks its agents' actions before they run: allow, ask or deny.",
+ "now": [
+  {
+   "text": "Google DeepMind's security oversight agent looks at each action before it runs, with fixed rules in code first and a model as judge, then allows it, asks a person or denies it.",
+   "url": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/"
+  },
+  {
+   "text": "In Google's own tests, attacks on the agent succeeded about four times less often than with a monitor that is only a model. It says no single safeguard stops every attack.",
+   "url": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/"
+  },
+  {
+   "text": "It starts in the Auto mode of Google Antigravity for individuals, for running commands and opening web links, and is rolling out gradually elsewhere.",
+   "url": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/"
+  },
+  {
+   "text": "Meta's rule of thumb: until prompt injection can be caught reliably, don't let one session read untrusted text, hold private data and act or send, unless a person checks it.",
+   "url": "https://ai.meta.com/blog/practical-ai-agent-security/"
+  }
+ ],
+ "picks": [
+  {
+   "title": "Design patterns for securing LLM agents against prompt injections",
+   "url": "https://arxiv.org/abs/2506.08837",
+   "at": "2025-06-10",
+   "why": "Six ways to build an agent so that bad text can't steer it, each with what you give up in return."
+  },
+  {
+   "title": "Agents rule of two",
+   "url": "https://ai.meta.com/blog/practical-ai-agent-security/",
+   "at": "2025-10-31",
+   "why": "A rule you can apply to a design in a minute, with what it doesn't cover."
+  },
+  {
+   "title": "Real-time security oversight for AI agents",
+   "url": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/",
+   "at": "2026-12-21",
+   "why": "A look inside a layered check at a large company. The numbers are Google's own and only relative."
+  }
+ ]
+}

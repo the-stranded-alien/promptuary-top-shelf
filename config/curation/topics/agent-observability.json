@@ -1,0 +1,32 @@
+{
+ "updated": "2026-12-31",
+ "line": "Shared names for tracing model and MCP calls are being written in OpenTelemetry.",
+ "now": [
+  {
+   "text": "Langfuse, which is open source and can run on your own servers, records each request's model calls, searches and tool runs, with their timing, inputs, outputs and tokens.",
+   "url": "https://langfuse.com/docs/observability/overview"
+  },
+  {
+   "text": "OpenTelemetry keeps its shared names for traces and measurements of model calls and MCP in a repository of their own.",
+   "url": "https://github.com/open-telemetry/semantic-conventions-genai"
+  },
+  {
+   "text": "Those names are not settled yet: the files still carry a development label, so expect changes if you build on them.",
+   "url": "https://github.com/open-telemetry/semantic-conventions-genai"
+  }
+ ],
+ "picks": [
+  {
+   "title": "Langfuse: tracing overview",
+   "url": "https://langfuse.com/docs/observability/overview",
+   "at": "2026-12-31",
+   "why": "A short, plain picture of what a trace of an agent should hold. It describes Langfuse's own product."
+  },
+  {
+   "title": "OpenTelemetry conventions for generative AI",
+   "url": "https://github.com/open-telemetry/semantic-conventions-genai",
+   "at": "2026-12-31",
+   "why": "The place to look before naming your own trace fields. A reference, not a tutorial."
+  }
+ ]
+}

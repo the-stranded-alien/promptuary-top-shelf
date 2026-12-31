@@ -1,10 +1,14 @@
 {
- "updated": "2026-12-30",
+ "updated": "2026-12-31",
  "line": "The model decides most of the cost; the harness decides more of what goes wrong.",
  "now": [
   {
    "text": "In a test of 18 harnesses with five open models, the model explained 93% of the difference in cost and the harness 2%. The best value harness was a different one for each model.",
    "url": "https://runta.com/blog/introducing-frontierharness-eval-v1-1"
+  },
+  {
+   "text": "Running one model in eight coding harnesses on 230 tasks gave similar top scores, but token cost per task differed nearly threefold. MiniMax ran the test and makes one of the eight.",
+   "url": "https://arxiv.org/abs/2612.13801"
   },
   {
    "text": "Letting a small model manage its own context made it worse: success on five long tasks fell from 92% to 52%.",

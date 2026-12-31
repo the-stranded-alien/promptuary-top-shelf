@@ -1,0 +1,36 @@
+{
+ "updated": "2026-12-31",
+ "line": "Model judges loved essays rewritten 16 times that human readers found much worse.",
+ "now": [
+  {
+   "text": "In a study of 24 December, Claude judges preferred an essay rewritten 16 times over its first draft in 98 to 100% of comparisons, GPT judges in 69 to 86%, and people in 8%.",
+   "url": "https://arxiv.org/abs/2612.40127"
+  },
+  {
+   "text": "The test used long essays on open questions. The authors say it doesn't show that model judges fail where an answer can be checked.",
+   "url": "https://arxiv.org/abs/2612.40127"
+  },
+  {
+   "text": "Their advice: compare a model judge with human readers before you use it to pick outputs or to make training data.",
+   "url": "https://arxiv.org/abs/2612.40127"
+  },
+  {
+   "text": "Hamel Husain's method: one expert in the field marks about 30 or more examples pass or fail with reasons, and the judge's prompt is changed until it agrees.",
+   "url": "https://hamel.dev/blog/posts/llm-judge/"
+  }
+ ],
+ "picks": [
+  {
+   "title": "When models prefer what humans strongly reject",
+   "url": "https://arxiv.org/abs/2612.40127",
+   "at": "2026-12-24",
+   "why": "A careful test with blinded readers that shows how a judge can steer you wrong. Essays by one model for the main result."
+  },
+  {
+   "title": "Creating a LLM-as-a-judge that drives business results",
+   "url": "https://hamel.dev/blog/posts/llm-judge/",
+   "at": "2024-10-29",
+   "why": "A step by step way to build a judge you can trust, still updated. The author also promotes their own evals course."
+  }
+ ]
+}

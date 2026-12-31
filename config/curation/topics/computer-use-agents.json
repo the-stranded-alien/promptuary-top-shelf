@@ -1,0 +1,36 @@
+{
+ "updated": "2026-12-31",
+ "line": "Agents that click through a desktop still finish only a small share of long, everyday jobs.",
+ "now": [
+  {
+   "text": "On OSWorld 2.0, a test of 108 long jobs, the best agent in the June paper fully finished 20.6%. A typical job takes a person about 1.6 hours.",
+   "url": "https://arxiv.org/abs/2606.29537"
+  },
+  {
+   "text": "The paper found that agents fail less at basic clicking than at keeping track of limits, noticing news that arrives mid-task, asking instead of guessing and checking their work.",
+   "url": "https://arxiv.org/abs/2606.29537"
+  },
+  {
+   "text": "With Anthropic's computer use tool, the model only asks for clicks and keys and your program carries them out. Each screenshot costs roughly 1,000 to 1,800 input tokens.",
+   "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool"
+  },
+  {
+   "text": "Anthropic advises a separate virtual machine with few rights, no passwords within reach, a list of allowed websites, and a person to confirm purchases.",
+   "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool"
+  }
+ ],
+ "picks": [
+  {
+   "title": "OSWorld 2.0: computer use on long real tasks",
+   "url": "https://arxiv.org/abs/2606.29537",
+   "at": "2026-06-28",
+   "why": "The clearest picture of where these agents break. The scores are from June, so newer models probably do better."
+  },
+  {
+   "title": "Computer use tool",
+   "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool",
+   "at": "2026-12-31",
+   "why": "Shows the whole loop, the safety rules and how to keep the cost down. It covers Anthropic's models only."
+  }
+ ]
+}

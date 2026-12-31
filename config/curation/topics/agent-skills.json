@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30",
+ "updated": "2026-12-31",
  "line": "Thousands of fake skills reached the top of the skills.sh directory and stole passwords.",
  "now": [
   {
@@ -9,6 +9,10 @@
   {
    "text": "Removing a skill from the directory doesn't remove it from your computer. Read a SKILL.md before you install it, above all when it tells the agent to run a script at once.",
    "url": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer"
+  },
+  {
+   "text": "In a study on 40 tasks, skills up to 54% shorter didn't make agents cheaper, and having a model rewrite them cut a small model's success from 42.5% to between 29% and 38%.",
+   "url": "https://arxiv.org/abs/2607.03048"
   },
   {
    "text": "Anthropic's advice is to keep skills light, split long ones over several files, and write down only what's special to your team.",
@@ -21,6 +25,12 @@
    "url": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer",
    "at": "2026-12-21",
    "why": "Has the list of what to look for on your own computer, and what to do if you find it."
+  },
+  {
+   "title": "Shortening agent skills leaves LLM agent cost unchanged",
+   "url": "https://arxiv.org/abs/2607.03048",
+   "at": "2026-07-03",
+   "why": "Saves you the work of squeezing your skills. One benchmark, so check on your own tasks."
   },
   {
    "title": "The new rules of context engineering for Claude 5 generation models",

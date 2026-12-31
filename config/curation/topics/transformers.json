@@ -1,0 +1,32 @@
+{
+ "updated": "2026-12-31",
+ "line": "A new visual guide builds the Transformer up from simple word counting, one problem at a time.",
+ "now": [
+  {
+   "text": "Jonathan Huang's guide of 29 December starts with a model that only looks at the last word, shows why that fails, and builds up attention and the layers after it.",
+   "url": "https://www.jonathanlhuang.com/llms/"
+  },
+  {
+   "text": "The numbers in its drawings are made up to show the idea, as the author says, and it mostly skips how a model is trained.",
+   "url": "https://www.jonathanlhuang.com/llms/"
+  },
+  {
+   "text": "The Illustrated Transformer, from 2018, explains the original design. For newer changes it points to the author's book.",
+   "url": "https://jalammar.github.io/illustrated-transformer/"
+  }
+ ],
+ "picks": [
+  {
+   "title": "How LLMs work, an intuitive and visual guide",
+   "url": "https://www.jonathanlhuang.com/llms/",
+   "at": "2026-12-29",
+   "why": "The best way in if you want to know why each part is there. Long, and some linear algebra helps."
+  },
+  {
+   "title": "The Illustrated Transformer",
+   "url": "https://jalammar.github.io/illustrated-transformer/",
+   "at": "2018-06-27",
+   "why": "Still a very clear drawing of queries, keys and values. It shows the 2017 design, not today's models."
+  }
+ ]
+}

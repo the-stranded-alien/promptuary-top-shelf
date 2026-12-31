@@ -1,0 +1,42 @@
+{
+ "updated": "2026-12-31",
+ "line": "A coding agent wrote an image classifier without a neural network that beats AlexNet, its author reports.",
+ "now": [
+  {
+   "text": "Jiayi Weng reports that Python written by GPT-6.3 Astra reached 66.0% on ImageNet, above AlexNet's 56.5% and below ResNet-18's 69.8%, with no neural network and no gradient descent.",
+   "url": "https://trinkle23897.github.io/beating-neural-nets/"
+  },
+  {
+   "text": "It still learns from the training photos: the program turns each one into a long list of numbers and solves for the weights directly, using ridge regression.",
+   "url": "https://trinkle23897.github.io/beating-neural-nets/"
+  },
+  {
+   "text": "The idea: a coding agent edits rules, tests and memory from scores, logs and replays. The author warns that without tidying up, such a program gets hard to maintain.",
+   "url": "https://trinkle23897.github.io/learning-beyond-gradients/"
+  },
+  {
+   "text": "In a separate study, ten agents wrote programs for 15 language tasks. The best reached 76% of the score of fine-tuned neural models, and finding answers in a text stayed weakest.",
+   "url": "https://heuristic-nlp.github.io/"
+  }
+ ],
+ "picks": [
+  {
+   "title": "Beating Neural Nets with Code",
+   "url": "https://trinkle23897.github.io/beating-neural-nets/",
+   "at": "2026-12-24",
+   "why": "The strongest results so far, with the code explained and the other benchmarks next to them. The author's own runs, not reviewed."
+  },
+  {
+   "title": "Learning Beyond Gradients",
+   "url": "https://trinkle23897.github.io/learning-beyond-gradients/",
+   "at": "2026-05-07",
+   "why": "Where the idea was set out, with honest limits and what the comparisons leave out, such as the cost of the agent itself."
+  },
+  {
+   "title": "Can agents solve language tasks without neural networks?",
+   "url": "https://heuristic-nlp.github.io/",
+   "at": "2026-12-01",
+   "why": "A useful counterweight: the same approach on language, with where it gets close and where it falls well short."
+  }
+ ]
+}

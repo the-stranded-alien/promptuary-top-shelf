@@ -1,7 +1,15 @@
 {
- "updated": "2026-12-30",
- "line": "FastAPI can now serve MCP tools next to a normal web API.",
+ "updated": "2026-12-31",
+ "line": "The next version of MCP has moved from December 2026 to 30 March 2027.",
  "now": [
+  {
+   "text": "The next version of MCP is now due on 30 March 2027, not December 2026, and is the first on a six-month cycle.",
+   "url": "https://modelcontextprotocol.io/development/roadmap"
+  },
+  {
+   "text": "Planned work includes servers telling clients when something is done, identity for agents, and finding tools only when they're needed. The plan may still change.",
+   "url": "https://modelcontextprotocol.io/development/roadmap"
+  },
   {
    "text": "FastAPI can turn a function into an MCP tool with one line, through FastMCP. Your app's own access checks don't apply to it, so add sign-in yourself.",
    "url": "https://fastapi.tiangolo.com/tutorial/mcp"
@@ -9,10 +17,6 @@
   {
    "text": "Saving files through MCP is being worked out as an experimental extension. Dropbox and Claude already use it, for files up to about 157 MB.",
    "url": "https://dropbox.tech/machine-learning/enabling-direct-saves-from-claude-to-dropbox-with-mcp"
-  },
-  {
-   "text": "OpenAI's mcpfs shows MCP servers as files and scripts, so an agent can use them from the command line. It's a demo, for Linux only.",
-   "url": "https://github.com/openai/mcpfs"
   }
  ],
  "picks": [
@@ -29,16 +33,16 @@
    "why": "How a gap in the protocol gets closed: why files should stay out of the context, and what is still open."
   },
   {
-   "title": "mcpfs: MCP servers as a file system",
-   "url": "https://github.com/openai/mcpfs",
-   "at": "2026-12-01",
-   "why": "A fresh idea with its limits written down. Worth reading even if you never run it."
-  },
-  {
    "title": "The 2026-07-28 specification",
    "url": "https://blog.modelcontextprotocol.io/posts/2026-07-28/",
    "at": "2026-07-28",
    "why": "The big change: no more sessions. Read it before you follow any older guide, from the people who wrote it."
+  },
+  {
+   "title": "MCP roadmap",
+   "url": "https://modelcontextprotocol.io/development/roadmap",
+   "at": "2026-11-16",
+   "why": "What is likely to change next, from the maintainers. Read it before you design around messages a server sends on its own."
   }
  ]
 }
