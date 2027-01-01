@@ -1,5 +1,5 @@
 {
- "at": "2026-12-31T14:54:38.837Z",
+ "at": "2027-01-01T10:05:23.934Z",
  "sources": 170,
  "failed": [
   {
@@ -10,65 +10,56 @@
  "uncovered": [
   {
    "phrase": "AI",
-   "publishers": 79,
+   "publishers": 80,
    "titles": [
-    "Bitter Lesson-proof primitives for trustworthy AI agents",
-    "Ask HN: Is leasing Apple Studio M5 Ultra 256GB RAM the best AI subscription?",
-    "AgentlyLabs/OpenFactory: The open standard for AI factories, running on the AI plans you already pay for. Connect Claude Code, Codex, Grok and more in one terminal: one AI builds, "
+    "Pope Leo's Christmas message: 'Wake-up call' needed on AI",
+    "AI is accelerating cyberattacks. The playbook looks familiar",
+    "How Google builds a data center supply chain AI platform with ADK and MCP"
    ]
   },
   {
    "phrase": "Windows",
-   "publishers": 25,
+   "publishers": 21,
    "titles": [
-    "canraenn9/solis: A customizable taskbar for Windows 11. 100+ widgets, 32 themes, 11 languages. No account, no data collection.",
-    "Windows 3.1 source code from OS/2 leaked",
-    "fursonek/smooth: A bar, home panel, Start and window switcher for Windows 11, written in Rust"
+    "SSS-Sunshine/QwenDive: Full-duplex edge-speech + vision + Windows UIA desktop co-pilot powered by Qwen4-35B-A3B-FP8",
+    "PocketNT: Run Windows on ARM64 programs natively on Android",
+    "Geevo/CushtyUI: A GPU-drawn UI framework for C# and .NET, built for NativeAOT: small single-file desktop apps for Windows, Linux and macOS."
    ]
   },
   {
    "phrase": "Code",
-   "publishers": 16,
+   "publishers": 14,
    "titles": [
-    "AgentlyLabs/OpenFactory: The open standard for AI factories, running on the AI plans you already pay for. Connect Claude Code, Codex, Grok and more in one terminal: one AI builds, ",
     "samyin999/busy-clawd: A small Clawd on Claude Code's message box who acts out what Claude is doing",
-    "Motionsites-AI/cinematic-scroll: Cinematic Scroll Websites: make your AI agent build cinematic websites that play as you scroll. A free skill for Claude Code, Codex and Cursor, wit"
-   ]
-  },
-  {
-   "phrase": "Agents",
-   "publishers": 16,
-   "titles": [
-    "Organizational AGI: From Autonomous Agents to Self-Evolving Organizations",
-    "Omni-Agent: Harnessing Agents for Any Modality",
-    "3DGameAgentBench: Evaluating Coding Agents under Changing Game Requirements"
-   ]
-  },
-  {
-   "phrase": "Agent",
-   "publishers": 12,
-   "titles": [
-    "AliSharjeell/BUADive: Ultra Fast Computer Use Agent Built in Rust. Speak while it works. Change your mind mid task",
-    "Omni-Agent: Harnessing Agents for Any Modality",
-    "State in Plain Words: How Language Reshapes Work Across LLM Agent Handoffs"
+    "Beating Neural Nets with Code",
+    "My SEO agent got 23 out of 24 title counts wrong. Sentry revealed it. Code fixed it."
    ]
   },
   {
    "phrase": "US",
-   "publishers": 12,
+   "publishers": 13,
    "titles": [
     "US senator warns Meta, Google, OpenAI, SpaceX against whistleblower retaliation",
-    "US ambassador to Belgium threatens country",
-    "US warship spotted off Cuba as fears of military strike mount"
+    "US warship spotted off Cuba as fears of military strike mount",
+    "Iran vows to destroy US AI infrastructure if war resumes"
    ]
   },
   {
-   "phrase": "LLM",
+   "phrase": "Agents",
+   "publishers": 13,
+   "titles": [
+    "Introducing Amazon Bedrock Managed Agents for OpenAI (preview)",
+    "Chronicle: A Unified Data, Post-Training, and Evaluation Framework for Real-Time Dual-Brain Voice Agents",
+    "Real-Time Computer Use Agents with Asymmetric Self-Play"
+   ]
+  },
+  {
+   "phrase": "Agent",
    "publishers": 11,
    "titles": [
-    "The Grug Brained AI-Developer: An LLM Appendix (2025)",
-    "ReSink: Why Retaining Recurrent State Breaks Attention Sinks in Hybrid LLM",
-    "State in Plain Words: How Language Reshapes Work Across LLM Agent Handoffs"
+    "AliSharjeell/BUADive: Ultra Fast Computer Use Agent Built in Rust. Speak while it works. Change your mind mid task",
+    "How Many Times Should an AI Agent Loop? Run Two Rounds and Stop",
+    "Speak, Plan, Switch: A Benchmark and Interactive Agent Harness for Acting on Evolving User Intent"
    ]
   },
   {
@@ -86,7 +77,16 @@
    "titles": [
     "Claude Opus 5.6 writes a synthwave demo for threejs, C64, 286 and Atari STE",
     "Opus disagreed with my decisions changed my project and lied about it",
-    "Opus had silently removed full protein sequences from our mutation SFT data"
+    "Amazon Ergo Beat Opus on DeepSWE. On Our Coding Eval, It Finished 26th of 27"
+   ]
+  },
+  {
+   "phrase": "Open",
+   "publishers": 10,
+   "titles": [
+    "Show HN: Open-source Pixel Art games harness",
+    "Open Source Is Broken",
+    "Show HN: Kanti TTS – 254KB CPU-Only, Open-Source Neural TTS Model"
    ]
   },
   {
@@ -108,66 +108,75 @@
    ]
   },
   {
+   "phrase": "Desktop",
+   "publishers": 10,
+   "titles": [
+    "Claude Desktop for Windows device checks: An analysis of Umber Finch",
+    "Anthropic engineer confirms putting a trojan in Claude Desktop",
+    "Claude Desktop’s Umber Finch: Fraud Prevention or Surveillance?"
+   ]
+  },
+  {
    "phrase": "Meta",
    "publishers": 9,
    "titles": [
-    "Meta employees knew AI answers might 'drive traffic away from publishers'",
     "Meta's AI bot hit us 7,660 times in 6 days. Facebook tells such bots: keep out",
-    "US senator warns Meta, Google, OpenAI, SpaceX against whistleblower retaliation"
+    "US senator warns Meta, Google, OpenAI, SpaceX against whistleblower retaliation",
+    "Meta-review identifies what works and what doesn't, to reduce crime and violence"
    ]
   },
   {
    "phrase": "Model",
    "publishers": 9,
    "titles": [
-    "Human-Venus: A Vision-Language Model for Human-Centric Image and Video Understanding",
     "Model_Citizens: 40th Chaos Communication Congress",
-    "New Model Decay"
-   ]
-  },
-  {
-   "phrase": "Generation",
-   "publishers": 9,
-   "titles": [
-    "From Parts to Sim: Bottom-Up Autoregressive Generation of Sim-Ready 3D Assets",
-    "WorldFlow – Large-scale Text-to-Video Generation in Representation Space",
-    "Caladan: Multimodal 3D World Generation"
+    "New Model Decay",
+    "Lockfree Programming: A Mental Model"
    ]
   },
   {
    "phrase": "Real",
    "publishers": 9,
    "titles": [
-    "REFLEX: Verifying Real-World Distributed Systems in Rust through Refinement",
     "Chronicle: A Unified Data, Post-Training, and Evaluation Framework for Real-Time Dual-Brain Voice Agents",
-    "Real-Time Computer Use Agents with Asymmetric Self-Play"
+    "Real-Time Computer Use Agents with Asymmetric Self-Play",
+    "LLaDA3.0-Live: Listening, Speaking, and Delegating in Real-Time Full Duplex"
    ]
   },
   {
-   "phrase": "Christmas",
+   "phrase": "World",
    "publishers": 8,
    "titles": [
-    "Tell HN: Merry Christmas",
-    "My Most Ambitious Christmas Present Runs on a 13-Year-Old Kindle",
-    "Pope Leo's Christmas message: 'Wake-up call' needed on AI"
+    "World's largest telescope dome perform its first half-turn",
+    "\"Goodbye, World \" A funeral for coding",
+    "Caladan: Multimodal 3D World Generation"
    ]
   },
   {
-   "phrase": "Video",
+   "phrase": "Flash",
    "publishers": 8,
    "titles": [
-    "Human-Venus: A Vision-Language Model for Human-Centric Image and Video Understanding",
-    "Can Video Models Retake Dynamic Scenes from Extreme Viewpoints?",
-    "WorldFlow – Large-scale Text-to-Video Generation in Representation Space"
+    "Show HN: \"Full Weights\" DeepSeek v4.1 Flash, 2x M5 Ultra 256GB, Tensor Parallel",
+    "Optimizing DeepSeek-v4.1-Flash-1214 inference on a single GB10",
+    "DeepSeek Flash 1214 Outperforms Mythos 5.1 on ZkSecurity Vulnerability Benchmark"
    ]
   },
   {
-   "phrase": "Models",
+   "phrase": "LLM",
    "publishers": 8,
    "titles": [
-    "Can Video Models Retake Dynamic Scenes from Extreme Viewpoints?",
-    "Intel GPU D270: Software Ready for Evolving AI Models",
-    "Don't Just Flag Errors, Show Models a Way Forward - SteerGen: Steering LLM agents with data-temporal policies"
+    "The Grug Brained AI-Developer: An LLM Appendix (2025)",
+    "alesha-pro/Tundra: Ampere-first LLM inference engine.",
+    "Rust's LLM policy doesn't work"
+   ]
+  },
+  {
+   "phrase": "Blood",
+   "publishers": 8,
+   "titles": [
+    "context-dot-dev/blood-browser: A headless browser written from scratch in Blood: HTML, Markdown, screenshots, Playwright, Puppeteer, Selenium and MCP in one file",
+    "anomalyco/bloodshot: A code-first film studio written in Blood",
+    "awesamarth/bloodify: Spotify, rebuilt from scratch in Blood. A 7 MB player for the Mac. Unofficial."
    ]
   },
   {
@@ -180,21 +189,30 @@
    ]
   },
   {
+   "phrase": "Models",
+   "publishers": 8,
+   "titles": [
+    "Intel GPU D270: Software Ready for Evolving AI Models",
+    "Don't Just Flag Errors, Show Models a Way Forward - SteerGen: Steering LLM agents with data-temporal policies",
+    "ReDAPT: Recurrent Depth Adaptation for Large Reasoning Models"
+   ]
+  },
+  {
+   "phrase": "Generation",
+   "publishers": 8,
+   "titles": [
+    "WorldFlow – Large-scale Text-to-Video Generation in Representation Space",
+    "Caladan: Multimodal 3D World Generation",
+    "Can Image Models Animate on Cue? A Benchmark and Agentic Workflow for GIF Generation"
+   ]
+  },
+  {
    "phrase": "real time",
    "publishers": 8,
    "titles": [
     "How a global trading firm runs real-time dashboards on 100x more data",
     "Chronicle: A Unified Data, Post-Training, and Evaluation Framework for Real-Time Dual-Brain Voice Agents",
     "Real-Time Computer Use Agents with Asymmetric Self-Play"
-   ]
-  },
-  {
-   "phrase": "World",
-   "publishers": 7,
-   "titles": [
-    "World's largest telescope dome perform its first half-turn",
-    "REFLEX: Verifying Real-World Distributed Systems in Rust through Refinement",
-    "\"Goodbye, World \" A funeral for coding"
    ]
   },
   {
@@ -207,6 +225,15 @@
    ]
   },
   {
+   "phrase": "Year",
+   "publishers": 7,
+   "titles": [
+    "A Year of GrapheneOS",
+    "2026 Year in Review",
+    "This Year in Spring - December 29th, 2026"
+   ]
+  },
+  {
    "phrase": "LLMs",
    "publishers": 7,
    "titles": [
@@ -216,30 +243,21 @@
    ]
   },
   {
-   "phrase": "Desktop",
+   "phrase": "Video",
    "publishers": 7,
    "titles": [
-    "Claude Desktop for Windows device checks: An analysis of Umber Finch",
-    "Anthropic engineer confirms putting a trojan in Claude Desktop",
-    "Check if Claude Desktop's hidden device check ran on your computer"
+    "WorldFlow – Large-scale Text-to-Video Generation in Representation Space",
+    "CodeWorld-Bench: Evaluating Code-to-Video Pipelines from Scene Construction to Video Synthesis",
+    "CodeWorld-Bench: Evaluating Code-to-Video Pipelines from Scene Construction to Video Synthesis"
    ]
   },
   {
-   "phrase": "Ultra",
+   "phrase": "Christmas",
    "publishers": 6,
    "titles": [
-    "Ask HN: Is leasing Apple Studio M5 Ultra 256GB RAM the best AI subscription?",
-    "Show HN: \"Full Weights\" DeepSeek v4.1 Flash, 2x M5 Ultra 256GB, Tensor Parallel",
-    "AliSharjeell/BUADive: Ultra Fast Computer Use Agent Built in Rust. Speak while it works. Change your mind mid task"
-   ]
-  },
-  {
-   "phrase": "Flash",
-   "publishers": 6,
-   "titles": [
-    "Show HN: \"Full Weights\" DeepSeek v4.1 Flash, 2x M5 Ultra 256GB, Tensor Parallel",
-    "Kimi K3.2 Flash now available on AI Gateway",
-    "Optimizing DeepSeek-v4.1-Flash-1214 inference on a single GB10"
+    "Pope Leo's Christmas message: 'Wake-up call' needed on AI",
+    "Ask HN: Christmas HN Edition?",
+    "A programmable 3D Christmas tree with 1000 lights inspired by Matt Parker"
    ]
   },
   {
@@ -270,66 +288,12 @@
    ]
   },
   {
-   "phrase": "Open",
-   "publishers": 6,
-   "titles": [
-    "Show HN: Open-source Pixel Art games harness",
-    "Open Source Is Broken",
-    "Show HN: Kanti TTS – 254KB CPU-Only, Open-Source Neural TTS Model"
-   ]
-  },
-  {
    "phrase": "Data",
    "publishers": 6,
    "titles": [
-    "Masayoshi Son's $500B Ohio Data Center Bet Tested by SB Energy IPO Pause",
-    "Zerotier Data Security Incident",
-    "Power-Hungry Data Centers Welcome Analog Chips in 2027"
-   ]
-  },
-  {
-   "phrase": "Self",
-   "publishers": 6,
-   "titles": [
-    "Organizational AGI: From Autonomous Agents to Self-Evolving Organizations",
-    "Multivac-RSI: Enabling General Recursive Self-Improvement with a Unified Loop and Gate",
-    "CosyAI: Cooperative Self-Hosting"
-   ]
-  },
-  {
-   "phrase": "Human",
-   "publishers": 6,
-   "titles": [
-    "Human-Venus: A Vision-Language Model for Human-Centric Image and Video Understanding",
-    "Human-Venus: A Vision-Language Model for Human-Centric Image and Video Understanding",
-    "The Death of Human Code Review? — Greptile CEO Daksh Gupta"
-   ]
-  },
-  {
-   "phrase": "Image",
-   "publishers": 6,
-   "titles": [
-    "Human-Venus: A Vision-Language Model for Human-Centric Image and Video Understanding",
-    "Can Image Models Animate on Cue? A Benchmark and Agentic Workflow for GIF Generation",
-    "Qwen-Image-3.5: From Generation to the 100th Edit"
-   ]
-  },
-  {
-   "phrase": "Coding",
-   "publishers": 6,
-   "titles": [
-    "Spatial Coding First Exam: Evaluating Native Spatial Coding of VLMs in Metric Space",
-    "Spatial Coding First Exam: Evaluating Native Spatial Coding of VLMs in Metric Space",
-    "3DGameAgentBench: Evaluating Coding Agents under Changing Game Requirements"
-   ]
-  },
-  {
-   "phrase": "Reasoning",
-   "publishers": 6,
-   "titles": [
-    "Looped Weight-Space Programming: LLM-Written Transformers for Long Algorithmic Reasoning",
-    "Basil 1B: Building a Reasoning Diffusion Language Model with Resource-Efficient Training",
-    "One Native MLLM to Unify Streaming Spatial Reasoning and Reconstruction"
+    "Power-Hungry Data Centers Welcome Analog Chips in 2027",
+    "Chronicle: A Unified Data, Post-Training, and Evaluation Framework for Real-Time Dual-Brain Voice Agents",
+    "Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data"
    ]
   },
   {
@@ -342,30 +306,12 @@
    ]
   },
   {
-   "phrase": "Blood",
+   "phrase": "Self",
    "publishers": 6,
    "titles": [
-    "context-dot-dev/blood-browser: A headless browser written from scratch in Blood: HTML, Markdown, screenshots, Playwright, Puppeteer, Selenium and MCP in one file",
-    "anomalyco/bloodshot: A code-first film studio written in Blood",
-    "awesamarth/bloodify: Spotify, rebuilt from scratch in Blood. A 7 MB player for the Mac. Unofficial."
-   ]
-  },
-  {
-   "phrase": "U.S",
-   "publishers": 5,
-   "titles": [
-    "The U.S. Economy Has 1.5M Fewer White-Collar Jobs",
-    "Nvidia chips found in Iranian drones used against U.S. forces",
-    "U.S. has launched military strike on Cuba"
-   ]
-  },
-  {
-   "phrase": "Year",
-   "publishers": 5,
-   "titles": [
-    "My Most Ambitious Christmas Present Runs on a 13-Year-Old Kindle",
-    "A Year of GrapheneOS",
-    "2026 Year in Review"
+    "CosyAI: Cooperative Self-Hosting",
+    "Real-Time Computer Use Agents with Asymmetric Self-Play",
+    "Ruler-SI: Noise-Calibrated Adaptive Validation for Agent Self-Improvement"
    ]
   },
   {
@@ -378,57 +324,21 @@
    ]
   },
   {
-   "phrase": "Pixel",
+   "phrase": "Ultra",
    "publishers": 5,
    "titles": [
-    "Show HN: Microsprite – Pixel art editor with Godot/Phaser export and MCP",
-    "Show HN: Open-source Pixel Art games harness",
-    "Using Codex for echolocation on a Pixel 8"
+    "Show HN: \"Full Weights\" DeepSeek v4.1 Flash, 2x M5 Ultra 256GB, Tensor Parallel",
+    "AliSharjeell/BUADive: Ultra Fast Computer Use Agent Built in Rust. Speak while it works. Change your mind mid task",
+    "Dafenxz0/blooddesk: Ultra-fast, memory-safe AnyDesk/RustDesk reimagined in Blood: 1.2 MB single binary, 5.4 MiB RAM, 64x64 dirty-tile codec, unified hbbs+hbbr server, formal pkg/ve"
    ]
   },
   {
-   "phrase": "Free",
+   "phrase": "Coding",
    "publishers": 5,
    "titles": [
-    "Strong. Kind. Free. A minimalist framework for a good life",
-    "PixRenderer: VAE-Free Streaming Generative Reference Rendering",
-    "Skydive Duo: Bridge, Don't Swallow -- Differentiable Latent Bridging for Drift-Free Multimodality and Full-Duplex Speech"
-   ]
-  },
-  {
-   "phrase": "AI agent",
-   "publishers": 5,
-   "titles": [
-    "Motionsites-AI/cinematic-scroll: Cinematic Scroll Websites: make your AI agent build cinematic websites that play as you scroll. A free skill for Claude Code, Codex and Cursor, wit",
-    "How Many Times Should an AI Agent Loop? Run Two Rounds and Stop",
-    "abedelez/assemblium: A full modern web & AI-agent browser in < 1 MB of pure x86-64 NASM assembly (0 libc, 0 external libs): PQ TLS 1.3 + HTTP/3, H.264 Main/AAC-LC/MSE, Shadow DOM, "
-   ]
-  },
-  {
-   "phrase": "source code",
-   "publishers": 5,
-   "titles": [
-    "Windows 3.1 source code from OS/2 leaked",
-    "Sonic the Hedgehog 1 and 2 source code",
-    "Windows 3.1 source code leaked"
-   ]
-  },
-  {
-   "phrase": "Work",
-   "publishers": 5,
-   "titles": [
-    "State in Plain Words: How Language Reshapes Work Across LLM Agent Handoffs",
-    "Medical Imaging: How X-Ray, CT, Ultrasound, Pet and MRI Work",
-    "Anthropic Uses Scientists' Research While Blocking Their Work"
-   ]
-  },
-  {
-   "phrase": "Should",
-   "publishers": 5,
-   "titles": [
-    "Silicon Valley Is Debating Whether AI Should Rule Us",
-    "How Many Times Should an AI Agent Loop? Run Two Rounds and Stop",
-    "Sam Altman Is Adding Prepper Amenities to His House. Should We Be Worried?"
+    "Amazon Ergo Beat Opus on DeepSWE. On Our Coding Eval, It Finished 26th of 27",
+    "Coding agents, automation, and Git under the hood: Top blog posts of 2026",
+    "Vibe Coding, Where Are You? In My Personal Toolbox."
    ]
   },
   {
@@ -438,6 +348,15 @@
     "Why doesn't the compiler do that?",
     "The bitter lesson of biology: Compute doesn’t always win",
     "Rust's LLM policy doesn't work"
+   ]
+  },
+  {
+   "phrase": "ESP32",
+   "publishers": 5,
+   "titles": [
+    "Keven-Crick/esp32-space-observatory: Hear satellites with a $6 ESP32-C6 and a sticker antenna on a window. Receive-only firmware built on ESP-SDR, decoders for Starlink Direct to C",
+    "Show HN: An ESP32 Car Gauge",
+    "ESPC386: An ESP32-Powered PC Emulator"
    ]
   },
   {
@@ -459,12 +378,66 @@
    ]
   },
   {
-   "phrase": "Best",
+   "phrase": "Gemini",
    "publishers": 5,
    "titles": [
-    "Best Incident Management Software for SRE Teams: Ten Tools for 2026",
-    "Best practices for Well-Architected optimization with AWS Ops Agent – Part 3",
-    "Best practices for Well-Architected optimization with AWS Ops Agent – Part 2"
+    "Dedicated Cryptanalysis Safeguards for Gemini",
+    "Google says it’s adding guardrails to prevent Gemini from weakening cryptography",
+    "Google: Attacker copied Gemini 4 Hydrogen and Carbon code over Christmas"
+   ]
+  },
+  {
+   "phrase": "PC",
+   "publishers": 5,
+   "titles": [
+    "Itskorrah/system-lens: Understand, control and optimise your Windows PC. A free, open-source, local-first desktop app that explains what it finds and shows every change before maki",
+    "ESPC386: An ESP32-Powered PC Emulator",
+    "deaconblue5/GunRun: Fan project that recompiles the Metal Slug games into native PC programs, with widescreen, 60fps, HDR and training tools in one launcher. No ROMs included."
+   ]
+  },
+  {
+   "phrase": "User",
+   "publishers": 5,
+   "titles": [
+    "A SpaceX Odyssey: Hacking the Starlink User Terminal",
+    "Speak, Plan, Switch: A Benchmark and Interactive Agent Harness for Acting on Evolving User Intent",
+    "From first sign-in to working app: AWS Quick User Group – Bengaluru"
+   ]
+  },
+  {
+   "phrase": "Cybersecurity",
+   "publishers": 5,
+   "titles": [
+    "University of Arizona Systems Down After Cybersecurity Incident",
+    "Alphabet Inc. 8-K: Material Cybersecurity Incidents",
+    "Software Isn't Having a Comeback. Cybersecurity Is"
+   ]
+  },
+  {
+   "phrase": "Source",
+   "publishers": 5,
+   "titles": [
+    "Windows 3.1 Source Code Leaks – Including Comments from the 1990s",
+    "Open Source Is Broken",
+    "Show HN: Kanti TTS – 254KB CPU-Only, Open-Source Neural TTS Model"
+   ]
+  },
+  {
+   "phrase": "Reasoning",
+   "publishers": 5,
+   "titles": [
+    "Basil 1B: Building a Reasoning Diffusion Language Model with Resource-Efficient Training",
+    "One Native MLLM to Unify Streaming Spatial Reasoning and Reconstruction",
+    "ReDAPT: Recurrent Depth Adaptation for Large Reasoning Models"
+   ]
+  },
+  {
+   "phrase": "Image",
+   "publishers": 5,
+   "titles": [
+    "Can Image Models Animate on Cue? A Benchmark and Agentic Workflow for GIF Generation",
+    "Qwen-Image-3.5: From Generation to the 100th Edit",
+    "ai-forever/Kandinsky3D: Image-to-3D Generation with PBR Materials"
    ]
   }
  ]
