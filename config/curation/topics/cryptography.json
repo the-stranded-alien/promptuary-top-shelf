@@ -1,0 +1,42 @@
+{
+ "updated": "2027-01-01",
+ "line": "US agencies want widely used elliptic curves gone after 2027, citing findings by AI labs.",
+ "now": [
+  {
+   "text": "NIST now marks P-256 and Ed25519 as deprecated. After 31 December 2027 they are not allowed for new signatures or key exchange, though checking old signatures stays allowed.",
+   "url": "https://csrc.nist.gov/projects/crypto-transitions"
+  },
+  {
+   "text": "Five US agencies say discoveries by American AI labs put some public-key maths at risk. They name no lab or finding and report no attack.",
+   "url": "https://thehackernews.com/2026/12/nsa-cisa-urge-immediate-action-on-3.html"
+  },
+  {
+   "text": "DSA, some older Diffie-Hellman groups and pairing-based cryptography are listed as needing action now.",
+   "url": "https://thehackernews.com/2026/12/nsa-cisa-urge-immediate-action-on-3.html"
+  },
+  {
+   "text": "Chrome, Apple and Edge will reject certificate chains with a P-256 authority key from 15 March 2027, says Cloudflare.",
+   "url": "https://blog.cloudflare.com/pq-your-domain"
+  }
+ ],
+ "picks": [
+  {
+   "title": "Go and the move away from 256-bit curves",
+   "url": "https://go.dev/blog/go-256ecc-pqc",
+   "at": "2026-12-17",
+   "why": "What changed in Go, what it costs in speed and which settings to leave alone. Written by the Go team, so it is about Go."
+  },
+  {
+   "title": "How Cloudflare is upgrading your domain's cryptography",
+   "url": "https://blog.cloudflare.com/pq-your-domain",
+   "at": "2026-12-11",
+   "why": "The browser deadlines with dates, and what to check on your own certificates. Cloudflare sells the service it describes."
+  },
+  {
+   "title": "Cryptogrep: find what cryptography your code uses",
+   "url": "https://blog.trailofbits.com/2026/12/23/its-10-p.m.-do-you-know-what-your-crypto-is-doing",
+   "at": "2026-12-23",
+   "why": "A free tool to list algorithms in your code, by the security firm that made it. It only knows the libraries it has catalogued."
+  }
+ ]
+}

@@ -1,5 +1,5 @@
 # Names that may become a topic. The curator looks through this list every day.
 #   Name | first seen, YYYY-MM-DD | Where it was seen so far, and what is still missing.
 # One that is ready goes to config/topics and leaves this list. One that nobody mentioned for 30 days is deleted.
-Progressive discovery | 2026-12-31 | An agent learns tools only as it needs them. A priority on the MCP roadmap; Code Mode and skills work the same way. Missing: one name people share, and three places using it.
-Canary probes for model providers | 2026-12-31 | OpenRouter's checks and reports of HD Moore's study. Missing: more than one episode; llm-gateways covers it for now.
+Canary probes for model providers | 2026-12-31 | OpenRouter's checks, reports of HD Moore's study, and research on auditing model swaps (arXiv 2504.04715 and others). Missing: one name people share; llm-gateways covers it for now.
+Audited zero data retention | 2027-01-01 | Vercel's AI Gateway has an "Audited ZDR" tier (Kimi K3.2 Flash added 30 December). Missing: a second and third place using the name.

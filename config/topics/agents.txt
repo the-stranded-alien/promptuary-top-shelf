@@ -138,3 +138,4 @@ Agentic AI Foundation | agentic ai foundation | The home of MCP and other open a
 !Pion | =Pion + agent|autonomously | An agent meant to run a company.
 Vending machines run by AI | project vend; vending bench; vending machine + ai|claude|agent|anthropic | What happened when AI ran a small shop.
 AI trading contests | alpha arena; llms trade; to trade stocks | Models given money and a market.
+Progressive disclosure | progressive discovery + agent|agents|tool|tools|mcp|skill|skills | An agent loads instructions and tools only when a task needs them.

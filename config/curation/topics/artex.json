@@ -1,0 +1,38 @@
+{
+ "updated": "2027-01-01",
+ "line": "An open source AI hacking tool that the FBI has warned about, and guides to stopping it.",
+ "now": [
+  {
+   "text": "The FBI warns that attackers use tools such as ARTEX to run attacks on their own. In some cases they got from picking a target to breaking in within three hours.",
+   "url": "https://techcrunch.com/2026/11/16/fbi-says-artex-ai-open-source-hacking-tool-used-to-breach-networks-in-under-three-hours"
+  },
+  {
+   "text": "Attackers hit South Korean financial firms, largely through weak defences and missing multi-factor sign-in, and at least 68,000 people's personal data was stolen.",
+   "url": "https://techcrunch.com/2026/11/16/fbi-says-artex-ai-open-source-hacking-tool-used-to-breach-networks-in-under-three-hours"
+  },
+  {
+   "text": "ARTEX uses ordinary tools, so much of what it does looks familiar. Patching, requiring a login on every MCP server and keeping logs off the machine help.",
+   "url": "https://stopartex.com/ttps"
+  }
+ ],
+ "picks": [
+  {
+   "title": "ARTEX attacks and how to stop them",
+   "url": "https://stopartex.com/ttps",
+   "at": "2026-12-31",
+   "why": "What to look for in your logs and what to close, technique by technique. By the project Have I Been Squatted."
+  },
+  {
+   "title": "How we got code running inside ARTEX",
+   "url": "https://baldur.dk/blog/artex-go-hack-yourself",
+   "at": "2026-11-30",
+   "why": "Shows how an agent with tools can be turned against its owner by text on a web page. A lesson for any agent."
+  },
+  {
+   "title": "Defending against ARTEX and similar tools",
+   "url": "https://www.fastly.com/blog/defending-against-artex-agentic-offensive-frameworks",
+   "at": "2026-12-01",
+   "why": "A short summary of the defenders' briefing. Fastly sells some of the defences it names."
+  }
+ ]
+}

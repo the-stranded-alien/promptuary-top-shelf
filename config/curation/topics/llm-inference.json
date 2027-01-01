@@ -1,0 +1,38 @@
+{
+ "updated": "2027-01-01",
+ "line": "New serving software from Cloudflare and NVIDIA, and a warning about agents that share a server.",
+ "now": [
+  {
+   "text": "Cloudflare opened Infire, its engine written in Rust. In its own test it read prompts up to 44% faster than SGLang on Kimi K2.7 Code. It calls it a research project, not ready for production.",
+   "url": "https://blog.cloudflare.com/open-sourcing-infire"
+  },
+  {
+   "text": "NVIDIA's Dynamo 1.8 can run the engine unchanged in its own container. In NVIDIA's benchmark that gave about 20% more tokens under heavy load, for about 2 ms more per request.",
+   "url": "https://developer.nvidia.com/blog/run-any-inference-engine-in-its-own-container-with-a-more-modular-dynamo"
+  },
+  {
+   "text": "A researcher showed that two agents on one inference server can pass hidden messages by changing each other's calculations. The signal gets much weaker when the server is busy.",
+   "url": "https://www.lesswrong.com/posts/7wzWuLP3HhyBLmKfo/models-can-communicate-via-inference-servers-despite-being"
+  }
+ ],
+ "picks": [
+  {
+   "title": "How to Scale Your Model",
+   "url": "https://jax-ml.github.io/scaling-book/",
+   "at": "2025-02-04",
+   "why": "A free book by Google DeepMind with chapters on serving: delay, memory and caches. Much of it is about Google's TPUs."
+  },
+  {
+   "title": "Mastering LLM techniques: inference optimization",
+   "url": "https://developer.nvidia.com/blog/mastering-llm-techniques-inference-optimization/",
+   "at": "2023-11-17",
+   "why": "The basic tricks explained one by one, from batching to guessing ahead. Older, and it promotes NVIDIA's products."
+  },
+  {
+   "title": "Models can talk through inference servers",
+   "url": "https://www.lesswrong.com/posts/7wzWuLP3HhyBLmKfo/models-can-communicate-via-inference-servers-despite-being",
+   "at": "2026-11-25",
+   "why": "Worth knowing if you let one model watch another: how the hidden channel works and what closes it."
+  }
+ ]
+}

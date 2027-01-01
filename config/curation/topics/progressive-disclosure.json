@@ -1,0 +1,38 @@
+{
+ "updated": "2027-01-01",
+ "line": "Show an agent a short list first, and load the details only when a task calls for them.",
+ "now": [
+  {
+   "text": "In the Agent Skills format, only each skill's name and description are loaded at the start, about 100 tokens. The full instructions follow when the skill is used, and other files when needed.",
+   "url": "https://agentskills.io/specification"
+  },
+  {
+   "text": "The same idea works for tools. Solo.io describes a gateway where the model first sees two helper tools and fetches a tool's full description only when it needs it.",
+   "url": "https://www.solo.io/blog/mcp-progressive-disclosure"
+  },
+  {
+   "text": "It is a design pattern on top of MCP, not part of the protocol.",
+   "url": "https://www.solo.io/blog/mcp-progressive-disclosure"
+  }
+ ],
+ "picks": [
+  {
+   "title": "Agent Skills: the specification",
+   "url": "https://agentskills.io/specification",
+   "at": "2027-01-01",
+   "why": "The three levels with their sizes, and how to lay out files so an agent reads only what it needs."
+  },
+  {
+   "title": "Equipping agents for the real world with Agent Skills",
+   "url": "https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills",
+   "at": "2025-10-16",
+   "why": "Why the idea works and how to write skills, including what to check before installing one. By Anthropic, which made the format."
+  },
+  {
+   "title": "Progressive disclosure through a command line style",
+   "url": "https://github.com/musistudio/claude-code-router/blob/main/blog/en/progressive-disclosure-of-agent-tools-from-the-perspective-of-cli-tool-style.md",
+   "at": "2027-01-01",
+   "why": "One tool with a help command instead of many tool descriptions. A proof of concept with unreviewed code."
+  }
+ ]
+}

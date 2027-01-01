@@ -1,0 +1,38 @@
+{
+ "updated": "2027-01-01",
+ "line": "Version 0.36 adds Qwen4, and one setting can fix broken tool calls.",
+ "now": [
+  {
+   "text": "vLLM 0.36.0, dated 25 December, adds support for Qwen4 mixture-of-experts models and Anthropic's messages interface in its Rust front end.",
+   "url": "https://github.com/vllm-project/vllm/releases"
+  },
+  {
+   "text": "Ubicloud got 100% of tool calls to match their schema with a server setting added in vLLM 0.31, against 92% on version 0.28, on Kimi.",
+   "url": "https://www.ubicloud.com/blog/fixing-tool-call-accuracy-in-vllm"
+  },
+  {
+   "text": "Sleep mode can now leave about 3 MiB on a graphics card while training uses it. In vLLM's main code this so far works only on one machine, in some set-ups and with a recent driver, says a post on vLLM's blog.",
+   "url": "https://vllm.ai/blog/2026-12-07-sleep-whole-gpu"
+  }
+ ],
+ "picks": [
+  {
+   "title": "vLLM quickstart",
+   "url": "https://docs.vllm.ai/en/latest/getting_started/quickstart/",
+   "at": "2027-01-01",
+   "why": "Install, run a batch and start a server. The many hardware sections make the short path harder to find."
+  },
+  {
+   "title": "Fixing tool call accuracy in vLLM",
+   "url": "https://www.ubicloud.com/blog/fixing-tool-call-accuracy-in-vllm",
+   "at": "2026-10-26",
+   "why": "A clear account of why tool calls fail and how to stop it. Ubicloud sells model hosting."
+  },
+  {
+   "title": "vLLM sleep now gives the trainer the whole GPU",
+   "url": "https://vllm.ai/blog/2026-12-07-sleep-whole-gpu",
+   "at": "2026-12-07",
+   "why": "Measured step by step, with the limits stated. For people who train and serve on the same cards."
+  }
+ ]
+}

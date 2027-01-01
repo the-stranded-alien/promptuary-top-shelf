@@ -1,18 +1,18 @@
 {
- "updated": "2026-12-30",
- "line": "A disputed limit on pretraining research, and a hidden device check that was removed after protests.",
+ "updated": "2027-01-01",
+ "line": "A report that SpaceX trained Grok on Claude's answers, and a device check that was removed.",
  "now": [
   {
-   "text": "With Opus 5.6, Anthropic limits help with a narrow part of research on training language models, as a safety measure. The developer Simon Willison argues that it also keeps others from catching up.",
-   "url": "https://simonwillison.net/2026/Dec/21/claude-5-6"
-  },
-  {
-   "text": "In protest, a licence that shuts Anthropic out has reportedly been added to about 11,000 repositories.",
-   "url": "https://simonwillison.net/2026/Dec/21/claude-5-6"
+   "text": "The New York Times reports that SpaceX engineers used Claude to help train Grok for over a year and lost access after Anthropic complained. Elon Musk says he cut it off himself and calls the amount used tiny. Anthropic declined to comment.",
+   "url": "https://thenextweb.com/news/spacex-grok-training-claude-anthropic-distillation"
   },
   {
    "text": "It also removed a fraud test that had collected device details through Claude Desktop from 15 to 27 December.",
    "url": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude"
+  },
+  {
+   "text": "With Opus 5.6, Anthropic limits help with a narrow part of research on training language models, as a safety measure. The developer Simon Willison argues that it also keeps others from catching up.",
+   "url": "https://simonwillison.net/2026/Dec/21/claude-5-6"
   }
  ],
  "picks": [

@@ -1,0 +1,38 @@
+{
+ "updated": "2027-01-01",
+ "line": "How small a model can get, and what that costs: new very low-bit versions of Qwen.",
+ "now": [
+  {
+   "text": "An 8 billion parameter model needs about 16 GB for its weights at 16 bits, about 8 GB at 8 bits and about 4 to 5 GB at 4 bits.",
+   "url": "https://huggingface.co/docs/transformers/main/en/quantization/overview"
+  },
+  {
+   "text": "For Qwen3.8-27B, Unsloth puts the memory needed at 16 to 19 GB for its 4-bit version and 9 to 11 GB for 2-bit.",
+   "url": "https://unsloth.ai/docs/models/qwen3.8"
+  },
+  {
+   "text": "PrismML says its 5.9 GB version of Qwen3.8-27B scores 75.6 on SWE-bench Verified, against 80.6 for the full model.",
+   "url": "https://prismml.com/news/bonsai-2-5-27b"
+  }
+ ],
+ "picks": [
+  {
+   "title": "A visual guide to quantization",
+   "url": "https://newsletter.maartengrootendorst.com/p/a-visual-guide-to-quantization",
+   "at": "2024-07-22",
+   "why": "The idea from the start, with pictures, up to 1-bit models. Newer methods are missing."
+  },
+  {
+   "title": "Quantization in Transformers: overview",
+   "url": "https://huggingface.co/docs/transformers/main/en/quantization/overview",
+   "at": "2027-01-01",
+   "why": "How to load a smaller model in a few lines, and where to compare the methods."
+  },
+  {
+   "title": "Qwen3.8: how to run it locally",
+   "url": "https://unsloth.ai/docs/models/qwen3.8",
+   "at": "2026-11-14",
+   "why": "A table of memory by bit size for real use. Unsloth promotes its own versions, and the quality figures are its own."
+  }
+ ]
+}

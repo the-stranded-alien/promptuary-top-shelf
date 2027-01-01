@@ -1,0 +1,32 @@
+{
+ "updated": "2027-01-01",
+ "line": "K3.2 Flash is a cheap new model in Moonshot's API, with open weights promised but not yet listed.",
+ "now": [
+  {
+   "text": "Kimi K3.2 Flash reads text, images and video, takes up to 1 million tokens and costs $0.30 per million input tokens and $1.20 per million output tokens.",
+   "url": "https://platform.kimi.ai/docs/guide/kimi-k3-2-flash-quickstart"
+  },
+  {
+   "text": "Moonshot said at launch that it would open the weights shortly. On 1 January its Hugging Face page did not list the model.",
+   "url": "https://huggingface.co/moonshotai"
+  },
+  {
+   "text": "The UK's AI Security Institute found K3.1 Pro comparable to Claude Mythos 5 on three simulated network attacks, and it refused none of the tasks.",
+   "url": "https://www.aisi.gov.uk/blog/kimi-k3-1-pro-performs-comparably-to-claude-mythos-5-on-our-new-cyber-ranges"
+  }
+ ],
+ "picks": [
+  {
+   "title": "Kimi K3.1 Pro on new cyber ranges",
+   "url": "https://www.aisi.gov.uk/blog/kimi-k3-1-pro-performs-comparably-to-claude-mythos-5-on-our-new-cyber-ranges",
+   "at": "2026-12-08",
+   "why": "An outside test with numbers and plain limits: few runs, and no defenders in the simulated networks."
+  },
+  {
+   "title": "Kimi K3.2 Flash quickstart",
+   "url": "https://platform.kimi.ai/docs/guide/kimi-k3-2-flash-quickstart",
+   "at": "2026-12-23",
+   "why": "What you need to call the model, including the settings it does not let you change."
+  }
+ ]
+}

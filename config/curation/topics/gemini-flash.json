@@ -1,0 +1,32 @@
+{
+ "updated": "2027-01-01",
+ "line": "The introductory price ended: Gemini 3.8 Flash costs twice as much from 1 January.",
+ "now": [
+  {
+   "text": "From 1 January, Gemini 3.8 Flash costs $1.50 per million input tokens and $7.50 per million output tokens on the paid tier, twice what it cost until 31 December.",
+   "url": "https://aistudio.google.com/docs/pricing"
+  },
+  {
+   "text": "The speech models Gemini 3.8 Flash TTS and Flash-Lite TTS double in price on the same day.",
+   "url": "https://aistudio.google.com/docs/pricing"
+  },
+  {
+   "text": "Google announced the end date with the model in September, when it offered 3.8 Flash at the price of 3.7 Flash.",
+   "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/3-8-flash-and-3-8-flash-cyber"
+  }
+ ],
+ "picks": [
+  {
+   "title": "Gemini API pricing",
+   "url": "https://aistudio.google.com/docs/pricing",
+   "at": "2027-01-01",
+   "why": "The prices of every model, with the old and new rate side by side. Check it before you plan a budget."
+  },
+  {
+   "title": "Gemini 3.8 Flash and 3.8 Flash Cyber",
+   "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/3-8-flash-and-3-8-flash-cyber",
+   "at": "2026-09-02",
+   "why": "What Google says the model is good at and when its first price ends. The test results are Google's own."
+  }
+ ]
+}

@@ -42,3 +42,21 @@ Angelydapeely56/Mystify | Unofficial client that bundles parts for Spotify's cop
 RitOnchain/opentick | Thousands of stars on 11 commits, with advertising: they don't fit
 Abomination81/magic-scraper | Hundreds of stars on a day-old repository that hasn't changed since: they don't fit
 https://www.cnbc.com/2020/12/01/elon-musk-highly-confident-spacex-will-land-humans-on-mars-by-2026.html | A prediction from 2020, not news
+https://asturksever.github.io/Geoscope | Posted with the title of an article about WhatsApp, but it is a globe viewer
+https://silkcompute.com | Sells access to models with their refusals removed
+Blackfrost-AI/Ablagent | A toolkit for removing the refusals of models: a way around limits
+https://dev.to/startupcafe/10-best-windows-productivity-apps-for-2027-developers-designers-and-everyday-work-52kp | Advertising: a list with a discount code for its first place
+https://dev.to/startupcafe/what-engineering-teams-should-plan-for-agentic-ai-in-2027-13in | Advertising for one company tool, with repeated links to it
+https://imgur.com/a/3YQon9a | A screenshot and a question, with no source
+https://www.reddit.com/r/Anthropic/comments/1yx9zvt/anthropic_is_building_a_program_to_get_rightwing | A rumour in a forum post
+https://twitter.com/atxdatadigger/status/2131392602280694217 | An unchecked accusation of fraud in a post
+DeadInternetStudios/wet-pixels | Thousands of stars on 5 commits: they don't fit
+adaptyteam/paywall-expert | More than a thousand stars on 2 commits: they don't fit
+elsyegvirre/Priv-esc-auditor | No source code, only installers to download: looks like bait
+Sudhendra/pretrain-index | Stars and forks far beyond what its 3 watchers suggest
+Symbolia-Assurance/hybrid-cls-v2 | Over a thousand stars with 3 watchers: they don't fit
+Covex-Code/covex-neuron | Thousands of stars and forks with 4 watchers: they don't fit
+RitOnchain/llm-inference-engineering | Hundreds of stars on 1 commit, with advertising
+markmini1234/ARTEX-Ultra | A copy of a copy of an attack tool, with stars that don't fit
+vunokfertoas/artex | A copy of an attack tool, with hundreds of stars on 14 commits
+failsafe-security/artex | A changed copy of an attack tool

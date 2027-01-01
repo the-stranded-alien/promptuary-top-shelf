@@ -1,0 +1,32 @@
+{
+ "updated": "2027-01-01",
+ "line": "Qwen-Image-3.5 is out as a hosted service, and its weights are not released by default.",
+ "now": [
+  {
+   "text": "Qwen-Image-3.5 is offered through hosted services such as QwenCloud and fal. The newsletter Latent Space reports that Alibaba no longer releases its weights by default.",
+   "url": "https://latent.space/p/ainews-alibaba-ships-the-3-image-model-and-the-1-tts-model-qwen-image-3-5-and-qwen-audio-4-but-no-lo"
+  },
+  {
+   "text": "Qwen-Image-2.1 can be downloaded. It has 7 billion parameters in its image part, makes and edits pictures, including transparent ones, and has its own research licence.",
+   "url": "https://huggingface.co/Qwen/Qwen-Image-2.1"
+  },
+  {
+   "text": "A Turbo version of 2.1 needs 8 steps for a picture.",
+   "url": "https://huggingface.co/Qwen/Qwen-Image-2.1-Turbo"
+  }
+ ],
+ "picks": [
+  {
+   "title": "Qwen-Image-2.1 model card",
+   "url": "https://huggingface.co/Qwen/Qwen-Image-2.1",
+   "at": "2026-09-14",
+   "why": "The weights with working code examples. Read the licence before you build a product on it."
+  },
+  {
+   "title": "Qwen-Image-2.1 technical report",
+   "url": "https://arxiv.org/abs/2612.18943",
+   "at": "2026-12-11",
+   "why": "How one model does generating, editing and transparency. The rankings in it are the makers' claims."
+  }
+ ]
+}
