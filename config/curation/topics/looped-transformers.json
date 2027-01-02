@@ -1,0 +1,36 @@
+{
+ "updated": "2027-01-02",
+ "line": "Running the same layers more than once saves parameters, not computing. Grok 5 is built this way.",
+ "now": [
+  {
+   "text": "A looped transformer runs a block of its layers more than once. That gives more depth from the same parameters, but each pass still costs computing.",
+   "url": "https://sebastianraschka.com/llm-architecture-gallery/looped-depth-sharing/"
+  },
+  {
+   "text": "SpaceX describes Grok 5 as a looped transformer with 1.8 trillion parameters.",
+   "url": "https://spacexsi.com/news/grok-5"
+  },
+  {
+   "text": "A survey of the field finds that whether shared layers pay off depends on your limits and what you measure, and that fewer repeat steps do not always save time in practice.",
+   "url": "https://arxiv.org/abs/2611.35712"
+  },
+  {
+   "text": "GLM-5.4 has 78 layers and applies them 106 times, by running 28 of them twice.",
+   "url": "https://sebastianraschka.com/llm-architecture-gallery/looped-depth-sharing/"
+  }
+ ],
+ "picks": [
+  {
+   "title": "Looped transformers, in the LLM architecture gallery",
+   "url": "https://sebastianraschka.com/llm-architecture-gallery/looped-depth-sharing/",
+   "at": "2027-01-02",
+   "why": "Short and clear, with drawings, real models compared and the memory cost that headlines skip."
+  },
+  {
+   "title": "Looped Transformers: Architecture, Training, and Inference",
+   "url": "https://arxiv.org/abs/2611.35712",
+   "at": "2026-11-26",
+   "why": "A long survey for choosing a design and testing it fairly. A preprint, so not peer reviewed."
+  }
+ ]
+}

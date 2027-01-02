@@ -124,3 +124,4 @@ Pay per crawl | pay per crawl; content independence day | Charging AI companies 
 Bluefin, Bazzite and image-based Linux | bazzite; bluefin; immutable linux; bootc | Linux systems that update as one piece.
 Leaving Windows 10 | windows 10 + end|support|linux|eol | What people did when support ended.
 MinIO's changes | minio | The storage project that closed its doors.
+!Splash | =Splash + inference|inco|incoai|qwen|apple|mac|mlx|metal; incoai | A local model engine built for Apple silicon Macs.

@@ -1,0 +1,38 @@
+{
+ "updated": "2027-01-02",
+ "line": "A helper with its own context keeps the main one clean, but only knows what you tell it.",
+ "now": [
+  {
+   "text": "In Claude Code a subagent doesn't get your conversation history. It starts with its own instructions, the task message, the project's CLAUDE.md files and the Git status.",
+   "url": "https://code.claude.com/docs/en/sub-agents"
+  },
+  {
+   "text": "Anthropic reported that its research system with subagents beat a single agent by 90.2% on its own test, and that such systems use about 15 times the tokens of a chat.",
+   "url": "https://www.anthropic.com/research/multi-agent-research-system"
+  },
+  {
+   "text": "The same post says they fit badly where all agents need the same context or depend on each other, and that most coding tasks have less to run in parallel than research.",
+   "url": "https://www.anthropic.com/research/multi-agent-research-system"
+  }
+ ],
+ "picks": [
+  {
+   "title": "How we built our multi-agent research system",
+   "url": "https://www.anthropic.com/research/multi-agent-research-system",
+   "at": "2025-06-13",
+   "why": "What to put in a task for a helper and how many to start, learned from failures. The numbers are from the maker of the model."
+  },
+  {
+   "title": "Create custom subagents",
+   "url": "https://code.claude.com/docs/en/sub-agents",
+   "at": "2027-01-02",
+   "why": "How to define one, limit its tools and pick a cheaper model. Only for Claude Code."
+  },
+  {
+   "title": "Subagents Conwidered Harmful",
+   "url": "https://nikvdp.com/notes/subagents-considered-harmful",
+   "at": "2026-11-11",
+   "why": "Argues that a summary drops what a helper needs, and that copying the conversation is better. The evidence is small."
+  }
+ ]
+}

@@ -1,0 +1,38 @@
+{
+ "updated": "2027-01-02",
+ "line": "Keeping an agent on track for hours is mostly about what it writes down and how it picks up after a break.",
+ "now": [
+  {
+   "text": "Anthropic found that agents building a web app tried to do too much at once and ran out of context, and that later sessions saw some progress and declared the job done too soon.",
+   "url": "https://www.anthropic.com/research/effective-harnesses-for-long-running-agents"
+  },
+  {
+   "text": "Its fix: a first session lists the features, all marked as failing. Each later session builds one, tests it in a browser, commits it and writes down what it did.",
+   "url": "https://www.anthropic.com/research/effective-harnesses-for-long-running-agents"
+  },
+  {
+   "text": "Durable execution records the result of each outside step, so after a crash the program replays the log and skips what was done. It doesn't make the agent's decisions right.",
+   "url": "https://martinfowler.com/articles/durable-execution-agents.html"
+  }
+ ],
+ "picks": [
+  {
+   "title": "Effective harnesses for long-running agents",
+   "url": "https://www.anthropic.com/research/effective-harnesses-for-long-running-agents",
+   "at": "2025-11-26",
+   "why": "A recipe you can copy, with the ways it failed. Tried on web apps only, by the maker of the model used."
+  },
+  {
+   "title": "Long-horizon agents and durable execution",
+   "url": "https://martinfowler.com/articles/durable-execution-agents.html",
+   "at": "2026-11-10",
+   "why": "Explains crashes, waiting and retries with code. The author's company sells a platform for such agents."
+  },
+  {
+   "title": "Task-completion time horizons of frontier AI models",
+   "url": "https://metr.org/time-horizons/",
+   "at": "2026-09-08",
+   "why": "The best-known measure of how long a task an agent can finish, with its limits. No longer kept up to date."
+  }
+ ]
+}

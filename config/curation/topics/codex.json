@@ -1,0 +1,32 @@
+{
+ "updated": "2027-01-02",
+ "line": "OpenAI turned off a Codex Desktop feature that sent code changes to its servers even with analytics off.",
+ "now": [
+  {
+   "text": "A bug let Codex Desktop send Git diffs to OpenAI with analytics off. OpenAI says a June release caused it, and that it has disabled the feature and now discards these events.",
+   "url": "https://the-decoder.com/openais-desktop-app-kept-sending-local-code-to-its-servers-despite-privacy-opt-outs/"
+  },
+  {
+   "text": "The user who reported it found that made-up keys and a database password in changed files were sent word for word. A file that Git ignores was not.",
+   "url": "https://github.com/openai/codex/issues/71902"
+  },
+  {
+   "text": "A researcher who tested the ChatGPT Desktop app reports that the command-line Codex, API key use and Zero Data Retention accounts were not affected.",
+   "url": "https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass"
+  }
+ ],
+ "picks": [
+  {
+   "title": "Codex Desktop sends raw Git diffs with analytics disabled",
+   "url": "https://github.com/openai/codex/issues/71902",
+   "at": "2026-12-31",
+   "why": "The report itself, with versions, test keys and the questions still open, such as what happens to data already received."
+  },
+  {
+   "title": "ChatGPT Desktop uploads local code with training and analytics off",
+   "url": "https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass",
+   "at": "2026-12-31",
+   "why": "Shows how it was tested with made-up files, so you can repeat it. It can't show what the server kept."
+  }
+ ]
+}

@@ -1,7 +1,11 @@
 {
- "updated": "2026-12-30",
- "line": "Models that fit a laptop now trail the best by about 11 months, and a fight over them is starting in Washington.",
+ "updated": "2027-01-02",
+ "line": "River-1-Base, with 2.66 trillion parameters, is out. Small open models trail the best by about 11 months.",
  "now": [
+  {
+   "text": "River released River-1-Base on 31 December: 2.66 trillion parameters, about 53 billion used for each token. It is a base model, not trained to chat, and shared models built on it must have River in their name.",
+   "url": "https://river.ai/river-1-base"
+  },
   {
    "text": "Since 2024, open models under 40 billion parameters have matched the best ones 11.2 months later on average. The gap is growing: it was 16.2 months in December.",
    "url": "https://epoch.ai/data-insights/laptop-open-models-eci-gap"

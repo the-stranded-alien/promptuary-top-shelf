@@ -1,10 +1,14 @@
 {
- "updated": "2026-12-30",
- "line": "Anthropic turned off a hidden check in Claude's apps and says it collected device details, not chats.",
+ "updated": "2027-01-02",
+ "line": "Anthropic turned off a hidden device check, then said chat titles had gone to a fraud vendor by mistake.",
  "now": [
   {
    "text": "Claude Desktop ran a fraud test from 15 to 27 December on fewer than 10% of the personal accounts using it. It collected hashed device identifiers, system settings and more, and did not read chats or files.",
    "url": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude"
+  },
+  {
+   "text": "In a second notice, Anthropic says titles of chats, projects and artifacts were shared by mistake with Sift, a fraud detection vendor, from Claude on the web and Desktop between June 2024 and December 2026.",
+   "url": "https://support.claude.com/en/articles/19350237-chat-titles-and-location-data-erroneously-shared-with-our-fraud-prevention-provider"
   },
   {
    "text": "Anthropic says the iOS and Android apps had a similar test, also now off. The data is being deleted unless the law requires keeping it.",
@@ -27,6 +31,12 @@
    "url": "https://github.com/LayoutXML/Umber-Finch-check",
    "at": "2026-12-28",
    "why": "A small script that only reads local records. Not from Anthropic; read it before running it."
+  },
+  {
+   "title": "Chat titles and location data shared with a fraud prevention provider",
+   "url": "https://support.claude.com/en/articles/19350237-chat-titles-and-location-data-erroneously-shared-with-our-fraud-prevention-provider",
+   "at": "2027-01-02",
+   "why": "The company's own list of which apps and dates are affected, and what to update."
   }
  ]
 }

@@ -3,3 +3,7 @@ gemini: https://blog.google/innovation-and-ai/technology/safety-security/unautho
 cyberattacks: https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment | The theft at Google
 linux: https://wakefield.co/research/glibc-local-privilege-escalation | A root bug in glibc, on many Linux systems
 heuristic-learning: https://trinkle23897.github.io/beating-neural-nets | The work that names it
+ai-coding-agents: https://www.brendangregg.com/blog//2026-12-29/performance-prompts.html | Using coding agents to find and fix slow code
+local-ai: https://wwws.nightwatchcybersecurity.com/2026/12/31/good-enough-local-inference-on-mac | Running a coding model on two Macs
+transformers: https://www.jonathanlhuang.com/llms | A guide to how transformers work
+ai-regulation: https://www.washingtonpost.com/nation/2026/12/30/california-is-giving-customers-right-speak-human | California's law on customer service bots

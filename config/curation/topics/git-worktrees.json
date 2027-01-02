@@ -1,0 +1,32 @@
+{
+ "updated": "2027-01-02",
+ "line": "A second working folder for the same repository, so two agents can edit without overwriting each other.",
+ "now": [
+  {
+   "text": "A worktree added this way has its own files, HEAD and staging area, and shares the branches, tags and settings of the main copy.",
+   "url": "https://git-scm.com/docs/git-worktree"
+  },
+  {
+   "text": "Git refuses to check out one branch in two worktrees unless you force it, and its manual advises against several checkouts of a project with submodules.",
+   "url": "https://git-scm.com/docs/git-worktree"
+  },
+  {
+   "text": "Claude Code starts a session in one with claude --worktree. It's a fresh checkout, so ignored files such as .env are missing unless you list them in .worktreeinclude.",
+   "url": "https://code.claude.com/docs/en/worktrees"
+  }
+ ],
+ "picks": [
+  {
+   "title": "Run parallel sessions with worktrees",
+   "url": "https://code.claude.com/docs/en/worktrees",
+   "at": "2027-01-02",
+   "why": "Setup, cleanup and the traps, such as lost ignored files. Written for Claude Code."
+  },
+  {
+   "title": "git-worktree manual",
+   "url": "https://git-scm.com/docs/git-worktree",
+   "at": "2027-01-02",
+   "why": "The source for what is shared and what isn't. Dry, but it holds for every tool."
+  }
+ ]
+}

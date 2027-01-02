@@ -1,0 +1,22 @@
+{
+ "updated": "2027-01-02",
+ "line": "Grok 5 arrived on 31 December as a beta you have to ask for, just behind the best models in one outside index.",
+ "now": [
+  {
+   "text": "SpaceX announced Grok 5 on 31 December as a beta with access on request. It lists $2 per million input tokens and $6 per million output, and says API prices are 50% off during the beta.",
+   "url": "https://spacexsi.com/news/grok-5"
+  },
+  {
+   "text": "SpaceX's own table puts it at 60 on the Artificial Analysis index, behind Claude Opus 5.6 at 65 and GPT-6.3 Astra at 61. On Terminal-Bench 4.1 it has 67.7% against 73.7% for Opus 5.6.",
+   "url": "https://spacexsi.com/news/grok-5"
+  },
+  {
+   "text": "SpaceX also says Grok 5 beats all public models on SpaceX and Tesla engineering tests. Those are the company's own tests.",
+   "url": "https://simonwillison.net/2026/Dec/31/grok-5-river-1"
+  },
+  {
+   "text": "The New York Times reports that SpaceX engineers used Claude to help train Grok for over a year. Elon Musk says he cut it off himself and calls the amount used tiny.",
+   "url": "https://thenextweb.com/news/spacex-grok-training-claude-anthropic-distillation"
+  }
+ ]
+}

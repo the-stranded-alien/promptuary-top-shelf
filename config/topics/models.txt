@@ -141,3 +141,4 @@ Humanity's Last Exam | humanity's last exam; humanitys last exam; =HLE | A test 
 ARC-AGI | arc agi; arc prize | Puzzles that are easy for people and hard for AI.
 LMArena | lmarena; lm arena; chatbot arena | The site where people vote for the better answer.
 Pelicans on bicycles | pelican + bicycle|svg|riding|llm; pelicans + bicycles|bicycle | Simon Willison's drawing test for models.
+River AI | river-1; river-1-base; igor babuschkin; river + babuschkin | A young lab with a very large open model and tools to train your own.

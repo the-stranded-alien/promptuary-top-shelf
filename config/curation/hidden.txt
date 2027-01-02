@@ -60,3 +60,10 @@ RitOnchain/llm-inference-engineering | Hundreds of stars on 1 commit, with adver
 markmini1234/ARTEX-Ultra | A copy of a copy of an attack tool, with stars that don't fit
 vunokfertoas/artex | A copy of an attack tool, with hundreds of stars on 14 commits
 failsafe-security/artex | A changed copy of an attack tool
+document-agents: https://www.jonglage.net/theorie/notation/siteswap-avancee/refs/Claude%20Shannon%20-%20Scientific%20Aspects%20of%20Juggling.pdf | Claude Shannon on juggling, not about document agents
+git: https://github.com/openai/codex/issues/71902 | About what Codex uploads, not about Git
+https://news.ycombinator.com/item?id=51135055 | A New Year joke, nothing to read
+https://news.ycombinator.com/item?id=51140704 | One person's billing complaint
+gwevans/skills | Over a thousand stars for one small skill with 10 commits and 4 watchers: they don't fit
+houlong-xiong/Harmonic-Reasoning | Hundreds of stars on 3 commits: they don't fit
+xsser/agx | Sold as a way to double a usage quota: a way around limits

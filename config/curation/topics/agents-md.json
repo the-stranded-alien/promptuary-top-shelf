@@ -1,0 +1,42 @@
+{
+ "updated": "2027-01-02",
+ "line": "Keep the file short: a study found that such files add cost without solving more tasks in general.",
+ "now": [
+  {
+   "text": "AGENTS.md is a plain Markdown file that tells coding agents how to build and test a project. Its site says more than 60,000 open-source projects use it.",
+   "url": "https://agents.md"
+  },
+  {
+   "text": "A large project can have one in each part. Agents read the nearest one, and what you type in the chat overrides them all.",
+   "url": "https://agents.md"
+  },
+  {
+   "text": "A study found such files don't generally raise the share of tasks solved, and add over 20% to cost. Agents did follow their instructions, but overviews of the code didn't help.",
+   "url": "https://arxiv.org/abs/2602.11988"
+  },
+  {
+   "text": "In tests on its own code, Augment found that files of 100 to 150 lines with a few reference documents helped, and that the gains reversed when the file grew longer.",
+   "url": "https://www.augmentcode.com/blog/how-to-write-good-agents-dot-md-files"
+  }
+ ],
+ "picks": [
+  {
+   "title": "Evaluating AGENTS.md",
+   "url": "https://arxiv.org/abs/2602.11988",
+   "at": "2026-02-12",
+   "why": "The careful test of whether these files help, and a good reason to cut yours down to real instructions."
+  },
+  {
+   "title": "A good AGENTS.md is a model upgrade",
+   "url": "https://www.augmentcode.com/blog/how-to-write-good-agents-dot-md-files",
+   "at": "2026-04-22",
+   "why": "Concrete patterns that helped and hurt, with numbers. Augment sells a coding agent and used its own test set."
+  },
+  {
+   "title": "AGENTS.md",
+   "url": "https://agents.md",
+   "at": "2027-01-02",
+   "why": "The format itself, with an example and the tools that read it."
+  }
+ ]
+}
