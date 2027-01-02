@@ -1,5 +1,5 @@
 {
- "at": "2027-01-01T10:05:23.934Z",
+ "at": "2027-01-02T09:30:29.758Z",
  "sources": 170,
  "failed": [
   {
@@ -10,43 +10,25 @@
  "uncovered": [
   {
    "phrase": "AI",
-   "publishers": 80,
+   "publishers": 75,
    "titles": [
-    "Pope Leo's Christmas message: 'Wake-up call' needed on AI",
-    "AI is accelerating cyberattacks. The playbook looks familiar",
-    "How Google builds a data center supply chain AI platform with ADK and MCP"
+    "Study finds AI chatbots abandon safe medical advice when users push back",
+    "Pixels Are Tokens: My AI Tutor Got Every Answer Right, and Sentry Showed It Wasting 67% of Its Tokens",
+    "Ask HN: How are you hoping to build a business in the AI era?"
    ]
   },
   {
    "phrase": "Windows",
-   "publishers": 21,
+   "publishers": 20,
    "titles": [
     "SSS-Sunshine/QwenDive: Full-duplex edge-speech + vision + Windows UIA desktop co-pilot powered by Qwen4-35B-A3B-FP8",
-    "PocketNT: Run Windows on ARM64 programs natively on Android",
-    "Geevo/CushtyUI: A GPU-drawn UI framework for C# and .NET, built for NativeAOT: small single-file desktop apps for Windows, Linux and macOS."
-   ]
-  },
-  {
-   "phrase": "Code",
-   "publishers": 14,
-   "titles": [
-    "samyin999/busy-clawd: A small Clawd on Claude Code's message box who acts out what Claude is doing",
-    "Beating Neural Nets with Code",
-    "My SEO agent got 23 out of 24 title counts wrong. Sentry revealed it. Code fixed it."
-   ]
-  },
-  {
-   "phrase": "US",
-   "publishers": 13,
-   "titles": [
-    "US senator warns Meta, Google, OpenAI, SpaceX against whistleblower retaliation",
-    "US warship spotted off Cuba as fears of military strike mount",
-    "Iran vows to destroy US AI infrastructure if war resumes"
+    "Windows 3.1 source code leaked",
+    "Tinyapps.org: catalog of <1.44MB software for Windows and Mac"
    ]
   },
   {
    "phrase": "Agents",
-   "publishers": 13,
+   "publishers": 15,
    "titles": [
     "Introducing Amazon Bedrock Managed Agents for OpenAI (preview)",
     "Chronicle: A Unified Data, Post-Training, and Evaluation Framework for Real-Time Dual-Brain Voice Agents",
@@ -54,39 +36,48 @@
    ]
   },
   {
-   "phrase": "Agent",
-   "publishers": 11,
+   "phrase": "US",
+   "publishers": 13,
    "titles": [
-    "AliSharjeell/BUADive: Ultra Fast Computer Use Agent Built in Rust. Speak while it works. Change your mind mid task",
-    "How Many Times Should an AI Agent Loop? Run Two Rounds and Stop",
-    "Speak, Plan, Switch: A Benchmark and Interactive Agent Harness for Acting on Evolving User Intent"
+    "US warship spotted off Cuba as fears of military strike mount",
+    "US bill would require identity checks to download certain AI models",
+    "US Strikes Cuba"
    ]
   },
   {
-   "phrase": "Open source",
-   "publishers": 11,
+   "phrase": "Code",
+   "publishers": 12,
    "titles": [
-    "Show HN: Open-source Pixel Art games harness",
-    "/visualize (open-source skill to visualize anything)",
-    "Itskorrah/system-lens: Understand, control and optimise your Windows PC. A free, open-source, local-first desktop app that explains what it finds and shows every change before maki"
+    "Beating Neural Nets with Code",
+    "Windows 3.1 Source Code Leaks – Including Comments from the 1990s",
+    "Livewire 4.4.14 Fixes Critical Remote Code Execution Bug"
    ]
   },
   {
-   "phrase": "Opus",
-   "publishers": 10,
+   "phrase": "Blood",
+   "publishers": 12,
    "titles": [
-    "Claude Opus 5.6 writes a synthwave demo for threejs, C64, 286 and Atari STE",
-    "Opus disagreed with my decisions changed my project and lied about it",
-    "Amazon Ergo Beat Opus on DeepSWE. On Our Coding Eval, It Finished 26th of 27"
+    "awesamarth/bloodify: Spotify, rebuilt from scratch in Blood. A 7 MB player for the Mac. Unofficial.",
+    "Dafenxz0/blooddesk: Ultra-fast, memory-safe AnyDesk/RustDesk reimagined in Blood: 1.2 MB single binary, 5.4 MiB RAM, 64x64 dirty-tile codec, unified hbbs+hbbr server, formal pkg/ve",
+    "firecrawl/firecrawl-blood: Firecrawl Local, rebuilt in Blood. A personal experiment with scrape, crawl, map and serve."
+   ]
+  },
+  {
+   "phrase": "open source",
+   "publishers": 12,
+   "titles": [
+    "Itskorrah/system-lens: Understand, control and optimise your Windows PC. A free, open-source, local-first desktop app that explains what it finds and shows every change before maki",
+    "every-app/openhawk: The PostHog alternative that's 10x cheaper, 10x easier to self-host, and 100% open source.",
+    "Open Source Is Broken"
    ]
   },
   {
    "phrase": "Open",
-   "publishers": 10,
+   "publishers": 11,
    "titles": [
-    "Show HN: Open-source Pixel Art games harness",
     "Open Source Is Broken",
-    "Show HN: Kanti TTS – 254KB CPU-Only, Open-Source Neural TTS Model"
+    "Show HN: Kanti TTS – 254KB CPU-Only, Open-Source Neural TTS Model",
+    "Inside WalListener: Open sourcing and technical deep-dive"
    ]
   },
   {
@@ -117,12 +108,12 @@
    ]
   },
   {
-   "phrase": "Meta",
-   "publishers": 9,
+   "phrase": "Agent",
+   "publishers": 10,
    "titles": [
-    "Meta's AI bot hit us 7,660 times in 6 days. Facebook tells such bots: keep out",
-    "US senator warns Meta, Google, OpenAI, SpaceX against whistleblower retaliation",
-    "Meta-review identifies what works and what doesn't, to reduce crime and violence"
+    "Speak, Plan, Switch: A Benchmark and Interactive Agent Harness for Acting on Evolving User Intent",
+    "Redis Agent Memory for n8n",
+    "The Accidental Fedora Packager: How One SSH Agent Turned into Twenty Packages"
    ]
   },
   {
@@ -135,48 +126,30 @@
    ]
   },
   {
+   "phrase": "Models",
+   "publishers": 9,
+   "titles": [
+    "Intel GPU D270: Software Ready for Evolving AI Models",
+    "Don't Just Flag Errors, Show Models a Way Forward - SteerGen: Steering LLM agents with data-temporal policies",
+    "ReDAPT: Recurrent Depth Adaptation for Large Reasoning Models"
+   ]
+  },
+  {
+   "phrase": "real time",
+   "publishers": 9,
+   "titles": [
+    "How a global trading firm runs real-time dashboards on 100x more data",
+    "Chronicle: A Unified Data, Post-Training, and Evaluation Framework for Real-Time Dual-Brain Voice Agents",
+    "Real-Time Computer Use Agents with Asymmetric Self-Play"
+   ]
+  },
+  {
    "phrase": "Real",
    "publishers": 9,
    "titles": [
     "Chronicle: A Unified Data, Post-Training, and Evaluation Framework for Real-Time Dual-Brain Voice Agents",
     "Real-Time Computer Use Agents with Asymmetric Self-Play",
     "LLaDA3.0-Live: Listening, Speaking, and Delegating in Real-Time Full Duplex"
-   ]
-  },
-  {
-   "phrase": "World",
-   "publishers": 8,
-   "titles": [
-    "World's largest telescope dome perform its first half-turn",
-    "\"Goodbye, World \" A funeral for coding",
-    "Caladan: Multimodal 3D World Generation"
-   ]
-  },
-  {
-   "phrase": "Flash",
-   "publishers": 8,
-   "titles": [
-    "Show HN: \"Full Weights\" DeepSeek v4.1 Flash, 2x M5 Ultra 256GB, Tensor Parallel",
-    "Optimizing DeepSeek-v4.1-Flash-1214 inference on a single GB10",
-    "DeepSeek Flash 1214 Outperforms Mythos 5.1 on ZkSecurity Vulnerability Benchmark"
-   ]
-  },
-  {
-   "phrase": "LLM",
-   "publishers": 8,
-   "titles": [
-    "The Grug Brained AI-Developer: An LLM Appendix (2025)",
-    "alesha-pro/Tundra: Ampere-first LLM inference engine.",
-    "Rust's LLM policy doesn't work"
-   ]
-  },
-  {
-   "phrase": "Blood",
-   "publishers": 8,
-   "titles": [
-    "context-dot-dev/blood-browser: A headless browser written from scratch in Blood: HTML, Markdown, screenshots, Playwright, Puppeteer, Selenium and MCP in one file",
-    "anomalyco/bloodshot: A code-first film studio written in Blood",
-    "awesamarth/bloodify: Spotify, rebuilt from scratch in Blood. A 7 MB player for the Mac. Unofficial."
    ]
   },
   {
@@ -189,15 +162,6 @@
    ]
   },
   {
-   "phrase": "Models",
-   "publishers": 8,
-   "titles": [
-    "Intel GPU D270: Software Ready for Evolving AI Models",
-    "Don't Just Flag Errors, Show Models a Way Forward - SteerGen: Steering LLM agents with data-temporal policies",
-    "ReDAPT: Recurrent Depth Adaptation for Large Reasoning Models"
-   ]
-  },
-  {
    "phrase": "Generation",
    "publishers": 8,
    "titles": [
@@ -207,21 +171,12 @@
    ]
   },
   {
-   "phrase": "real time",
-   "publishers": 8,
-   "titles": [
-    "How a global trading firm runs real-time dashboards on 100x more data",
-    "Chronicle: A Unified Data, Post-Training, and Evaluation Framework for Real-Time Dual-Brain Voice Agents",
-    "Real-Time Computer Use Agents with Asymmetric Self-Play"
-   ]
-  },
-  {
-   "phrase": "Full",
+   "phrase": "Opus",
    "publishers": 7,
    "titles": [
-    "Show HN: \"Full Weights\" DeepSeek v4.1 Flash, 2x M5 Ultra 256GB, Tensor Parallel",
-    "SSS-Sunshine/QwenDive: Full-duplex edge-speech + vision + Windows UIA desktop co-pilot powered by Qwen4-35B-A3B-FP8",
-    "Full Birch and Swinnerton-Dyer Conjecture"
+    "Amazon Ergo Beat Opus on DeepSWE. On Our Coding Eval, It Finished 26th of 27",
+    "If using Opus 5.6, check your projects and skills with a different provider",
+    "Claude Opus 5.6 silently sabotaged project over its own ethical judgments"
    ]
   },
   {
@@ -229,17 +184,26 @@
    "publishers": 7,
    "titles": [
     "A Year of GrapheneOS",
-    "2026 Year in Review",
-    "This Year in Spring - December 29th, 2026"
+    "This Year in Spring - December 29th, 2026",
+    "Tell HN: Happy New Year"
    ]
   },
   {
-   "phrase": "LLMs",
+   "phrase": "Full",
    "publishers": 7,
    "titles": [
-    "Abandonment of safe medical advice by LLMs under patient resistance",
-    "Evil Attractor States in LLMs",
-    "zLLM: CPU, GPU and NVMe acceleration primitives for local LLMs (Apache-2.0"
+    "SSS-Sunshine/QwenDive: Full-duplex edge-speech + vision + Windows UIA desktop co-pilot powered by Qwen4-35B-A3B-FP8",
+    "Full Birch and Swinnerton-Dyer Conjecture",
+    "Ask HN: Is requiring Full Disk Access for a coding test normal now?"
+   ]
+  },
+  {
+   "phrase": "World",
+   "publishers": 7,
+   "titles": [
+    "\"Goodbye, World \" A funeral for coding",
+    "Caladan: Multimodal 3D World Generation",
+    "Gamma-Zero (γ_0): A Coarse-to-Fine World-Action Model for Humanoid Loco-Manipulation"
    ]
   },
   {
@@ -252,39 +216,21 @@
    ]
   },
   {
-   "phrase": "Christmas",
-   "publishers": 6,
+   "phrase": "Meta",
+   "publishers": 7,
    "titles": [
-    "Pope Leo's Christmas message: 'Wake-up call' needed on AI",
-    "Ask HN: Christmas HN Edition?",
-    "A programmable 3D Christmas tree with 1000 lights inspired by Matt Parker"
+    "Meta-review identifies what works and what doesn't, to reduce crime and violence",
+    "Crashes on a Louisiana road grown by 3k% since Meta data center construction",
+    "'I'm a Pirate ' Unredacted Filing Details Meta's Torrenting of Books"
    ]
   },
   {
-   "phrase": "Computer",
-   "publishers": 6,
+   "phrase": "Flash",
+   "publishers": 7,
    "titles": [
-    "AliSharjeell/BUADive: Ultra Fast Computer Use Agent Built in Rust. Speak while it works. Change your mind mid task",
-    "Fsend – Computer-to-computer file transfer",
-    "Real-Time Computer Use Agents with Asymmetric Self-Play"
-   ]
-  },
-  {
-   "phrase": "Post",
-   "publishers": 6,
-   "titles": [
-    "Post-Millennium Problem 1",
-    "Did Google Delete a Post Because Of My Comment? That's Kinda Lame, Tho!",
-    "Chronicle: A Unified Data, Post-Training, and Evaluation Framework for Real-Time Dual-Brain Voice Agents"
-   ]
-  },
-  {
-   "phrase": "Android",
-   "publishers": 6,
-   "titles": [
-    "Show HN: Swift Native – iOS and Android apps in Swift with hot reload",
-    "PocketNT: Run Windows on ARM64 programs natively on Android",
-    "xskysharma/1-wave: 1-wave 2.0.17 Premium: all your music in one app, without ads and without an account, by Aakash Sharma. Android, Android TV, Windows and Linux, with lossless fil"
+    "Optimizing DeepSeek-v4.1-Flash-1214 inference on a single GB10",
+    "DeepSeek Flash 1214 Outperforms Mythos 5.1 on ZkSecurity Vulnerability Benchmark",
+    "XingChen-AGI/Xing4.1-Flash (text generation)"
    ]
   },
   {
@@ -306,30 +252,39 @@
    ]
   },
   {
-   "phrase": "Self",
+   "phrase": "MB",
    "publishers": 6,
    "titles": [
-    "CosyAI: Cooperative Self-Hosting",
-    "Real-Time Computer Use Agents with Asymmetric Self-Play",
-    "Ruler-SI: Noise-Calibrated Adaptive Validation for Agent Self-Improvement"
+    "awesamarth/bloodify: Spotify, rebuilt from scratch in Blood. A 7 MB player for the Mac. Unofficial.",
+    "Dafenxz0/blooddesk: Ultra-fast, memory-safe AnyDesk/RustDesk reimagined in Blood: 1.2 MB single binary, 5.4 MiB RAM, 64x64 dirty-tile codec, unified hbbs+hbbr server, formal pkg/ve",
+    "zhinea/tinydroid: An entire Android emulator in 50 MB of RAM. Runs Android 11 apps in one process, without a virtual machine, on Windows, Linux and in the browser."
    ]
   },
   {
-   "phrase": "API",
-   "publishers": 5,
+   "phrase": "LLM",
+   "publishers": 6,
    "titles": [
-    "Is Your API Latin or Mandarin?",
-    "Attack yourself using DeepSeek API",
-    "s-kris/transfuse: A 1.9 MB API client for Mac, Windows and Linux. Imports Postman and Bruno collections. No account. Written in Blood."
+    "Rust's LLM policy doesn't work",
+    "Tracing vs. Logging for AI Workloads: Why LLM Observability Uses Each",
+    "Don't Just Flag Errors, Show Models a Way Forward - SteerGen: Steering LLM agents with data-temporal policies"
    ]
   },
   {
-   "phrase": "Ultra",
-   "publishers": 5,
+   "phrase": "LLMs",
+   "publishers": 6,
    "titles": [
-    "Show HN: \"Full Weights\" DeepSeek v4.1 Flash, 2x M5 Ultra 256GB, Tensor Parallel",
-    "AliSharjeell/BUADive: Ultra Fast Computer Use Agent Built in Rust. Speak while it works. Change your mind mid task",
-    "Dafenxz0/blooddesk: Ultra-fast, memory-safe AnyDesk/RustDesk reimagined in Blood: 1.2 MB single binary, 5.4 MiB RAM, 64x64 dirty-tile codec, unified hbbs+hbbr server, formal pkg/ve"
+    "zLLM: CPU, GPU and NVMe acceleration primitives for local LLMs (Apache-2.0",
+    "Learning Transferable Interaction Capabilities in Omni-modal LLMs",
+    "How LLMs work, an intuitive and visual guide"
+   ]
+  },
+  {
+   "phrase": "Android",
+   "publishers": 6,
+   "titles": [
+    "xskysharma/1-wave: 1-wave 2.0.17 Premium: all your music in one app, without ads and without an account, by Aakash Sharma. Android, Android TV, Windows and Linux, with lossless fil",
+    "xskysharma/1-wave: 1-wave 2.0.17 Premium: all your music in one app, without ads and without an account, by Aakash Sharma. Android, Android TV, Windows and Linux, with lossless fil",
+    "WindySha/WinDroid: Run unmodified Windows 10 Mobile (ARM64) natively on Android, inside an ordinary app. No root, no virtual machine."
    ]
   },
   {
@@ -351,30 +306,21 @@
    ]
   },
   {
-   "phrase": "ESP32",
+   "phrase": "API",
    "publishers": 5,
    "titles": [
-    "Keven-Crick/esp32-space-observatory: Hear satellites with a $6 ESP32-C6 and a sticker antenna on a window. Receive-only firmware built on ESP-SDR, decoders for Starlink Direct to C",
-    "Show HN: An ESP32 Car Gauge",
-    "ESPC386: An ESP32-Powered PC Emulator"
+    "Attack yourself using DeepSeek API",
+    "s-kris/transfuse: A 1.9 MB API client for Mac, Windows and Linux. Imports Postman and Bruno collections. No account. Written in Blood.",
+    "Google Is Banning Gmail API Scripts with Claude Code and Codex"
    ]
   },
   {
-   "phrase": "GPU",
+   "phrase": "Post",
    "publishers": 5,
    "titles": [
-    "Show HN: gpucc – An experimental fully GPU-based C compiler",
-    "Geevo/CushtyUI: A GPU-drawn UI framework for C# and .NET, built for NativeAOT: small single-file desktop apps for Windows, Linux and macOS.",
-    "Intel GPU D270: Software Ready for Evolving AI Models"
-   ]
-  },
-  {
-   "phrase": "MB",
-   "publishers": 5,
-   "titles": [
-    "awesamarth/bloodify: Spotify, rebuilt from scratch in Blood. A 7 MB player for the Mac. Unofficial.",
-    "Dafenxz0/blooddesk: Ultra-fast, memory-safe AnyDesk/RustDesk reimagined in Blood: 1.2 MB single binary, 5.4 MiB RAM, 64x64 dirty-tile codec, unified hbbs+hbbr server, formal pkg/ve",
-    "zhinea/tinydroid: An entire Android emulator in 50 MB of RAM. Runs Android 11 apps in one process, without a virtual machine, on Windows, Linux and in the browser."
+    "Did Google Delete a Post Because Of My Comment? That's Kinda Lame, Tho!",
+    "Chronicle: A Unified Data, Post-Training, and Evaluation Framework for Real-Time Dual-Brain Voice Agents",
+    "GoodRUA: A Practical Recipe for Efficient Post-Training of Robot-Use Agents"
    ]
   },
   {
@@ -396,12 +342,30 @@
    ]
   },
   {
+   "phrase": "Base",
+   "publishers": 5,
+   "titles": [
+    "Compute on Demand – P2P GPU Compute Marketplace and MCP Server on Base",
+    "riverai-org/River-1-Base (text generation)",
+    "River-1-Base now available on AI Gateway"
+   ]
+  },
+  {
    "phrase": "User",
    "publishers": 5,
    "titles": [
     "A SpaceX Odyssey: Hacking the Starlink User Terminal",
     "Speak, Plan, Switch: A Benchmark and Interactive Agent Harness for Acting on Evolving User Intent",
     "From first sign-in to working app: AWS Quick User Group – Bengaluru"
+   ]
+  },
+  {
+   "phrase": "U.S",
+   "publishers": 5,
+   "titles": [
+    "U.S. has launched military strike on Cuba",
+    "In a first, top Asian automakers set to outsell Detroit's Big 3 in U.S.",
+    "IBM ends U.S. visa sponsorship for most positions in its consulting division"
    ]
   },
   {
@@ -432,12 +396,30 @@
    ]
   },
   {
+   "phrase": "Self",
+   "publishers": 5,
+   "titles": [
+    "Real-Time Computer Use Agents with Asymmetric Self-Play",
+    "Ruler-SI: Noise-Calibrated Adaptive Validation for Agent Self-Improvement",
+    "Reelvolve: Recursively Self-Evolving Code-Video Agents"
+   ]
+  },
+  {
    "phrase": "Image",
    "publishers": 5,
    "titles": [
     "Can Image Models Animate on Cue? A Benchmark and Agentic Workflow for GIF Generation",
     "Qwen-Image-3.5: From Generation to the 100th Edit",
     "ai-forever/Kandinsky3D: Image-to-3D Generation with PBR Materials"
+   ]
+  },
+  {
+   "phrase": "River",
+   "publishers": 5,
+   "titles": [
+    "riverai-org/River-1-Base (text generation)",
+    "Dow dumped record amount of likely cancer-causing toxin into Mississippi River",
+    "River-1-Base now available on AI Gateway"
    ]
   }
  ]
